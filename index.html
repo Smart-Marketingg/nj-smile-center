@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>NJ Smile Center | Cosmetic Dentist in Colts Neck, NJ</title>
+<meta name="description" content="Discover cosmetic, restorative, and general dentistry at NJ Smile Center in Colts Neck, NJ. Meet Dr. Anthony Vocaturo and request an appointment.">
+<link rel="icon" type="image/png" href="assets/logo-mark-green.png">
+<link rel="apple-touch-icon" href="assets/logo-mark-green.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NJ Smile Center | Cosmetic Dentist in Colts Neck, NJ">
+<meta property="og:description" content="Discover cosmetic, restorative, and general dentistry at NJ Smile Center in Colts Neck, NJ. Meet Dr. Anthony Vocaturo and request an appointment.">
+<meta property="og:image" content="assets/img/team-group.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0F0E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/regular.min.css">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;color:#121513;font-family:'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,button{font-family:inherit}
+a{color:#0B8600;text-decoration:none}
+a:hover{color:#064A00}
+*:focus-visible{outline:3px solid rgba(4,204,24,0.55);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background:#FFFFFF;color:#121513;overflow-x:clip">
+
+<header ref="{{ headerRef }}" onMouseLeave="{{ scheduleClose }}" style="position:fixed;left:0;right:0;top:{{ headerTop }};z-index:50;display:flex;justify-content:center;padding:0 clamp(16px,3vw,40px);transition:top .35s cubic-bezier(.2,.7,.2,1);pointer-events:none">
+  <div style="pointer-events:auto;width:100%;max-width:1320px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:{{ hdrPad }};background:rgba(14,15,14,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.1);border-radius:999px;box-shadow:{{ headerShadow }};transition:box-shadow .35s ease">
+    <a href="#top" aria-label="NJ Smile Center home" style="display:flex"><img src="assets/img/logo-white.png" alt="NJ Smile Center — Dr. Anthony J. Vocaturo" style="height:{{ logoH }};width:auto;display:block"></a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Primary" style="display:flex;gap:0;flex-wrap:nowrap">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+          <sc-if value="{{ item.menu }}" hint-placeholder-val="{{ true }}">
+            <button type="button" id="{{ item.btnId }}" aria-expanded="{{ item.expanded }}" aria-controls="mega-panel" onClick="{{ item.toggle }}" onMouseEnter="{{ item.enter }}" style="display:flex;align-items:center;gap:8px;padding:13px clamp(10px,0.9vw,16px);border:0;border-radius:999px;background:{{ item.bg }};font:600 14px/1 'Figtree',sans-serif;color:#fff;cursor:pointer;transition:background .15s ease;text-transform:capitalize;white-space:nowrap" style-hover="background:rgba(255,255,255,0.1)">{{ item.label }}<span aria-hidden="true" style="width:6px;height:6px;border-right:1.5px solid {{ item.chevColor }};border-bottom:1.5px solid {{ item.chevColor }};transform:{{ item.chev }};transition:transform .25s ease;margin-top:-3px"></span></button>
+          </sc-if>
+          <sc-if value="{{ item.link }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ item.href }}" onMouseEnter="{{ closeMega }}" style="padding:13px clamp(10px,0.9vw,16px);border-radius:999px;font:600 14px/1 'Figtree',sans-serif;color:#fff;transition:background .15s ease;text-transform:capitalize;white-space:nowrap" style-hover="background:rgba(255,255,255,0.1);color:#fff">{{ item.label }}</a>
+          </sc-if>
+        </sc-for>
+      </nav>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:6px">
+      <sc-if value="{{ showPhone }}" hint-placeholder-val="{{ true }}"><a href="tel:+17326772777" style="padding:13px 14px;font:600 14px/1 'Figtree',sans-serif;color:#fff;white-space:nowrap" style-hover="color:#04CC18">732-677-2777</a></sc-if>
+      <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:16px 24px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 10px 26px -10px rgba(4,204,24,0.8);transition:transform .2s ease, background .2s ease;text-transform:capitalize;white-space:nowrap;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-1px)">Book an appointment</a></sc-if>
+      <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openMenu }}" aria-label="Open menu" style="width:50px;height:50px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px"><span style="width:18px;height:2px;background:#fff"></span><span style="width:18px;height:2px;background:#fff"></span></button></sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ megaOpen }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ megaRef }}" id="mega-panel" role="region" aria-label="{{ mega.title }}" onMouseEnter="{{ cancelClose }}" style="pointer-events:auto;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:calc(100% - 2 * clamp(16px,3vw,40px));max-width:1320px;box-sizing:border-box;background:#161716;border:1px solid rgba(255,255,255,0.1);border-radius:32px;padding:14px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr) minmax(0,1fr);gap:14px;box-shadow:0 50px 100px -30px rgba(0,0,0,0.75)">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:22px 18px 18px">
+        <div>
+          <p style="margin:0 0 14px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">{{ mega.eyebrow }}</p>
+          <p style="margin:0 0 14px;font:600 30px/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-transform:capitalize;text-wrap:balance">{{ mega.title }}</p>
+          <p style="margin:0;font:400 15px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.75);text-wrap:pretty">{{ mega.intro }}</p>
+        </div>
+        <a href="#contact" onClick="{{ closeMega }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#04CC18;color:#0A0B0A;padding:15px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 12px 28px -12px rgba(4,204,24,0.85);text-transform:capitalize;justify-content:center;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Book an appointment →</a>
+      </div>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;align-content:stretch">
+        <sc-for list="{{ mega.items }}" as="it" hint-placeholder-count="5">
+          <li style="display:flex;grid-column:{{ it.span }}">
+            <a href="{{ it.href }}" data-future-url="{{ it.future }}" data-label="{{ it.label }}" onClick="{{ subpageClick }}" style="flex:1;box-sizing:border-box;display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:#1E201E;border:1px solid rgba(255,255,255,0.06);transition:background .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="background:#262826;border-color:rgba(4,204,24,0.5);transform:translateY(-2px)">
+              <span aria-hidden="true" style="flex-shrink:0;width:36px;height:36px;border-radius:12px;background:rgba(4,204,24,0.14);color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 12px/1 'Figtree',sans-serif;text-wrap:pretty">{{ it.n }}</span>
+              <span><span style="display:block;margin-bottom:5px;font:600 16px/1.25 'Outfit',sans-serif;color:#fff;text-transform:capitalize;text-wrap:balance">{{ it.label }}</span><span style="display:block;font:400 13px/1.5 'Figtree',sans-serif;color:rgba(255,255,255,0.68);text-wrap:pretty">{{ it.desc }}</span></span>
+            </a>
+          </li>
+        </sc-for>
+      </ul>
+      <figure style="margin:0;position:relative;border-radius:22px;overflow:hidden;min-height:260px;background:#0E0F0E">
+        <img src="{{ mega.img }}" alt="{{ mega.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ mega.pos }}">
+        <figcaption style="position:absolute;left:12px;right:12px;bottom:12px;background:#FFFFFF;border-radius:16px;padding:14px 16px;font:600 14px/1.4 'Figtree',sans-serif;color:#121513;box-shadow:0 16px 30px -14px rgba(0,0,0,0.6);text-wrap:pretty">{{ mega.cap }}</figcaption>
+      </figure>
+    </div>
+  </sc-if>
+</header>
+
+<main>
+<section id="top" aria-label="Introduction" style="padding:12px;background:#FFFFFF">
+  <div style="position:relative;border-radius:32px;overflow:hidden;min-height:max(680px,calc(100svh - 24px));display:flex;align-items:flex-end;background:#0E0F0E">
+    <div ref="{{ heroVideoBox }}" aria-hidden="true" style="position:absolute;inset:0;background:#0E0F0E url('assets/hero-poster.png') center / cover no-repeat"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,8,0.9) 0%,rgba(8,9,8,0.72) 38%,rgba(8,9,8,0.2) 70%,rgba(8,9,8,0.1) 100%)"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,8,0.55) 0%,rgba(8,9,8,0) 22%,rgba(8,9,8,0) 60%,rgba(8,9,8,0.75) 100%)"></div>
+    <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:170px clamp(24px,4vw,56px) clamp(40px,5vw,72px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px">
+      <div style="max-width:720px">
+        <p data-reveal="" style="display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#fff;text-wrap:pretty"><span style="width:8px;height:8px;border-radius:999px;background:#04CC18;box-shadow:0 0 0 4px rgba(4,204,24,0.25)"></span>COSMETIC &amp; COMPREHENSIVE DENTISTRY · COLTS NECK, NJ</p>
+        <h1 data-reveal="" data-delay="100" style="margin:0 0 26px;font:600 clamp(46px,6.2vw,92px)/1.02 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-wrap:balance;text-transform:capitalize">Known for beautiful smiles. <span style="color:#04CC18">Trusted for so much more.</span></h1>
+        <p data-reveal="" data-delay="200" style="margin:0 0 38px;max-width:540px;font:400 clamp(17px,1.35vw,19px)/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.88);text-wrap:pretty">Personalized cosmetic, restorative and general dentistry led by Dr. Anthony J. Vocaturo — designed around how you want to look, feel and smile.</p>
+        <div data-reveal="" data-delay="300" style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;background:#04CC18;color:#0A0B0A;padding:19px 28px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize;justify-content:center;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book an appointment <span aria-hidden="true">→</span></a>
+          <a href="#work" style="display:inline-flex;align-items:center;justify-content:center;min-width:{{ mBtn }};box-sizing:border-box;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:18px 26px;border-radius:999px;font:600 15px/1 'Figtree',sans-serif;backdrop-filter:blur(6px);transition:background .2s ease;text-transform:capitalize" style-hover="background:rgba(255,255,255,0.18);color:#fff">See our work</a>
+        </div>
+      </div>
+      <div data-reveal="" data-delay="450" data-float="" style="display:flex;align-items:center;gap:14px;background:#FFFFFF;border-radius:24px;padding:12px 22px 12px 12px;box-shadow:0 30px 70px -24px rgba(0,0,0,0.65)">
+        <img src="assets/media/dr-vocaturo.avif" alt="Dr. Anthony J. Vocaturo" style="width:72px;height:72px;border-radius:16px;object-fit:cover;object-position:50% 25%">
+        <div>
+          <p style="margin:0 0 5px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">LED BY</p>
+          <p style="margin:0 0 4px;font:600 19px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Dr. Anthony J. Vocaturo</p>
+          <p style="margin:0;font:500 13px/1.3 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">AACD Accredited Member</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div aria-hidden="true" style="overflow:hidden;padding:30px 0;background:#FFFFFF;border-bottom:1px solid #E7ECE8">
+  <div data-marquee="" style="display:flex;gap:56px;width:max-content;font:600 clamp(22px,2.2vw,30px)/1 'Outfit',sans-serif;color:#121513;letter-spacing:-0.01em;text-transform:capitalize">
+    <span>Porcelain veneers</span><span style="color:#04CC18">✦</span><span>Smile makeovers</span><span style="color:#04CC18">✦</span><span>Invisalign</span><span style="color:#04CC18">✦</span><span>ZOOM! whitening</span><span style="color:#04CC18">✦</span><span>Dental implants</span><span style="color:#04CC18">✦</span><span>Hygiene &amp; wellness</span><span style="color:#04CC18">✦</span>
+    <span>Porcelain veneers</span><span style="color:#04CC18">✦</span><span>Smile makeovers</span><span style="color:#04CC18">✦</span><span>Invisalign</span><span style="color:#04CC18">✦</span><span>ZOOM! whitening</span><span style="color:#04CC18">✦</span><span>Dental implants</span><span style="color:#04CC18">✦</span><span>Hygiene &amp; wellness</span><span style="color:#04CC18">✦</span>
+  </div>
+</div>
+
+<section id="about" aria-labelledby="about-h" style="position:relative;background:#FFFFFF;scroll-margin-top:90px">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(24px,4vw,56px);box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(56px,7vw,112px);align-items:center">
+    <div style="position:relative;height:clamp(480px,48vw,640px)">
+      <div aria-hidden="true" data-float="" style="position:absolute;right:4%;top:-4%;width:58%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.22) 0%,rgba(4,204,24,0) 70%)"></div>
+      <img data-reveal="" src="assets/img/about-exterior.jpg" alt="Patient walking up the steps of NJ Smile Center in Colts Neck" loading="lazy" style="position:absolute;left:0;top:0;width:76%;height:86%;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -36px rgba(10,20,12,0.45)">
+      <img data-reveal="" data-delay="150" src="assets/img/NJSmileCenterJuly7th2026-12.jpg" alt="Patient smiling into a hand mirror after her visit" loading="lazy" style="position:absolute;right:0;bottom:0;width:46%;aspect-ratio:4/5;object-fit:cover;object-position:40% 40%;border-radius:24px;border:8px solid #FFFFFF;box-shadow:0 40px 80px -30px rgba(10,20,12,0.5)">
+      <div data-reveal="" data-delay="300" data-float="" style="position:absolute;left:6%;bottom:2%;display:flex;align-items:center;gap:12px;background:#0E0F0E;color:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 26px 50px -20px rgba(0,0,0,0.55)">
+        <img src="assets/img/logo-mark.png" alt="" aria-hidden="true" style="width:40px;height:40px;border-radius:12px;background:#FFFFFF;object-fit:contain;padding:5px;box-sizing:border-box">
+        <div><p style="margin:0 0 3px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">VISIT US</p><p style="margin:0;font:600 14px/1.3 'Figtree',sans-serif;color:#fff;text-wrap:pretty">317 Route 34, Suite 203</p></div>
+      </div>
+    </div>
+    <div>
+      <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">ABOUT NJ SMILE CENTER</p>
+      <h2 id="about-h" data-reveal="" data-delay="80" style="margin:0 0 24px;font:600 clamp(40px,4.4vw,64px)/1.05 'Outfit',sans-serif;letter-spacing:-0.025em;color:#121513;text-wrap:balance;text-transform:capitalize">A personal approach to your smile.</h2>
+      <p data-reveal="" data-delay="160" style="margin:0 0 36px;max-width:520px;font:400 18px/1.65 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Every smile begins with a conversation. We take time to understand your goals, then bring together cosmetic artistry, restorative expertise and advanced technology to create a plan that's entirely yours.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:38px">
+        <div data-reveal="" data-delay="220" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;padding:22px;box-shadow:0 16px 40px -24px rgba(10,20,12,0.28);transition:transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease" style-hover="transform:translateY(-4px);box-shadow:0 28px 50px -24px rgba(10,20,12,0.35)">
+          <p style="margin:0 0 6px;font:600 19px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Cosmetic artistry</p><p style="margin:0;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Veneers, bonding and complete smile design.</p>
+        </div>
+        <div data-reveal="" data-delay="300" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;padding:22px;box-shadow:0 16px 40px -24px rgba(10,20,12,0.28);transition:transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease" style-hover="transform:translateY(-4px);box-shadow:0 28px 50px -24px rgba(10,20,12,0.35)">
+          <p style="margin:0 0 6px;font:600 19px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Complete care</p><p style="margin:0;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">General and restorative, all under one roof.</p>
+        </div>
+      </div>
+      <a data-reveal="" data-delay="360" href="#doctor" style="display:inline-flex;align-items:center;gap:10px;background:#0E0F0E;color:#fff;padding:18px 26px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 30px -14px rgba(0,0,0,0.6);transition:transform .2s ease, background .2s ease;text-transform:capitalize;justify-content:center;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#0B8600;color:#fff;transform:translateY(-2px)">Meet Dr. Vocaturo <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="services-h" style="padding:0 12px;background:#FFFFFF;scroll-margin-top:90px">
+  <div style="position:relative;border-radius:32px;background:#0E0F0E;overflow:hidden">
+    <div aria-hidden="true" data-float="" style="position:absolute;left:-10%;top:-20%;width:50%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.18) 0%,rgba(4,204,24,0) 65%)"></div>
+    <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(80px,9vw,130px) clamp(24px,4vw,56px);box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:48px">
+        <div>
+          <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">WHAT WE PROVIDE</p>
+          <h2 id="services-h" data-reveal="" data-delay="80" style="margin:0;max-width:720px;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-wrap:balance;text-transform:capitalize">Artistry for your smile. Care for everything behind it.</h2>
+        </div>
+        <div data-reveal="" data-delay="160" role="tablist" aria-label="Treatment categories" style="display:flex;gap:4px;padding:6px;border-radius:999px;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08)">
+          <sc-for list="{{ svcTabs }}" as="t" hint-placeholder-count="2">
+            <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="border:0;border-radius:999px;padding:14px 22px;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;background:{{ t.bg }};color:{{ t.color }};transition:background .2s ease;text-transform:capitalize">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ svcCols }};gap:clamp(28px,4vw,64px);align-items:stretch">
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ svcList }}" as="s" hint-placeholder-count="7">
+            <li>
+              <button type="button" aria-pressed="{{ s.sel }}" onClick="{{ s.pick }}" onMouseEnter="{{ s.hover }}" style="display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:20px 22px;border-radius:20px;border:1px solid {{ s.border }};background:{{ s.bg }};cursor:pointer;transition:background .2s ease, transform .2s cubic-bezier(.2,.7,.2,1);transform:{{ s.shift }}">
+                <span style="font:700 12px/1 'Figtree',sans-serif;letter-spacing:.1em;color:{{ s.numColor }};text-wrap:pretty">{{ s.n }}</span>
+                <span style="flex:1;font:600 clamp(19px,1.6vw,23px)/1.2 'Outfit',sans-serif;color:{{ s.color }};text-transform:capitalize;text-wrap:pretty">{{ s.name }}</span>
+                <span aria-hidden="true" style="font:600 18px/1 'Figtree',sans-serif;color:{{ s.arrow }};transform:{{ s.arrowRot }};transition:transform .25s ease;text-wrap:pretty">→</span>
+              </button>
+              <sc-if value="{{ s.inline }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:8px;border-radius:20px;overflow:hidden;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08)">
+                  <img ref="{{ svcImgRef }}" src="{{ s.img }}" alt="{{ s.alt }}" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:{{ s.pos }}">
+                  <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px">
+                    <p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.86);text-wrap:pretty">{{ s.desc }}</p>
+                    <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:#04CC18;color:#0A0B0A;padding:15px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="color:#0A0B0A">Ask about this</a>
+                  </div>
+                </div>
+              </sc-if>
+            </li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{ svcPreview }}" hint-placeholder-val="{{ true }}"><div style="position:relative;min-height:440px;border-radius:28px;overflow:hidden;background:#1C1E1C;box-shadow:0 50px 90px -40px rgba(0,0,0,0.9)">
+          <img key="{{ svc.name }}" ref="{{ svcImgRef }}" src="{{ svc.img }}" alt="{{ svc.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ svc.pos }}">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,8,0) 45%,rgba(8,9,8,0.85) 100%)"></div>
+          <div style="position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px">
+            <div style="flex:1 1 240px"><p style="margin:0 0 8px;font:600 28px/1.1 'Outfit',sans-serif;color:#fff;text-transform:capitalize;text-wrap:balance">{{ svc.name }}</p><p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.86);text-wrap:pretty">{{ svc.desc }}</p></div>
+            <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:16px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;transition:background .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Ask about this</a>
+          </div>
+        </div></sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doctor" aria-labelledby="doctor-h" style="background:#FFFFFF;scroll-margin-top:90px">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(24px,4vw,56px) clamp(56px,6vw,88px);box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(56px,7vw,112px);align-items:center">
+    <div>
+      <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">MEET DR. VOCATURO</p>
+      <h2 id="doctor-h" data-reveal="" data-delay="80" style="margin:0 0 18px;font:600 clamp(40px,4.4vw,64px)/1.05 'Outfit',sans-serif;letter-spacing:-0.025em;color:#121513;text-wrap:balance;text-transform:capitalize">Dentistry where science meets artistry.</h2>
+      <p data-reveal="" data-delay="140" style="margin:0 0 22px;font:600 15px/1.5 'Figtree',sans-serif;color:#121513;text-wrap:pretty">Anthony J. Vocaturo, DDS, AAACD, FACE, FAGD, FIADFE</p>
+      <p data-reveal="" data-delay="200" style="margin:0 0 36px;max-width:540px;font:400 18px/1.65 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Dr. Vocaturo combines clinical precision with an artist's eye — from subtle refinements to complete smile transformations, including smiles prepared for the pageant stage.</p>
+      <ul style="list-style:none;margin:0 0 38px;padding:0;display:flex;flex-direction:column;gap:12px">
+        <li data-reveal="" data-delay="240" style="display:flex;align-items:center;gap:18px;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;padding:18px 22px;box-shadow:0 16px 40px -26px rgba(10,20,12,0.3);transition:transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease;text-wrap:pretty" style-hover="transform:translateX(6px);border-color:#04CC18">
+          <span style="flex-shrink:0;width:48px;height:48px;border-radius:14px;background:#0E0F0E;color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Figtree',sans-serif;text-wrap:pretty">01</span>
+          <div><p style="margin:0 0 3px;font:600 18px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">AACD Accredited Member</p><p style="margin:0;font:400 14px/1.45 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">One of fewer than 500 dentists worldwide</p></div>
+        </li>
+        <li data-reveal="" data-delay="300" style="display:flex;align-items:center;gap:18px;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;padding:18px 22px;box-shadow:0 16px 40px -26px rgba(10,20,12,0.3);transition:transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease;text-wrap:pretty" style-hover="transform:translateX(6px);border-color:#04CC18">
+          <span style="flex-shrink:0;width:48px;height:48px;border-radius:14px;background:#0E0F0E;color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Figtree',sans-serif;text-wrap:pretty">02</span>
+          <div><p style="margin:0 0 3px;font:600 18px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">New Jersey Top Dentist</p><p style="margin:0;font:400 14px/1.45 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Recognized every year since 2013</p></div>
+        </li>
+        <li data-reveal="" data-delay="360" style="display:flex;align-items:center;gap:18px;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;padding:18px 22px;box-shadow:0 16px 40px -26px rgba(10,20,12,0.3);transition:transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease;text-wrap:pretty" style-hover="transform:translateX(6px);border-color:#04CC18">
+          <span style="flex-shrink:0;width:48px;height:48px;border-radius:14px;background:#0E0F0E;color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Figtree',sans-serif;text-wrap:pretty">03</span>
+          <div><p style="margin:0 0 3px;font:600 18px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Board Accredited Cosmetic Dentist</p><p style="margin:0;font:400 14px/1.45 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Fellowship in General &amp; Family Dentistry</p></div>
+        </li>
+      </ul>
+      <div data-reveal="" data-delay="420" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:18px 26px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 30px -14px rgba(4,204,24,0.85);transition:transform .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="transform:translateY(-2px);color:#0A0B0A">Book an appointment</a>
+        <a href="#work" style="display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #121513;color:#121513;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#121513;color:#fff">See Smile Transformations</a>
+      </div>
+    </div>
+    <div style="position:relative;padding:0 0 40px 40px">
+      <div aria-hidden="true" data-float="" style="position:absolute;left:0;top:10%;width:70%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.22) 0%,rgba(4,204,24,0) 70%)"></div>
+      <div data-reveal="" style="position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.8;background:#E7ECE8;box-shadow:0 50px 90px -40px rgba(10,20,12,0.5)">
+        <img src="assets/media/dr-vocaturo.avif" alt="Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:46% 28%">
+      </div>
+      <div data-reveal="" data-delay="200" data-float="" style="position:absolute;left:0;bottom:0;background:#0E0F0E;border-radius:22px;padding:18px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,0.6);max-width:260px">
+        <p style="margin:0 0 6px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">PAGEANT SMILES</p>
+        <p style="margin:0;font:500 15px/1.45 'Figtree',sans-serif;color:#fff;text-wrap:pretty">Hundreds of contestants from more than 30 states, for close to two decades.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(24px,4vw,56px) clamp(88px,10vw,140px);box-sizing:border-box">
+    <p data-reveal="" style="margin:0 0 22px;text-align:center;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#5B645E;text-wrap:pretty">RECOGNIZED &amp; ACCREDITED</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px">
+      <div data-reveal="" data-delay="0" style="display:flex;align-items:center;justify-content:center;height:clamp(118px,12vw,150px);background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><img src="assets/media/aacd-accredited.avif" alt="AACD Accredited Esthetic Dental Professional seal" loading="lazy" style="height:96px;width:auto"></div>
+      <div data-reveal="" data-delay="80" style="display:flex;align-items:center;justify-content:center;height:clamp(118px,12vw,150px);background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><img src="assets/media/top-dentist-2025.avif" alt="NJ Top Dentists — Top Dentist 2025" loading="lazy" style="height:104px;width:auto"></div>
+      <div data-reveal="" data-delay="160" style="display:flex;align-items:center;justify-content:center;height:clamp(118px,12vw,150px);background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><img src="assets/media/top-100-doctors.avif" alt="Top 100 Doctors emblem" loading="lazy" style="height:96px;width:auto"></div>
+      <div data-reveal="" data-delay="240" style="display:flex;align-items:center;justify-content:center;height:clamp(118px,12vw,150px);background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><img src="assets/media/community-choice-2025.avif" alt="2025 Official Community's Choice Awards, Monmouth County Winner" loading="lazy" style="height:104px;width:auto"></div>
+      <div data-reveal="" data-delay="320" style="display:flex;align-items:center;justify-content:center;height:clamp(118px,12vw,150px);background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><img src="assets/media/aacd-member.avif" alt="American Academy of Cosmetic Dentistry Accredited Member" loading="lazy" style="height:56px;width:auto;max-width:80%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h" style="padding:0 12px 12px;background:#FFFFFF;scroll-margin-top:90px">
+  <div style="position:relative;border-radius:32px;background:#0E0F0E;overflow:hidden">
+    <div aria-hidden="true" data-float="" style="position:absolute;right:-12%;bottom:-30%;width:55%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.16) 0%,rgba(4,204,24,0) 65%)"></div>
+    <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(80px,9vw,130px) clamp(24px,4vw,56px);box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px">
+        <div>
+          <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">OUR WORK</p>
+          <h2 id="work-h" data-reveal="" data-delay="80" style="margin:0;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-transform:capitalize;text-wrap:balance">The work speaks for itself.</h2>
+        </div>
+        <p data-reveal="" data-delay="160" style="margin:0;max-width:380px;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">Real smiles from our Colts Neck office. Drag the green handle to compare before and after. Individual results vary.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ workCols }};gap:16px">
+        <div data-reveal="" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,0.9)">
+          <div ref="{{ baRef }}" role="slider" tabIndex="0" aria-label="{{ baAria }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ baRound }}" onKeyDown="{{ baKey }}" onPointerDown="{{ baDown }}" style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;background:#2A2C2A">
+            <img src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
+            <img src="{{ cur.after }}" alt="{{ cur.afterAlt }}" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;clip-path:{{ baClip }}">
+            <span style="position:absolute;top:16px;left:16px;padding:10px 14px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">BEFORE</span>
+            <span style="position:absolute;top:16px;right:16px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">AFTER</span>
+            <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:{{ baLeft }};width:3px;margin-left:-1.5px;background:#04CC18">
+              <div data-pulse="" style="position:absolute;top:50%;left:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:999px;background:#04CC18;box-shadow:0 0 0 8px rgba(4,204,24,0.25), 0 12px 30px -6px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;gap:10px">
+                <span style="width:8px;height:8px;border-left:2.5px solid #0A0B0A;border-bottom:2.5px solid #0A0B0A;transform:rotate(45deg)"></span>
+                <span style="width:8px;height:8px;border-right:2.5px solid #0A0B0A;border-top:2.5px solid #0A0B0A;transform:rotate(45deg)"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div data-reveal="" data-delay="80" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+              <div>
+                <p style="margin:0 0 6px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">SMILE TRANSFORMATION</p>
+                <p aria-live="polite" style="margin:0;font:600 34px/1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-wrap:pretty">{{ caseNum }}<span style="font:500 16px/1 'Figtree',sans-serif;color:rgba(255,255,255,0.55);text-wrap:pretty"> / {{ caseTotal }}</span></p>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button type="button" onClick="{{ casePrev }}" aria-label="Previous smile" style="width:52px;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.25);background:transparent;color:#fff;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#121513">←</button>
+                <button type="button" onClick="{{ caseNext }}" aria-label="Next smile" style="width:52px;height:52px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.9);transition:transform .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px)">→</button>
+              </div>
+            </div>
+            <div role="tablist" aria-label="Choose a smile" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ cases }}" as="c" hint-placeholder-count="5">
+                <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="position:relative;padding:0;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid {{ c.border }};background:#0E0F0E;cursor:pointer;opacity:{{ c.op }};transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)">
+                  <img src="{{ c.after }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+                </button>
+              </sc-for>
+            </div>
+            <p style="margin:0;font:400 14px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Every smile is planned around the patient's features, function and goals — from veneers and crowns to complete makeovers.</p>
+          </div>
+          <a data-reveal="" data-delay="160" href="#contact" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px;border-radius:28px;background:#04CC18;color:#0A0B0A;box-shadow:0 24px 50px -24px rgba(4,204,24,0.7);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-4px);color:#0A0B0A">
+            <span><span style="display:block;font:600 22px/1.15 'Outfit',sans-serif;color:#0A0B0A;text-transform:capitalize;text-wrap:pretty">Imagine your new smile</span><span style="display:block;margin-top:4px;font:500 14px/1.4 'Figtree',sans-serif;color:#0A0B0A;text-wrap:pretty">Book a consultation with Dr. Vocaturo</span></span>
+            <span aria-hidden="true" style="flex-shrink:0;width:48px;height:48px;border-radius:999px;background:#0A0B0A;color:#04CC18;display:flex;align-items:center;justify-content:center;font:600 20px/1 'Figtree',sans-serif;text-wrap:pretty">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="team" aria-labelledby="team-h" style="background:#FFFFFF;scroll-margin-top:90px">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(24px,4vw,56px) clamp(64px,7vw,104px);box-sizing:border-box">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px">
+      <div><p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">MEET THE TEAM</p><h2 id="team-h" data-reveal="" data-delay="80" style="margin:0;max-width:980px;font:600 clamp(40px,4.4vw,64px)/1.05 'Outfit',sans-serif;letter-spacing:-0.025em;color:#121513;text-wrap:balance;text-transform:capitalize">The people who make every visit feel personal.</h2></div>
+      
+    </div>
+    <div data-reveal="" style="position:relative;border-radius:32px;overflow:hidden;width:100%;aspect-ratio:{{ teamAR }};margin-bottom:28px;box-shadow:0 50px 90px -44px rgba(10,20,12,0.55)">
+      <img src="assets/img/team-group.jpg" alt="The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%">
+      <div data-float="" style="position:absolute;left:24px;bottom:24px;background:#FFFFFF;border-radius:20px;padding:16px 20px;box-shadow:0 24px 50px -20px rgba(0,0,0,0.55)"><p style="margin:0 0 4px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">OUR COLTS NECK TEAM</p><p style="margin:0;font:600 16px/1.3 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Getting to know you by name</p></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:8px">
+      <div><p style="margin:0 0 4px;font:600 22px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Meet our doctors &amp; team</p><p style="margin:0;font:500 14px/1.4 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Use the arrows to browse everyone on the team.</p></div>
+      <div style="display:flex;gap:8px">
+  <button type="button" onClick="{{ teamPrev }}" aria-label="Previous" style="width:56px;height:56px;border-radius:999px;border:1.5px solid #121513;background:transparent;color:#121513;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize" style-hover="background:#121513;color:#fff">←</button>
+  <button type="button" onClick="{{ teamNext }}" aria-label="Next" style="width:56px;height:56px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.9);transition:transform .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px)">→</button>
+</div>
+    </div>
+    <ul ref="{{ teamRef }}" style="list-style:none;margin:0;padding:16px 0 40px;align-items:stretch;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
+      <sc-for list="{{ team }}" as="m" hint-placeholder-count="5">
+        <li style="position:relative;flex:0 0 clamp(230px,21vw,280px);scroll-snap-align:start;text-wrap:pretty">
+          <sc-if value="{{ m.isPerson }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;padding:10px" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)">
+            <div style="position:relative;aspect-ratio:4/4.6;border-radius:18px;overflow:hidden;background:#EEF2EF">
+              <sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ m.img }}" alt="{{ m.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ m.pos }}"></sc-if>
+              <sc-if value="{{ m.noImg }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0E0F0E"><span aria-hidden="true" style="font:600 96px/1 'Outfit',sans-serif;color:#04CC18;text-transform:capitalize;text-wrap:pretty">{{ m.initial }}</span></div></sc-if>
+            </div>
+            <div style="padding:16px 10px 10px"><p style="margin:0 0 4px;font:600 19px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">{{ m.name }}</p><p style="margin:0;font:500 14px/1.4 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">{{ m.role }}</p></div>
+          </div>
+          </sc-if>
+          <sc-if value="{{ m.isCta }}" hint-placeholder-val="{{ false }}">
+            <a href="#team" data-future-url="/team" style="display:flex;flex-direction:column;justify-content:space-between;position:absolute;inset:0;box-sizing:border-box;padding:24px;border-radius:24px;background:#0E0F0E;color:#fff;box-shadow:0 20px 44px -28px rgba(10,20,12,0.5);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.6);color:#fff">
+              <img src="assets/img/logo-mark.png" alt="" aria-hidden="true" style="width:56px;height:56px;object-fit:contain">
+              <div>
+                <p style="margin:0 0 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">THE FULL TEAM</p>
+                <p style="margin:0 0 12px;font:600 30px/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-transform:capitalize;text-wrap:balance">Meet The Team</p>
+                <p style="margin:0 0 20px;font:400 14px/1.5 'Figtree',sans-serif;color:rgba(255,255,255,0.75);text-wrap:pretty">Get to know every doctor, hygienist and team member.</p>
+                <span style="display:inline-flex;align-items:center;gap:10px;background:#04CC18;color:#0A0B0A;padding:15px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.85);text-wrap:pretty">View full team →</span>
+              </div>
+            </a>
+          </sc-if>
+        </li>
+      </sc-for>
+    </ul>
+  </div>
+</section>
+
+<section id="technology" aria-labelledby="tech-h" style="padding:0 12px;background:#FFFFFF;scroll-margin-top:90px">
+  <div style="position:relative;border-radius:32px;background:#0E0F0E;overflow:hidden">
+    <div aria-hidden="true" data-float="" style="position:absolute;right:-10%;top:-20%;width:50%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.18) 0%,rgba(4,204,24,0) 65%)"></div>
+    <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(80px,9vw,130px) clamp(24px,4vw,56px);box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px">
+        <div><p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">ADVANCED TECHNOLOGY</p><h2 id="tech-h" data-reveal="" data-delay="80" style="margin:0;max-width:700px;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-wrap:balance;text-transform:capitalize">Understand your smile before we treat it.</h2></div>
+        <p data-reveal="" data-delay="160" style="margin:0;max-width:400px;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">We invest in technology that helps us see your smile, bite and function clearly — and plan with you.</p>
+      </div>
+      <div data-reveal="" role="tablist" aria-label="Technology" style="display:flex;flex-wrap:nowrap;gap:8px;margin:0 calc(-1 * clamp(24px,4vw,56px)) 20px;padding:0 clamp(24px,4vw,56px) 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch">
+        <sc-for list="{{ techTabs }}" as="t" hint-placeholder-count="3">
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:999px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.color }};font:700 14px/1 'Figtree',sans-serif;cursor:pointer;transition:background .2s ease;text-transform:capitalize;justify-content:center"><span style="opacity:.6">{{ t.n }}</span>{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:{{ techCols }};gap:clamp(24px,4vw,64px);align-items:center;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,0.9)">
+        <div style="position:relative;width:100%;max-width:{{ techVidMax }};justify-self:center;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,0.9)">
+          <div ref="{{ techVideoBox }}" style="position:absolute;inset:0"></div>
+          <button type="button" onClick="{{ techToggle }}" aria-label="{{ techPlayLabel }}" style="position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 6px;border:0;border-radius:999px;background:#FFFFFF;color:#121513;font:700 13px/1 'Figtree',sans-serif;cursor:pointer;box-shadow:0 14px 30px -12px rgba(0,0,0,0.7);text-transform:capitalize">
+            <span aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:#04CC18;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Figtree',sans-serif;color:#0A0B0A;text-wrap:pretty">{{ techPlayIcon }}</span>{{ techPlayText }}
+          </button>
+          <button type="button" onClick="{{ techMute }}" aria-label="{{ techMuteLabel }}" style="position:absolute;right:14px;bottom:14px;z-index:2;height:48px;padding:0 16px;border:0;border-radius:999px;background:rgba(14,15,14,0.8);color:#fff;font:700 13px/1 'Figtree',sans-serif;cursor:pointer;backdrop-filter:blur(6px);text-transform:capitalize">{{ techMuteText }}</button>
+        </div>
+        <div ref="{{ techTextRef }}" style="max-width:640px;padding:clamp(20px,2.4vw,36px) clamp(18px,2.6vw,44px) clamp(24px,2.4vw,36px) 8px">
+          <p style="margin:0 0 14px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">{{ tech.kicker }}</p>
+          <h3 style="margin:0 0 20px;font:600 clamp(30px,3vw,44px)/1.08 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-transform:capitalize;text-wrap:balance">{{ tech.title }}</h3>
+          <p style="margin:0 0 22px;padding-left:18px;border-left:3px solid #04CC18;font:500 clamp(17px,1.35vw,19px)/1.6 'Figtree',sans-serif;color:#fff;text-wrap:pretty">{{ tech.lead }}</p>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ techParas }}" as="para" hint-placeholder-count="3"><p style="margin:0;font:400 15px/1.7 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">{{ para }}</p></sc-for>
+          </div>
+          <sc-if value="{{ techCanExpand }}" hint-placeholder-val="{{ false }}">
+            <button type="button" aria-expanded="{{ techMoreExp }}" onClick="{{ techToggleMore }}" style="margin-top:18px;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#fff;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;text-transform:capitalize">{{ techMoreLabel }}<span aria-hidden="true" style="color:#04CC18;transform:{{ techMoreRot }};transition:transform .25s ease">↓</span></button>
+          </sc-if>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px">
+        <div data-reveal="" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:clamp(18px,2vw,24px);transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s ease" style-hover="transform:translateY(-5px);border-color:rgba(4,204,24,0.5)"><p style="margin:0 0 8px;font:600 19px/1.2 'Outfit',sans-serif;color:#fff;text-transform:capitalize;text-wrap:balance">Digital X-rays</p><p style="margin:0;font:400 14px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Clear images in seconds for faster, more informed care.</p></div>
+        <div data-reveal="" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:clamp(18px,2vw,24px);transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s ease" style-hover="transform:translateY(-5px);border-color:rgba(4,204,24,0.5)"><p style="margin:0 0 8px;font:600 19px/1.2 'Outfit',sans-serif;color:#fff;text-transform:capitalize;text-wrap:balance">CBCT 3D imaging</p><p style="margin:0;font:400 14px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">A full view of teeth, roots and bone for implant planning.</p></div>
+        <div data-reveal="" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:clamp(18px,2vw,24px);transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s ease" style-hover="transform:translateY(-5px);border-color:rgba(4,204,24,0.5)"><p style="margin:0 0 8px;font:600 19px/1.2 'Outfit',sans-serif;color:#fff;text-transform:capitalize;text-wrap:balance">BioLase diode laser</p><p style="margin:0;font:400 14px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Precise soft-tissue care, including gumline contouring.</p></div>
+        <div data-reveal="" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:clamp(18px,2vw,24px);transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s ease" style-hover="transform:translateY(-5px);border-color:rgba(4,204,24,0.5)"><p style="margin:0 0 8px;font:600 19px/1.2 'Outfit',sans-serif;color:#fff;text-transform:capitalize;text-wrap:balance">LiteTouch™ laser</p><p style="margin:0;font:400 14px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Laser dentistry designed around your comfort.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" aria-labelledby="testi-h" style="background:#FFFFFF;scroll-margin-top:90px">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(24px,4vw,56px);box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+    <div>
+      <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">PATIENT STORIES</p>
+      <h2 id="testi-h" data-reveal="" data-delay="80" style="margin:0 0 22px;font:600 clamp(40px,4.4vw,64px)/1.05 'Outfit',sans-serif;letter-spacing:-0.025em;color:#121513;text-transform:capitalize;text-wrap:balance">See what people are saying.</h2>
+      <p data-reveal="" data-delay="140" style="margin:0 0 34px;max-width:420px;font:400 17px/1.65 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Real words from patients of our Colts Neck office.</p>
+      <div data-reveal="" data-delay="200" style="display:flex;align-items:center;gap:20px"><div style="display:flex;gap:8px">
+  <button type="button" onClick="{{ tPrev }}" aria-label="Previous" style="width:56px;height:56px;border-radius:999px;border:1.5px solid #121513;background:transparent;color:#121513;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize" style-hover="background:#121513;color:#fff">←</button>
+  <button type="button" onClick="{{ tNext }}" aria-label="Next" style="width:56px;height:56px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.9);transition:transform .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px)">→</button>
+</div><span style="font:700 14px/1 'Figtree',sans-serif;letter-spacing:.08em;color:#5B645E;text-wrap:pretty">{{ tCounter }}</span></div>
+    </div>
+    <figure data-reveal="" onMouseEnter="{{ tPause }}" onMouseLeave="{{ tResume }}" aria-live="polite" style="position:relative;margin:0;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:32px;padding:clamp(32px,4vw,56px);box-shadow:0 50px 90px -46px rgba(10,20,12,0.5);overflow:hidden">
+      <span aria-hidden="true" style="width:{{ qSize }};height:{{ qSize }};margin-bottom:24px;border-radius:20px;background:#04CC18;color:#0A0B0A;display:flex;align-items:center;justify-content:center;font:700 {{ qFont }}/1 'Outfit',sans-serif;padding-top:{{ qPad }};box-sizing:border-box;box-shadow:0 18px 36px -14px rgba(4,204,24,0.8);text-transform:capitalize;text-wrap:pretty">“</span>
+      <blockquote ref="{{ quoteRef }}" style="margin:0 0 32px;font:500 clamp(20px,1.8vw,26px)/1.5 'Figtree',sans-serif;color:#121513;text-wrap:pretty">{{ testi.quote }}</blockquote>
+      <figcaption style="display:flex;align-items:center;gap:14px;text-wrap:pretty">
+        <span aria-hidden="true" style="width:50px;height:50px;border-radius:999px;background:#0E0F0E;color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 18px/1 'Outfit',sans-serif;text-transform:capitalize;text-wrap:pretty">{{ testi.initial }}</span>
+        <span><span style="display:block;font:600 18px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">{{ testi.name }}</span><span style="display:block;font:500 14px/1.4 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">NJ Smile Center patient</span></span>
+      </figcaption>
+      <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:5px;background:#EEF2EF"><div ref="{{ tBarRef }}" style="height:100%;width:100%;background:#04CC18;transform-origin:left;transform:scaleX(0)"></div></div>
+    </figure>
+  </div>
+</section>
+
+<section id="financing" aria-labelledby="fin-h" style="padding:0 12px;background:#FFFFFF;scroll-margin-top:90px">
+  <div style="position:relative;border-radius:32px;background:#0E0F0E;overflow:hidden">
+    <div aria-hidden="true" data-float="" style="position:absolute;right:-8%;top:-30%;width:45%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.2) 0%,rgba(4,204,24,0) 65%)"></div>
+    <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(72px,8vw,120px) clamp(24px,4vw,56px);box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:44px">
+        <div>
+          <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">MEMBERSHIP &amp; FINANCING</p>
+          <h2 id="fin-h" data-reveal="" data-delay="80" style="margin:0;max-width:680px;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-wrap:balance;text-transform:capitalize">Invest in your smile <span style="color:#04CC18">with confidence.</span></h2>
+        </div>
+        <a data-reveal="" data-delay="160" href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:19px 28px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="transform:translateY(-2px);background:#fff;color:#0A0B0A">Discuss your options →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px">
+        <div data-reveal="" style="background:#FFFFFF;border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.9);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)">
+  <span style="display:inline-block;margin-bottom:28px;padding:9px 13px;border-radius:999px;background:#0E0F0E;color:#04CC18;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">IN-OFFICE</span>
+  <p style="margin:0 0 10px;font:600 24px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Signature Membership Plan</p>
+  <p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Our in-office plan — our team will walk you through what's included.</p>
+</div>
+        <div data-reveal="" style="background:#FFFFFF;border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.9);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)">
+  <span style="display:inline-block;margin-bottom:28px;padding:9px 13px;border-radius:999px;background:#0E0F0E;color:#04CC18;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">FINANCING</span>
+  <p style="margin:0 0 10px;font:600 24px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Cherry financing</p>
+  <p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">A patient payment option available through our office.</p>
+</div>
+        <div data-reveal="" style="background:#FFFFFF;border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.9);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)">
+  <span style="display:inline-block;margin-bottom:28px;padding:9px 13px;border-radius:999px;background:#0E0F0E;color:#04CC18;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">FINANCING</span>
+  <p style="margin:0 0 10px;font:600 24px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">CareCredit</p>
+  <p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">A healthcare credit option many patients already know.</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h" style="background:#FFFFFF;scroll-margin-top:90px">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(88px,10vw,150px) clamp(24px,4vw,56px);box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,88px);align-items:start">
+    <div>
+      <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">GET STARTED</p>
+      <h2 id="contact-h" data-reveal="" data-delay="80" style="margin:0 0 22px;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#121513;text-transform:capitalize;text-wrap:balance">Let's talk about your smile.</h2>
+      <p data-reveal="" data-delay="140" style="margin:0 0 36px;max-width:480px;font:400 18px/1.65 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Share your goals or request an appointment. Our team will reach out personally to find a time that works for you.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-bottom:14px">
+        <div data-reveal="" data-delay="200" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;padding:22px" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><p style="margin:0 0 10px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">VISIT</p><address style="font-style:normal;font:500 15px/1.6 'Figtree',sans-serif;color:#121513;text-wrap:pretty">317 Route 34, Suite 203<br>Colts Neck, NJ 07722</address></div>
+        <div data-reveal="" data-delay="260" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;padding:22px" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)"><p style="margin:0 0 10px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600;text-wrap:pretty">CALL OR EMAIL</p><a href="tel:+17326772777" style="display:block;font:600 22px/1.2 'Outfit',sans-serif;color:#121513;margin-bottom:6px;text-transform:capitalize" style-hover="color:#0B8600">732-677-2777</a><a href="mailto:info@njsmilecenter.com" style="font:600 14px/1.4 'Figtree',sans-serif;color:#0B8600">info@njsmilecenter.com</a><p style="margin:6px 0 0;font:400 13px/1.4 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Fax 732-677-2778</p></div>
+      </div>
+      <div data-reveal="" data-delay="320" style="position:relative;border-radius:24px;overflow:hidden;height:300px;background:#EEF2EF;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45)">
+        <iframe title="Map showing NJ Smile Center in Colts Neck, NJ" src="https://www.google.com/maps?q=317+Route+34+Suite+203+Colts+Neck+NJ+07722&amp;output=embed" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=317+Route+34+Suite+203+Colts+Neck+NJ+07722" target="_blank" rel="noopener" style="position:absolute;left:14px;bottom:14px;background:#0E0F0E;color:#fff;padding:15px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,0.6);text-transform:capitalize" style-hover="background:#04CC18;color:#0A0B0A">Get directions →</a>
+      </div>
+    </div>
+    <div data-reveal="" data-delay="120" style="position:relative;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:32px;padding:clamp(28px,3.4vw,48px);box-shadow:0 60px 100px -50px rgba(10,20,12,0.55)">
+      <div aria-hidden="true" style="position:absolute;left:32px;right:32px;top:-1px;height:4px;border-radius:0 0 4px 4px;background:#04CC18"></div>
+      <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onSubmit }}" noValidate="" aria-labelledby="form-h">
+          <p id="form-h" style="margin:0 0 6px;font:600 28px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Request an appointment</p>
+          <p style="margin:0 0 28px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Fields marked * are required. Please don't include medical or insurance details.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px">
+            <div style="grid-column:1 / -1">
+  <label for="f-name" style="display:block;margin-bottom:8px;font:600 14px/1 'Figtree',sans-serif;color:#121513">Full name *</label>
+  <input id="f-name" name="name" type="text" autoComplete="name" value="{{ f.name }}" onChange="{{ onField }}" aria-invalid="{{ inv.name }}" aria-describedby="e-name" style="width:100%;box-sizing:border-box;height:56px;padding:0 18px;border-radius:14px;border:1.5px solid {{ bd.name }};background:#F6F8F6;font:500 16px/1 'Figtree',sans-serif;color:#121513;outline:none;transition:border-color .15s ease, box-shadow .15s ease" style-focus="border-color:#0B8600;background:#fff;box-shadow:0 0 0 4px rgba(4,204,24,0.18)">
+  <sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><p id="e-name" role="alert" style="margin:8px 0 0;font:600 13px/1.4 'Figtree',sans-serif;color:#C0261A;text-wrap:pretty">{{ err.name }}</p></sc-if>
+</div>
+            <div style="">
+  <label for="f-email" style="display:block;margin-bottom:8px;font:600 14px/1 'Figtree',sans-serif;color:#121513">Email *</label>
+  <input id="f-email" name="email" type="email" autoComplete="email" value="{{ f.email }}" onChange="{{ onField }}" aria-invalid="{{ inv.email }}" aria-describedby="e-email" style="width:100%;box-sizing:border-box;height:56px;padding:0 18px;border-radius:14px;border:1.5px solid {{ bd.email }};background:#F6F8F6;font:500 16px/1 'Figtree',sans-serif;color:#121513;outline:none;transition:border-color .15s ease, box-shadow .15s ease" style-focus="border-color:#0B8600;background:#fff;box-shadow:0 0 0 4px rgba(4,204,24,0.18)">
+  <sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><p id="e-email" role="alert" style="margin:8px 0 0;font:600 13px/1.4 'Figtree',sans-serif;color:#C0261A;text-wrap:pretty">{{ err.email }}</p></sc-if>
+</div>
+            <div style="">
+  <label for="f-phone" style="display:block;margin-bottom:8px;font:600 14px/1 'Figtree',sans-serif;color:#121513">Phone *</label>
+  <input id="f-phone" name="phone" type="tel" autoComplete="tel" value="{{ f.phone }}" onChange="{{ onField }}" aria-invalid="{{ inv.phone }}" aria-describedby="e-phone" style="width:100%;box-sizing:border-box;height:56px;padding:0 18px;border-radius:14px;border:1.5px solid {{ bd.phone }};background:#F6F8F6;font:500 16px/1 'Figtree',sans-serif;color:#121513;outline:none;transition:border-color .15s ease, box-shadow .15s ease" style-focus="border-color:#0B8600;background:#fff;box-shadow:0 0 0 4px rgba(4,204,24,0.18)">
+  <sc-if value="{{ err.phone }}" hint-placeholder-val="{{ false }}"><p id="e-phone" role="alert" style="margin:8px 0 0;font:600 13px/1.4 'Figtree',sans-serif;color:#C0261A;text-wrap:pretty">{{ err.phone }}</p></sc-if>
+</div>
+            <div style="grid-column:1 / -1">
+              <label for="f-interest" style="display:block;margin-bottom:8px;font:600 14px/1 'Figtree',sans-serif;color:#121513">I'm interested in</label>
+              <select id="f-interest" name="interest" value="{{ f.interest }}" onChange="{{ onField }}" style="width:100%;box-sizing:border-box;height:56px;padding:0 18px;border-radius:14px;border:1.5px solid #DCE3DE;background:#F6F8F6;font:500 16px/1 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer" style-focus="border-color:#0B8600;box-shadow:0 0 0 4px rgba(4,204,24,0.18)">
+                <option value="">Select a treatment or topic</option>
+                <sc-for list="{{ interests }}" as="o" hint-placeholder-count="10"><option value="{{ o }}">{{ o }}</option></sc-for>
+              </select>
+            </div>
+            <fieldset style="grid-column:1 / -1;border:0;margin:0;padding:0">
+              <legend style="margin-bottom:10px;padding:0;font:600 14px/1 'Figtree',sans-serif;color:#121513">Preferred contact method</legend>
+              <div style="display:grid;grid-template-columns:{{ radioCols }};gap:8px">
+                <sc-for list="{{ contactOpts }}" as="c" hint-placeholder-count="3">
+                  <label style="grid-column:{{ c.span }};display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid {{ c.border }};background:{{ c.bg }};font:600 14px/1 'Figtree',sans-serif;color:#121513;cursor:pointer;transition:border-color .15s ease"><input type="radio" name="contact" value="{{ c.v }}" checked="{{ c.checked }}" onChange="{{ onField }}" style="accent-color:#0B8600;width:16px;height:16px;margin:0">{{ c.v }}</label>
+                </sc-for>
+              </div>
+            </fieldset>
+            <div style="grid-column:1 / -1">
+              <label for="f-message" style="display:block;margin-bottom:8px;font:600 14px/1 'Figtree',sans-serif;color:#121513">Message <span style="font-weight:500;color:#5B645E">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" value="{{ f.message }}" onChange="{{ onField }}" placeholder="Tell us a little about your goals." style="width:100%;box-sizing:border-box;padding:16px 18px;border-radius:14px;border:1.5px solid #DCE3DE;background:#F6F8F6;font:500 16px/1.5 'Figtree',sans-serif;color:#121513;outline:none;resize:vertical" style-focus="border-color:#0B8600;background:#fff;box-shadow:0 0 0 4px rgba(4,204,24,0.18)"></textarea>
+            </div>
+          </div>
+          <sc-if value="{{ sendError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#FDECEA;font:600 14px/1.5 'Figtree',sans-serif;color:#C0261A;text-wrap:pretty">We couldn't send your request just now. Please try again or call 732-677-2777.</p></sc-if>
+          <button type="submit" disabled="{{ loading }}" aria-busy="{{ loading }}" style="margin-top:26px;width:100%;height:62px;border:0;border-radius:999px;background:{{ submitBg }};color:#0A0B0A;font:700 16px/1 'Figtree',sans-serif;cursor:pointer;box-shadow:0 18px 36px -16px rgba(4,204,24,0.9);transition:transform .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px)">{{ submitLabel }}</button>
+          <p style="margin:14px 0 0;text-align:center;font:400 12px/1.5 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Submitting doesn't confirm an appointment — we'll contact you to schedule.</p>
+        </form>
+      </sc-if>
+      <sc-if value="{{ formDone }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding:24px 0">
+          <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:22px;background:#04CC18;color:#0A0B0A;font:700 30px/1 'Figtree',sans-serif;margin-bottom:28px;box-shadow:0 18px 36px -14px rgba(4,204,24,0.85);text-wrap:pretty">✓</span>
+          <p style="margin:0 0 14px;font:600 34px/1.1 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">Thank you, {{ firstName }}.</p>
+          <p style="margin:0 0 14px;font:400 16px/1.65 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Your request has been received. Our team will reach out by {{ contactPhrase }} to find a time that works for you.</p>
+          <p style="margin:0 0 28px;font:400 14px/1.6 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Need us sooner? Call <a href="tel:+17326772777" style="font-weight:700">732-677-2777</a>.</p>
+          <button type="button" onClick="{{ resetForm }}" style="display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #121513;background:transparent;border-radius:999px;padding:15px 22px;font:700 14px/1 'Figtree',sans-serif;color:#121513;cursor:pointer;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#121513;color:#fff">Send another request</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="padding:0 12px 12px;background:#FFFFFF">
+  <div style="position:relative;border-radius:32px;background:#0E0F0E;overflow:hidden;color:rgba(255,255,255,0.75)">
+    <div aria-hidden="true" data-float="" style="position:absolute;left:-10%;bottom:-40%;width:50%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.16) 0%,rgba(4,204,24,0) 65%)"></div>
+    <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(64px,7vw,104px) clamp(24px,4vw,56px) 32px;box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12)">
+        <div style="max-width:640px">
+          <a href="#top" aria-label="NJ Smile Center — back to homepage top" style="display:inline-block;margin-bottom:28px;border-radius:12px;transition:opacity .2s ease" style-hover="opacity:.8"><img src="assets/img/logo-white.png" alt="NJ Smile Center — Dr. Anthony J. Vocaturo" loading="lazy" style="height:60px;width:auto;display:block;margin-bottom:0"></a>
+          <p style="margin:0;font:600 clamp(30px,3.4vw,48px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-transform:capitalize;text-wrap:balance">Known for beautiful smiles. <span style="color:#04CC18">Trusted for so much more.</span></p>
+        </div>
+        <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:19px 28px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Book an appointment</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:36px 24px;padding:48px 0">
+        <nav aria-label="Services"><p style="margin:0 0 18px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#fff;text-wrap:pretty">WHAT WE PROVIDE</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font:500 15px/1.4 'Figtree',sans-serif"><li><a href="#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Cosmetic dentistry</a></li><li><a href="#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">General dentistry</a></li><li><a href="#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Invisalign</a></li><li><a href="#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Whitening</a></li><li><a href="#technology" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Technology</a></li></ul></nav>
+        <nav aria-label="Practice"><p style="margin:0 0 18px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#fff;text-wrap:pretty">PRACTICE</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font:500 15px/1.4 'Figtree',sans-serif"><li><a href="#doctor" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Dr. Vocaturo</a></li><li><a href="#team" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Our team</a></li><li><a href="#work" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Our work</a></li><li><a href="#testimonials" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Testimonials</a></li><li><a href="#financing" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Membership &amp; financing</a></li></ul></nav>
+        <div><p style="margin:0 0 18px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#fff;text-wrap:pretty">CONTACT</p><address style="font-style:normal;font:500 15px/1.7 'Figtree',sans-serif;color:rgba(255,255,255,0.75);text-wrap:pretty">317 Route 34, Suite 203<br>Colts Neck, NJ 07722<br><a href="tel:+17326772777" style="color:#fff" style-hover="color:#04CC18">732-677-2777</a><br><a href="mailto:info@njsmilecenter.com" style="color:#fff" style-hover="color:#04CC18">info@njsmilecenter.com</a></address></div>
+        <div><p style="margin:0 0 18px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#fff;text-wrap:pretty">FOLLOW</p><div style="display:flex;flex-wrap:nowrap;gap:8px"><a href="https://www.instagram.com/dranthonyvocaturo/" target="_blank" rel="noopener" aria-label="Instagram (opens in new tab)" title="Instagram" style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);color:#fff;font-size:19px;transition:background .2s ease, color .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="background:#04CC18;border-color:#04CC18;color:#0A0B0A;transform:translateY(-3px)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://www.facebook.com/NJSmileCenter/" target="_blank" rel="noopener" aria-label="Facebook (opens in new tab)" title="Facebook" style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);color:#fff;font-size:19px;transition:background .2s ease, color .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="background:#04CC18;border-color:#04CC18;color:#0A0B0A;transform:translateY(-3px)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="https://www.youtube.com/user/DrAJVocaturo" target="_blank" rel="noopener" aria-label="YouTube (opens in new tab)" title="YouTube" style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);color:#fff;font-size:19px;transition:background .2s ease, color .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="background:#04CC18;border-color:#04CC18;color:#0A0B0A;transform:translateY(-3px)"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="https://www.yelp.com/biz/anthony-vocaturo-dds-nj-smile-center-colts-neck-3" target="_blank" rel="noopener" aria-label="Yelp (opens in new tab)" title="Yelp" style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);color:#fff;font-size:19px;transition:background .2s ease, color .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="background:#04CC18;border-color:#04CC18;color:#0A0B0A;transform:translateY(-3px)"><i class="fa-brands fa-yelp" aria-hidden="true"></i></a></div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.12);font:400 13px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.6)">
+        <span>© {{ year }} NJ Smile Center. All rights reserved.</span>
+        <span>Created by <a href="https://smartmarketingg.com" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px" style-hover="color:#04CC18">Smart Marketing</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+  <div ref="{{ menuRef }}" role="dialog" aria-modal="true" aria-label="Site menu" style="position:fixed;inset:0;z-index:90;background:#0B0C0B;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain">
+    <div aria-hidden="true" style="position:absolute;right:-30%;top:-10%;width:90%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.2) 0%,rgba(4,204,24,0) 65%);pointer-events:none"></div>
+    <div style="position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 14px 22px;background:rgba(11,12,11,0.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)">
+      <img src="assets/img/logo-white.png" alt="NJ Smile Center" style="height:38px;width:auto">
+      <button type="button" onClick="{{ closeModal }}" aria-label="Close menu" style="position:relative;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);cursor:pointer"><span style="position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:#fff;transform:rotate(45deg)"></span><span style="position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:#fff;transform:rotate(-45deg)"></span></button>
+    </div>
+    <div data-mstag="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 18px 6px">
+      <a href="#contact" onClick="{{ closeModal }}" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;padding:16px;border-radius:22px;background:#04CC18;color:#0A0B0A;box-shadow:0 18px 36px -18px rgba(4,204,24,0.8)"><span aria-hidden="true" style="font-size:20px"><i class="fa-regular fa-calendar"></i></span><span style="font:700 15px/1.2 'Figtree',sans-serif;text-transform:capitalize;text-wrap:pretty">Book an appointment</span></a>
+      <a href="tel:+17326772777" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;padding:16px;border-radius:22px;background:#1A1C1A;border:1px solid rgba(255,255,255,0.08);color:#fff"><span aria-hidden="true" style="font-size:18px;color:#04CC18">✆</span><span style="font:700 15px/1.2 'Figtree',sans-serif;text-wrap:pretty">732-677-2777</span></a>
+    </div>
+    <nav aria-label="Mobile" style="position:relative;flex:1;padding:10px 18px 8px">
+      <sc-for list="{{ mobileGroups }}" as="g" hint-placeholder-count="6">
+        <div data-mstag="" style="border-bottom:1px solid rgba(255,255,255,0.08)">
+          <sc-if value="{{ g.menu }}" hint-placeholder-val="{{ true }}">
+            <button type="button" aria-expanded="{{ g.expanded }}" onClick="{{ g.toggle }}" style="display:flex;width:100%;align-items:center;gap:14px;padding:18px 4px;border:0;background:none;cursor:pointer;text-align:left">
+              <span style="font:700 12px/1 'Figtree',sans-serif;letter-spacing:.1em;color:#04CC18;min-width:22px;text-wrap:pretty">{{ g.n }}</span>
+              <span style="flex:1;font:600 24px/1.1 'Outfit',sans-serif;letter-spacing:-0.01em;color:#fff;text-transform:capitalize;text-wrap:pretty">{{ g.label }}</span>
+              <span aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:{{ g.signBg }};color:{{ g.signColor }};display:flex;align-items:center;justify-content:center;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease;text-wrap:pretty">{{ g.sign }}</span>
+            </button>
+            <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:1fr;gap:6px;padding:0 0 16px 40px">
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4"><a href="{{ it.href }}" data-future-url="{{ it.future }}" data-label="{{ it.label }}" onClick="{{ subpageClick }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 16px;border-radius:14px;background:#161816;border:1px solid rgba(255,255,255,0.06);font:600 15px/1.3 'Figtree',sans-serif;color:#fff">{{ it.label }}<span aria-hidden="true" style="color:#04CC18">→</span></a></sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ g.link }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ g.href }}" onClick="{{ closeModal }}" style="display:flex;align-items:center;gap:14px;padding:18px 4px">
+              <span style="font:700 12px/1 'Figtree',sans-serif;letter-spacing:.1em;color:#04CC18;min-width:22px;text-wrap:pretty">{{ g.n }}</span>
+              <span style="flex:1;font:600 24px/1.1 'Outfit',sans-serif;letter-spacing:-0.01em;color:#fff;text-transform:capitalize;text-wrap:pretty">{{ g.label }}</span>
+              <span aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,0.08);color:#fff;display:flex;align-items:center;justify-content:center;font:600 16px/1 'Figtree',sans-serif;text-wrap:pretty">→</span>
+            </a>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+    <div data-mstag="" style="position:relative;margin:8px 18px 22px;padding:20px;border-radius:24px;background:#141614;border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:16px">
+      <div><p style="margin:0 0 6px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">VISIT US</p><p style="margin:0;font:500 15px/1.5 'Figtree',sans-serif;color:#fff;text-wrap:pretty">317 Route 34, Suite 203<br>Colts Neck, NJ 07722</p></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=317+Route+34+Suite+203+Colts+Neck+NJ+07722" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font:700 14px/1 'Figtree',sans-serif;color:#fff;text-transform:capitalize">Get directions →</a>
+        <div style="display:flex;gap:6px"><a href="https://www.instagram.com/dranthonyvocaturo/" target="_blank" rel="noopener" aria-label="Instagram (opens in new tab)" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:18px"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://www.facebook.com/NJSmileCenter/" target="_blank" rel="noopener" aria-label="Facebook (opens in new tab)" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:18px"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="https://www.youtube.com/user/DrAJVocaturo" target="_blank" rel="noopener" aria-label="YouTube (opens in new tab)" style="display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:18px"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showMobileBar }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:12px;right:84px;bottom:14px;z-index:45;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,15,14,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 18px 40px -14px rgba(0,0,0,0.6)">
+    <a href="tel:+17326772777" aria-label="Call NJ Smile Center" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font:700 14px/1 'Figtree',sans-serif;color:#fff">Call</a>
+    <a href="#contact" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize;white-space:nowrap">Book an appointment</a>
+  </div>
+</sc-if>
+
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="status" aria-live="polite" style="position:fixed;left:50%;bottom:{{ toastBottom }};transform:translateX(-50%);z-index:120;width:min(520px,calc(100% - 24px));box-sizing:border-box">
+    <div ref="{{ toastRef }}" style="display:flex;align-items:flex-start;gap:14px;padding:18px 18px 18px 20px;border-radius:24px;background:#FFFFFF;border:1px solid #E7ECE8;box-shadow:0 30px 70px -24px rgba(0,0,0,0.55)">
+      <span aria-hidden="true" style="flex-shrink:0;width:40px;height:40px;border-radius:12px;background:#0E0F0E;color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 18px/1 'Figtree',sans-serif">i</span>
+      <div style="flex:1;min-width:0">
+        <p style="margin:0 0 4px;font:600 17px/1.25 'Outfit',sans-serif;color:#121513;text-wrap:pretty">{{ toast.label }} is coming soon</p>
+        <p style="margin:0 0 14px;font:400 14px/1.5 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">This page isn't part of this homepage preview. It will be its own page in the full website.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" onClick="{{ toastGo }}" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;font:700 13px/1 'Figtree',sans-serif;cursor:pointer;text-transform:capitalize">View related section</button>
+          <button type="button" onClick="{{ toastClose }}" style="display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #DCE3DE;background:#fff;color:#121513;font:700 13px/1 'Figtree',sans-serif;cursor:pointer;text-transform:capitalize">Dismiss</button>
+        </div>
+      </div>
+      <button type="button" onClick="{{ toastClose }}" aria-label="Close notification" style="flex-shrink:0;position:relative;width:32px;height:32px;border-radius:999px;border:0;background:#F1F4F2;cursor:pointer"><span style="position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-0.75px 0 0 -6px;background:#121513;transform:rotate(45deg)"></span><span style="position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-0.75px 0 0 -6px;background:#121513;transform:rotate(-45deg)"></span></button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ popupOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:95;background:rgba(8,9,8,0.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto">
+    <div ref="{{ popupRef }}" role="dialog" aria-modal="true" aria-labelledby="np-h" style="position:relative;width:100%;max-width:1180px;background:#FFFFFF;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:{{ popCols }};box-shadow:0 60px 120px -40px rgba(0,0,0,0.7)">
+      <div style="position:relative;min-height:260px;background:#0E0F0E">
+        <img src="assets/media/new-patient-popup.avif" alt="Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">
+        <span style="position:absolute;left:18px;top:18px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">NEW PATIENT SPECIAL</span>
+      </div>
+      <div style="padding:clamp(28px,3.4vw,44px) clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center">
+        <button type="button" onClick="{{ closeModal }}" aria-label="Close offer" style="position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:999px;border:0;background:#0E0F0E;cursor:pointer"><span style="position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;background:#fff;transform:rotate(45deg)"></span><span style="position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;background:#fff;transform:rotate(-45deg)"></span></button>
+        <h2 id="np-h" style="margin:0 0 18px;padding-right:40px;font:600 clamp(28px,3vw,38px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;text-transform:capitalize;text-wrap:balance">Start with a fresh smile. <span style="color:#0B8600">Choose what comes next.</span></h2>
+        <p style="margin:0 0 14px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">New patients receive their choice of a Complimentary Whitening Treatment or Complimentary Invisalign Simulation after completing their initial cleaning and comprehensive exam.</p>
+        <p style="margin:0 0 26px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Whether you're looking for a brighter smile or curious about what Invisalign could do for you, your first visit is the perfect place to start.</p>
+        <a href="#contact" onClick="{{ closeModal }}" style="align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 16px 32px -14px rgba(4,204,24,0.9);text-transform:capitalize" style-hover="color:#0A0B0A">Book your visit</a>
+        <p style="margin:16px 0 0;font:400 11px/1.55 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Offer available to new patients only. Complimentary service available after completion of initial cleaning. Additional terms may apply.</p>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const AD='uploads/NJ-Smile-Center-01-Images-and-Homepage/Additional%20Images/';
+const TM='uploads/NJ-Smile-Center-01-Images-and-Homepage/Meet%20The%20Team/';
+// Production form wiring — see "Form Integration.md". Empty endpoint = preview simulation.
+const FORM_CONFIG={endpoint:'',notifyTo:'joey@smartmarketingg.com',subject:'NJ Smile Center - Contact Form Inquiry',formName:'Contact Form Inquiry',sourcePage:'Homepage'};
+const CASES=[1,2,3,4,5].map(i=>({n:'0'+i,before:'assets/ba/before-'+i+'.avif',after:'assets/ba/after-'+i+'.avif',beforeAlt:'Smile '+i+' before treatment at NJ Smile Center',afterAlt:'Smile '+i+' after treatment at NJ Smile Center'}));
+const SVC={cosmetic:[
+ {name:'Porcelain veneers',desc:'Thin, custom porcelain shells that refine shape, color and symmetry.',img:'assets/svc/porcelain-veneers.avif',pos:'55% 35%'},
+ {name:'Crowns & bridges',desc:'Natural-looking porcelain restorations that rebuild strength.',img:'assets/svc/crowns-bridges.avif',pos:'35% 50%'},
+ {name:'Cosmetic bonding',desc:'Tooth-colored material sculpted to repair chips and close small gaps.',img:'assets/svc/cosmetic-bonding.avif',pos:'55% 40%'},
+ {name:'ZOOM! whitening',desc:'Professional in-office whitening for a noticeably brighter smile.',img:'assets/svc/zoom-whitening.avif',pos:'55% 55%'},
+ {name:'Invisalign',desc:'Clear aligners planned from a precise digital scan of your smile.',img:'assets/svc/invisalign.avif',pos:'50% 50%'},
+ {name:'Gumline recontouring',desc:'Precise laser shaping that balances and frames your teeth.',img:'assets/svc/gumline-recontouring.avif',pos:'55% 45%'}],
+general:[
+ {name:'Preventive & diagnostic care',desc:'Thorough exams, cleanings and digital imaging that catch concerns early.',img:'assets/svc/preventive-care.avif',pos:'62% 40%'},
+ {name:'Tooth-colored fillings',desc:'Restorations that repair decay and blend in naturally.',img:'assets/img/NJSmileCenterJuly13Shoot2026-8.jpg',pos:'50% 30%'},
+ {name:'Root canal therapy',desc:'Treatment that clears infection and preserves your natural tooth.',img:'assets/img/NJSmileCenterJuly13Shoot2026-34.jpg',pos:'55% 30%'},
+ {name:'Gum therapy',desc:'Care that protects the gums and bone supporting your smile.',img:'assets/img/NJSmileCenterJuly13Shoot2026-27.jpg',pos:'50% 50%'},
+ {name:'Dental implants',desc:'A stable, long-term replacement that looks and feels natural.',img:'assets/img/NJSmileCenterJuly7th2026-20.jpg',pos:'50% 40%'},
+ {name:'Partials & dentures',desc:'Comfortable, natural-looking options for multiple missing teeth.',img:'assets/svc/partials-dentures.avif',pos:'50% 40%'}]};
+const TEAM=[
+ {name:'Dr. Vocaturo Jr.',role:'Doctor',img:'assets/img/team-vocaturo-jr.jpg',pos:'50% 22%',alt:'Dr. Anthony J. Vocaturo Jr. at NJ Smile Center'},
+ {name:'Dr. Chris',role:'Doctor',img:'assets/img/team-chris.jpg',pos:'45% 22%',alt:'Dr. Chris at NJ Smile Center'},
+ {name:'Dr. Ursomanno',role:'Doctor',img:'assets/img/team-ursomanno.jpg',pos:'50% 18%',alt:'Dr. Brendon Ursomanno at NJ Smile Center'},
+ {name:'Jacquelyn Serra',role:'Office Manager',img:'assets/img/team-serra.jpg',pos:'30% 30%',alt:'Jacquelyn Serra, Office Manager'},
+ {name:'Chelsea Strivelli',role:'Registered Dental Hygienist',img:'assets/img/team-strivelli.jpg',pos:'32% 34%',alt:'Chelsea Strivelli, Registered Dental Hygienist'},
+ {name:'Melanie Jost',role:'Registered Dental Hygienist',img:'assets/img/team-jost.jpg',pos:'30% 30%',alt:'Melanie Jost, Registered Dental Hygienist'},
+ {name:'Andrea Arteaga',role:'Dental Assistant',img:'assets/img/team-arteaga.jpg',pos:'35% 34%',alt:'Andrea Arteaga, Dental Assistant'},
+ {cta:true}];
+const TECH=[
+ {tab:'MODJAW™',kicker:'MODJAW™ · BITE IN MOTION',title:'See how your smile actually moves.',video:'assets/media/modjaw.mp4',
+  lead:'At NJ Smile Center, we continue to invest in advanced technology that makes dental care more precise, efficient, and personalized.',
+  paras:['MODJAW™ is an innovative digital system that allows our team to see how your teeth and jaw work together in real time as you bite, speak, chew, and move. Unlike traditional X-rays and static images, MODJAW™ captures the full motion of your mouth in 3D, providing a clearer understanding of your unique bite and function.',
+   'This detailed information helps us identify bite discrepancies, uneven wear, and concerns such as TMJ more accurately, while allowing us to plan treatments and dental restorations around the way your mouth naturally moves. Greater precision from the beginning can mean fewer adjustments, fewer visits, and less time in the dental chair.',
+   'Discover a smarter, more personalized approach to modern dentistry at NJ Smile Center.']},
+ {tab:'iTero Lumina™',kicker:'ITERO LUMINA™ · WELLNESS SCAN',title:'A 3D view of your oral health.',video:'assets/media/itero-lumina.mp4',
+  lead:'Exceptional dentistry begins with exceptional diagnostics.',
+  paras:['At NJ Smile Center, our Wellness Scan uses advanced iTero Lumina™ technology during routine hygiene appointments to create a detailed, three-dimensional view of your teeth, bite, and surrounding structures. By maintaining a digital record of your smile, our doctors can compare scans over time and identify subtle changes before they become more complex concerns.',
+   'This proactive approach helps preserve healthy tooth structure, support long-term oral wellness, and provide personalized care. The lifelike 3D images also allow you to see your smile through our eyes, better understand your oral health, and make informed decisions about your care.',
+   'Beyond prevention, the iTero Lumina supports treatments such as Invisalign®, porcelain veneers, crowns, dental implants, and complete smile transformations with greater precision, comfort, and predictability. It reflects our commitment to proactive, personalized dentistry designed to keep your smile healthy and confident for years to come.']},
+ {tab:'Digital Imaging',kicker:'DIGITAL IMAGING · CS 9600 · 3SHAPE',title:'Precise imaging for confident decisions.',video:'assets/media/advanced-technology.mp4',
+  lead:'Welcome to NJ Smile Center, home of the leading cosmetic dentist in Colts Neck, NJ, Dr. Anthony Vocaturo.',
+  paras:['We’re dedicated to providing the highest quality dental care through advanced technology and personalized treatment. Our office proudly features the latest innovations, including the CS 9600 and 3Shape Dental Scanner.',
+   'The CS 9600 is a cutting-edge imaging system that produces highly detailed 3D images of your teeth, jaw, and surrounding structures, allowing for precise diagnosis and treatment planning. Meanwhile, the 3Shape Dental Scanner enables us to create digital impressions quickly and comfortably—no more messy molds!',
+   'Whether you’re visiting for veneers, a smile makeover, or general dental care, our team is here to help. Experience the future of modern dentistry at NJ Smile Center, where we are ready to help you achieve a healthy, confident smile.']}];
+const TESTI=[
+ {name:'Zuzanna B.',quote:'The entire team at NJ Smile is absolutely wonderful. The staff is highly professional as well as very warm and friendly. I am not the easiest patient since I am nervous and anxious, however, the staff works with me ensuring a positive experience during every visit. Dr. V did an outstanding job and my smile is beautiful.'},
+ {name:'Jennifer V.',quote:'Everyone at the NJ Smile Center is so nice and inviting. I have been to many dentists over the years and Dr. Vocaturo is the best yet! He is very meticulous with his work, a quality that is very hard to find nowadays. Thanks for giving me my smile back!'},
+ {name:'Jill M.',quote:'This was the best dental experience I ever had, and my first visit to NJ Smile Center! I did not feel any discomfort during my cleaning and whitening. The office girls are all friendly and made me feel very comfortable. I would highly recommend NJ Smile Center to my family and friends.'}];
+const INTERESTS=['Cosmetic Dentistry','Porcelain Veneers','Smile Makeover','Invisalign','Teeth Whitening','Dental Implants','Restorative Dentistry','General Dentistry','Hygiene / Wellness','Other'];
+const EMPTY={name:'',email:'',phone:'',interest:'',contact:'No Preference',message:''};
+const IMGR='uploads/NJ-Smile-Center-01-Images-and-Homepage/';
+const MENUS={
+ services:{eyebrow:'TREATMENTS',title:'What We Provide',intro:'Cosmetic artistry and comprehensive everyday care, all under one roof in Colts Neck.',img:'assets/img/NJSmileCenterJuly7th2026-12.jpg',pos:'40% 40%',imgAlt:'Patient admiring her smile in a hand mirror',cap:'Every smile plan begins with listening.',items:[
+  {label:'Cosmetic Dentistry',desc:'Veneers, bonding and complete smile design',href:'#services',future:'/services/cosmetic-dentistry'},
+  {label:'General Dentistry',desc:'Preventive, restorative and implant care',href:'#services',future:'/services/general-dentistry'},
+  {label:'Invisalign',desc:'Clear aligners planned from digital scans',href:'#services',future:'/services/invisalign'},
+  {label:'Whitening',desc:'ZOOM! in-office whitening',href:'#services',future:'/services/whitening'},
+  {label:'Hygiene / Wellness',desc:'Cleanings, exams and gum health',href:'#services',future:'/services/hygiene-wellness'},
+  {label:'Advanced Technology',desc:'MODJAW™, iTero Lumina™ and 3D imaging',href:'#technology',future:'/technology'}]},
+ team:{eyebrow:'OUR PEOPLE',title:'Meet the Team',intro:'Led by Dr. Anthony J. Vocaturo and a team that gets to know you by name.',img:'assets/img/NJSmileCenterJuly13Shoot2026-42.jpg',pos:'50% 30%',imgAlt:'Dr. Vocaturo and Dr. Vocaturo Jr. reviewing a treatment plan',cap:'Dr. Vocaturo and Dr. Vocaturo Jr.',items:[
+  {label:'Dr. Vocaturo',desc:'Anthony J. Vocaturo, DDS, AAACD',href:'#doctor',future:'/team/dr-anthony-vocaturo'},
+  {label:'Dr. Vocaturo Jr.',desc:'Doctor at NJ Smile Center',href:'#team',future:'/team/dr-vocaturo-jr'},
+  {label:'Dr. Chris',desc:'Doctor at NJ Smile Center',href:'#team',future:'/team/dr-chris'},
+  {label:'Dr. Ursomanno',desc:'Doctor at NJ Smile Center',href:'#team',future:'/team/dr-ursomanno'},
+  {label:'Our Team',desc:'Hygienists, assistants and office team',href:'#team',future:'/team'}]},
+ work:{eyebrow:'RESULTS',title:'Our Work',intro:'Smile transformations, celebrity and pageant smiles, and the words of our patients.',img:'assets/media/celebrity-smile.avif',pos:'50% 30%',imgAlt:'Dr. Vocaturo with a celebrity patient in the office',cap:'From Dr. Vocaturo’s celebrity smiles gallery.',items:[
+  {label:'Gallery',desc:'Smile transformations',href:'#work',future:'/gallery'},
+  {label:'Before & After',desc:'Compare real cases side by side',href:'#work',future:'/gallery/before-after'},
+  {label:'Celebrity Smiles',desc:'Stage, screen and pageant smiles',href:'#doctor',future:'/gallery/celebrity-smiles'},
+  {label:'Patient Testimonials',desc:'In our patients’ own words',href:'#testimonials',future:'/testimonials'}]},
+ financing:{eyebrow:'MEMBERSHIP & FINANCING',title:'Invest With Confidence',intro:'Membership and payment options to help you plan the care you want.',img:'assets/img/NJSmileCenterJuly13Shoot2026-19.jpg',pos:'50% 35%',imgAlt:'Patient arriving at NJ Smile Center',cap:'Ask our team about your options.',items:[
+  {label:'Signature Membership Plan',desc:'Our in-office membership plan',href:'#financing',future:'/membership-plan'},
+  {label:'Cherry Financing',desc:'Patient payment option',href:'#financing',future:'external:cherry'},
+  {label:'CareCredit',desc:'Healthcare credit option',href:'#financing',future:'external:carecredit'}]}};
+const NAV=[{key:'about',label:'About',href:'#about'},{key:'services',label:'What We Provide',menu:true},{key:'team',label:'Meet the Team',menu:true},{key:'work',label:'Our Work',menu:true},{key:'financing',label:'Financing',menu:true},{key:'contact',label:'Contact',href:'#contact'}];
+const NAVL=[{label:'About',href:'#about'},{label:'What We Provide',href:'#services'},{label:'Meet the Team',href:'#team'},{label:'Our Work',href:'#work'},{label:'Financing',href:'#financing'},{label:'Contact',href:'#contact'}];
+
+class Component extends DCLogic {
+  state={vw:typeof window!=='undefined'?window.innerWidth:1400,scrolled:false,caseIdx:0,ba:50,tab:'cosmetic',svcIdx:0,techIdx:0,tIdx:0,modal:null,mega:null,mOpen:null,f:{...EMPTY},err:{},status:'idle'};
+  baRef=React.createRef(); heroVideoRef=React.createRef(); svcImgRef=React.createRef(); teamRef=React.createRef(); techVideoRef=React.createRef(); techVideoBox=React.createRef(); heroVideoBox=React.createRef(); techTextRef=React.createRef(); quoteRef=React.createRef(); tBarRef=React.createRef(); popupRef=React.createRef(); toastRef=React.createRef(); menuRef=React.createRef(); headerRef=React.createRef(); megaRef=React.createRef();
+  componentDidMount(){
+    this.reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.onR=()=>this.setState({vw:window.innerWidth});
+    this.onS=()=>{const y=window.scrollY,s=y>30,ph=y>window.innerHeight*0.8; if(s!==this.state.scrolled||ph!==this.state.pastHero)this.setState({scrolled:s,pastHero:ph});};
+    this.onM=e=>{if(this.drag)this.setBa(e.clientX);}; this.onU=()=>{this.drag=false;};
+    this.onK=e=>{ if(e.key!=='Escape')return; if(this.state.modal)this.setState({modal:null}); else if(this.state.mega){ const k=this.state.mega; this.setState({mega:null}); const b=document.getElementById('nav-'+k); b&&b.focus(); } };
+    this.onDoc=e=>{ if(this.state.mega&&this.headerRef.current&&!this.headerRef.current.contains(e.target))this.setState({mega:null}); };
+    document.addEventListener('mousedown',this.onDoc);
+    window.addEventListener('resize',this.onR); window.addEventListener('scroll',this.onS,{passive:true});
+    window.addEventListener('pointermove',this.onM); window.addEventListener('pointerup',this.onU); document.addEventListener('keydown',this.onK);
+    this.mountHeroVideo();
+    setTimeout(()=>this.setupMotion(),50);
+    this.mountTechVideo();
+    this.startTesti();
+    this.popT=setTimeout(()=>{ try{ if(sessionStorage.getItem('njsc_np_seen'))return; sessionStorage.setItem('njsc_np_seen','1'); }catch(e){} if(!this.state.modal)this.setState({modal:'popup'}); },2500);
+    try{ if(!document.querySelector('script[data-location-id="CaW3LaWC4bEWueyZY8Sw"]')){ const s=document.createElement('script'); s.src='https://smile.bitebot.io/widget.js'; s.async=true; s.setAttribute('data-location-id','CaW3LaWC4bEWueyZY8Sw'); document.body.appendChild(s);} }catch(e){}
+  }
+  setupMotion(){
+    const all=Array.from(document.querySelectorAll('[data-reveal]'));
+    if(!this.reduced&&'IntersectionObserver' in window){
+      this.io=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting)return; const t=en.target; const d=+t.getAttribute('data-delay')||0;
+        (function(an){an.onfinish=()=>an.cancel();})(t.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:900,delay:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+        t._hide&&t._hide.cancel(); this.io.unobserve(t); }),{rootMargin:'0px 0px -8% 0px'});
+      const vh=window.innerHeight;
+      all.forEach(el=>{
+        const r=el.getBoundingClientRect(), d=+el.getAttribute('data-delay')||0;
+        if(r.top<vh&&r.bottom>0){ (function(an){an.onfinish=()=>an.cancel();})(el.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:900,delay:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})); return; }
+        el._hide=el.animate([{opacity:0}],{fill:'forwards',duration:0}); this.io.observe(el);
+      });
+      this.revealSafety=setTimeout(()=>{ all.forEach(el=>{ if(el._hide&&getComputedStyle(el).opacity==='0'){ const r=el.getBoundingClientRect(); if(r.top<window.innerHeight&&r.bottom>0){ el._hide.cancel(); el.getAnimations().forEach(a=>{ if(a!==el._hide&&a.effect&&a.effect.getComputedTiming().iterations!==Infinity)a.finish(); }); this.io.unobserve(el); } } }); },2500);
+    }
+    if(this.reduced)return;
+    document.querySelectorAll('[data-float]').forEach((el,i)=>{ el.animate([{translate:'0 0'},{translate:'0 -14px'}],{duration:3200+(i%5)*500,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}); });
+    const m=document.querySelector('[data-marquee]'); m&&m.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:38000,iterations:Infinity,easing:'linear'});
+    const p=document.querySelector('[data-pulse]'); p&&p.animate([{boxShadow:'0 0 0 0 rgba(4,204,24,0.45), 0 12px 30px -6px rgba(0,0,0,0.6)'},{boxShadow:'0 0 0 16px rgba(4,204,24,0), 0 12px 30px -6px rgba(0,0,0,0.6)'}],{duration:1800,iterations:Infinity,easing:'ease-out'});
+  }
+  mountHeroVideo(){
+    const box=this.heroVideoBox.current; if(!box||box.querySelector('video'))return;
+    const v=document.createElement('video');
+    v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.autoplay=!this.reduced; v.preload='auto';
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.poster='assets/hero-poster.png';
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';
+    v.src='assets/media/hero.mp4';
+    box.appendChild(v); this.heroVid=v;
+    if(!this.reduced){ const pr=v.play(); pr&&pr.catch&&pr.catch(()=>{}); }
+  }
+  mountTechVideo(){
+    const box=this.techVideoBox.current; if(!box)return;
+    const t=TECH[this.state.techIdx];
+    box.innerHTML='';
+    const v=document.createElement('video');
+    v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.autoplay=true; v.preload='auto';
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-label',t.tab+' video');
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer';
+    v.src=t.video;
+    v.addEventListener('play',()=>this.setState({techPlaying:true}));
+    v.addEventListener('pause',()=>this.setState({techPlaying:false}));
+    v.addEventListener('click',()=>this.toggleTech());
+    box.appendChild(v); this.techVid=v;
+    this.setState({techMuted:true});
+    const pr=v.play(); pr&&pr.catch&&pr.catch(()=>this.setState({techPlaying:false}));
+  }
+  toggleTech(){ const v=this.techVid; if(!v)return; if(v.paused){ const pr=v.play(); pr&&pr.catch&&pr.catch(()=>{}); } else v.pause(); }
+  startTesti(){
+    clearInterval(this.tT); const bar=this.tBarRef.current;
+    if(bar&&!this.reduced){ this.barAnim&&this.barAnim.cancel(); this.barAnim=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:8000,easing:'linear',fill:'forwards'}); }
+    this.tT=setInterval(()=>{ if(!this.tPaused)this.setState(s=>({tIdx:(s.tIdx+1)%TESTI.length})); },8000);
+  }
+  componentDidUpdate(pp,ps){
+    const s=this.state;
+    if((ps.svcIdx!==s.svcIdx||ps.tab!==s.tab)&&!this.reduced){ const i=this.svcImgRef.current; i&&i.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+    if(ps.techIdx!==s.techIdx){ const t=this.techTextRef.current; t&&!this.reduced&&t.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+    if(ps.tIdx!==s.tIdx){ const q=this.quoteRef.current; q&&!this.reduced&&q.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.7,.2,1)'}); this.startTesti(); }
+    if(ps.mega!==s.mega&&s.mega&&!this.reduced){ const mp=this.megaRef.current; mp&&mp.animate([{opacity:0,transform:'translateX(-50%) translateY(-10px)'},{opacity:1,transform:'translateX(-50%) translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+    if(ps.modal!==s.modal&&s.modal==='menu'&&!this.reduced){ setTimeout(()=>{ const r=this.menuRef.current; if(!r)return; r.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'}); r.querySelectorAll('[data-mstag]').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:480,delay:60+i*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})); },0); }
+    if(s.toast&&ps.toast!==s.toast&&!this.reduced){ setTimeout(()=>{ const t=this.toastRef.current; t&&t.animate([{opacity:0,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'}); },0); }
+    if(ps.modal!==s.modal){ document.body.style.overflow=s.modal?'hidden':''; const r=this.popupRef.current; if(s.modal==='popup'&&r&&!this.reduced)r.animate([{opacity:0,transform:'translateY(30px) scale(.96)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+  }
+  componentWillUnmount(){window.removeEventListener('resize',this.onR);window.removeEventListener('scroll',this.onS);window.removeEventListener('pointermove',this.onM);window.removeEventListener('pointerup',this.onU);document.removeEventListener('keydown',this.onK);document.removeEventListener('mousedown',this.onDoc);this.io&&this.io.disconnect();clearInterval(this.tT);clearTimeout(this.popT);clearTimeout(this.toastT);document.body.style.overflow='';}
+  setBa(x){const el=this.baRef.current; if(!el)return; const r=el.getBoundingClientRect(); this.setState({ba:Math.max(0,Math.min(100,(x-r.left)/r.width*100))});}
+  validate(f){ const e={};
+    if(!f.name.trim())e.name='Please enter your full name.';
+    if(!f.email.trim())e.email='Please enter your email address.'; else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()))e.email='Please enter a valid email, like name@example.com.';
+    const d=f.phone.replace(/\D/g,''); if(!d)e.phone='Please enter a phone number.'; else if(d.length<10)e.phone='Please enter a 10-digit phone number.';
+    return e; }
+  renderVals(){
+    const s=this.state, vw=s.vw, cur=CASES[s.caseIdx], list=SVC[s.tab], svc={...list[s.svcIdx]}, tech=TECH[s.techIdx], t=TESTI[s.tIdx];
+    svc.alt=svc.name+' at NJ Smile Center';
+    const scroll=(ref,d)=>{const el=ref.current; el&&el.scrollBy({left:d*el.clientWidth*0.8,behavior:'smooth'});};
+    const md=s.mega?MENUS[s.mega]:null;
+    const mega=md?{...md,items:md.items.map((it,i,arr)=>({...it,n:'0'+(i+1),span:'auto'}))}:{title:'',items:[]};
+    const navItems=NAV.map(x=>{const o=s.mega===x.key; return {...x,menu:!!x.menu,link:!x.menu,btnId:'nav-'+x.key,expanded:o?'true':'false',bg:o?'rgba(255,255,255,0.12)':'transparent',chev:o?'rotate(-135deg) translate(-2px,-2px)':'rotate(45deg)',chevColor:o?'#04CC18':'#fff',toggle:()=>this.setState({mega:o?null:x.key}),enter:()=>{ clearTimeout(this.closeT); if(this.state.mega!==x.key)this.setState({mega:x.key}); }};});
+    const mobileGroups=NAV.map((x,gi)=>{const o=s.mOpen===x.key; return {n:'0'+(gi+1),label:x.label,href:x.href,menu:!!x.menu,link:!x.menu,open:o,expanded:o?'true':'false',sign:o?'–':'+',signBg:o?'#04CC18':'rgba(255,255,255,0.1)',signColor:o?'#0A0B0A':'#fff',toggle:()=>this.setState({mOpen:o?null:x.key}),items:x.menu?MENUS[x.key].items:[]};});
+    const err=s.err, bd=k=>err[k]?'#C0261A':'#DCE3DE', loading=s.status==='loading';
+    return {
+      baRef:this.baRef, heroVideoRef:this.heroVideoRef, heroVideoBox:this.heroVideoBox, svcImgRef:this.svcImgRef, teamRef:this.teamRef, techVideoRef:this.techVideoRef, techTextRef:this.techTextRef, quoteRef:this.quoteRef, tBarRef:this.tBarRef, popupRef:this.popupRef,
+      wide:vw>=1180, compact:vw<1180, toastOpen:!!s.toast, toast:s.toast||{label:''}, toastRef:this.toastRef, toastBottom:(vw<640&&s.pastHero)?'84px':'24px',
+      subpageClick:e=>{ e.preventDefault(); const a=e.currentTarget; const t={label:a.getAttribute('data-label')||'This page',href:a.getAttribute('href')||'#top',future:a.getAttribute('data-future-url')||''}; clearTimeout(this.closeT); clearTimeout(this.toastT); this.setState({toast:t,mega:null,modal:this.state.modal==='menu'?null:this.state.modal}); this.toastT=setTimeout(()=>this.setState({toast:null}),9000); },
+      toastClose:()=>{ clearTimeout(this.toastT); this.setState({toast:null}); },
+      toastGo:()=>{ const href=(this.state.toast&&this.state.toast.href)||'#top'; clearTimeout(this.toastT); this.setState({toast:null}); const el=document.querySelector(href); if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90,behavior:this.reduced?'auto':'smooth'}); }, radioCols:vw<640?'1fr 1fr':'repeat(3,max-content)', mBtn:vw<640?'264px':'0px', techVidMax:vw<640?'240px':'380px', techParas:(vw<640&&!s.techMore)?[]:(tech.paras||[]), techCanExpand:vw<640&&!!(tech.paras&&tech.paras.length), techMoreExp:s.techMore?'true':'false', techMoreLabel:s.techMore?'Show less':'Read more', techMoreRot:s.techMore?'rotate(180deg)':'none', techToggleMore:()=>this.setState({techMore:!this.state.techMore}), notMobile:vw>=640, logoH:vw<640?'36px':'46px', hdrPad:vw<640?'7px 7px 7px 18px':'10px 10px 10px 26px', svcPreview:vw>=960, teamAR:vw<640?'4/3':(vw<1000?'16/9':'21/8'), qSize:vw<640?'52px':'64px', qFont:vw<640?'46px':'56px', qPad:vw<640?'16px':'20px', showMobileBar:vw<640&&!!s.pastHero&&!s.modal, showPhone:vw>=1440||(vw<1180&&vw>=760),
+      headerRef:this.headerRef, megaRef:this.megaRef, navItems, mega, megaOpen:!!s.mega&&vw>=1180, mobileGroups,
+      closeMega:()=>{ clearTimeout(this.closeT); if(this.state.mega)this.setState({mega:null}); },
+      scheduleClose:()=>{ clearTimeout(this.closeT); this.closeT=setTimeout(()=>this.setState({mega:null}),240); },
+      cancelClose:()=>clearTimeout(this.closeT),
+      headerTop:s.scrolled?'10px':'24px',
+      headerShadow:s.scrolled||s.mega?'0 24px 50px -20px rgba(0,0,0,0.7)':'0 10px 30px -20px rgba(0,0,0,0.5)',
+      svcCols:vw>=960?'minmax(0,1fr) minmax(0,1.05fr)':'minmax(0,1fr)',
+      workCols:vw>=1000?'minmax(0,1.55fr) minmax(0,1fr)':'minmax(0,1fr)',
+      svcTabs:[{k:'cosmetic',label:'Cosmetic'},{k:'general',label:'General & restorative'}].map(x=>({...x,sel:s.tab===x.k?'true':'false',bg:s.tab===x.k?'#04CC18':'transparent',color:s.tab===x.k?'#0A0B0A':'#fff',pick:()=>this.setState({tab:x.k,svcIdx:0})})),
+      svcList:list.map((x,i)=>{const a=i===s.svcIdx; return {...x,n:'0'+(i+1),sel:a?'true':'false',bg:a?'#FFFFFF':'#1C1E1C',border:a?'#FFFFFF':'rgba(255,255,255,0.07)',color:a?'#121513':'#fff',numColor:a?'#0B8600':'#04CC18',arrow:a?'#0B8600':'rgba(255,255,255,0.35)',shift:a&&vw>=960?'translateX(8px)':'none',inline:a&&vw<960,alt:x.name+' at NJ Smile Center',arrowRot:a&&vw<960?'rotate(90deg)':'none',hover:()=>{ if(vw>=960&&this.state.svcIdx!==i)this.setState({svcIdx:i}); },pick:()=>{ if(this.state.svcIdx!==i)this.setState({svcIdx:i}); }};}),
+      svc,
+      cur, baLeft:s.ba+'%', baClip:'inset(0 0 0 '+s.ba+'%)', baRound:Math.round(s.ba), baAria:'Before and after comparison, smile '+cur.n+' of '+CASES.length,caseNum:cur.n,caseTotal:'0'+CASES.length,casePrev:()=>this.setState({caseIdx:(s.caseIdx+CASES.length-1)%CASES.length,ba:50}),caseNext:()=>this.setState({caseIdx:(s.caseIdx+1)%CASES.length,ba:50}),
+      baDown:e=>{this.drag=true; this.setBa(e.clientX);},
+      baKey:e=>{let p=s.ba; if(e.key==='ArrowLeft')p-=5; else if(e.key==='ArrowRight')p+=5; else return; e.preventDefault(); this.setState({ba:Math.max(0,Math.min(100,p))});},
+      cases:CASES.map((c,i)=>{const a=i===s.caseIdx; return {...c,sel:a?'true':'false',label:'Show smile '+(i+1),border:a?'#04CC18':'transparent',op:a?1:0.55,pick:()=>this.setState({caseIdx:i,ba:50})};}),
+      team:TEAM.map(m=>({...m,isCta:!!m.cta,isPerson:!m.cta,hasImg:!!m.img,noImg:!m.img&&!m.cta})),
+      teamPrev:()=>scroll(this.teamRef,-1), teamNext:()=>scroll(this.teamRef,1),
+      tech:{...tech,label:tech.tab+' video'},
+      techVideoBox:this.techVideoBox, techCols:vw>=860?'minmax(260px,380px) minmax(0,1fr)':'minmax(0,1fr)',
+      techToggle:()=>this.toggleTech(), techPlaying:!!s.techPlaying,
+      techPlayIcon:s.techPlaying?'❚❚':'▶', techPlayText:s.techPlaying?'Pause':'Play video', techPlayLabel:s.techPlaying?'Pause video':'Play video',
+      techMute:()=>{ const v=this.techVid; if(!v)return; v.muted=!v.muted; this.setState({techMuted:v.muted}); },
+      techMuteText:s.techMuted===false?'Sound on':'Sound off', techMuteLabel:s.techMuted===false?'Mute video':'Unmute video',
+      techTabs:TECH.map((x,i)=>{const a=i===s.techIdx; return {n:'0'+(i+1),label:x.tab,sel:a?'true':'false',bg:a?'#04CC18':'#1C1E1C',color:a?'#0A0B0A':'#fff',border:a?'#04CC18':'rgba(255,255,255,0.1)',pick:()=>{ if(this.state.techIdx===i)return; this.setState({techIdx:i},()=>this.mountTechVideo()); }};}),
+      testi:{...t,initial:t.name[0]}, tCounter:'0'+(s.tIdx+1)+' / 0'+TESTI.length,
+      tPrev:()=>this.setState({tIdx:(s.tIdx+TESTI.length-1)%TESTI.length}), tNext:()=>this.setState({tIdx:(s.tIdx+1)%TESTI.length}),
+      tPause:()=>{this.tPaused=true; this.barAnim&&this.barAnim.pause();}, tResume:()=>{this.tPaused=false; this.barAnim&&this.barAnim.play();},
+      f:s.f, err, inv:{name:err.name?'true':'false',email:err.email?'true':'false',phone:err.phone?'true':'false'}, bd:{name:bd('name'),email:bd('email'),phone:bd('phone')},
+      interests:INTERESTS,
+      contactOpts:['Phone','Email','No Preference'].map((v,ci)=>({v,span:(vw<640&&ci===2)?'1 / -1':'auto',checked:s.f.contact===v,border:s.f.contact===v?'#0B8600':'#DCE3DE',bg:s.f.contact===v?'rgba(4,204,24,0.1)':'#fff'})),
+      loading, sendError:s.status==='error', formOpen:s.status!=='success', formDone:s.status==='success',
+      submitBg:loading?'#7FE38A':'#04CC18', submitLabel:loading?'Sending your request…':'Request an appointment',
+      firstName:s.f.name.trim().split(/\s+/)[0]||'', contactPhrase:s.f.contact==='Email'?'email':(s.f.contact==='Phone'?'phone':'phone or email'),
+      onField:e=>{ const {name,value}=e.target; this.setState(st=>{ const f={...st.f,[name]:value}, er={...st.err}; if(er[name]){ const v=this.validate(f); if(v[name])er[name]=v[name]; else delete er[name]; } return {f,err:er}; }); },
+      onSubmit:async e=>{ e.preventDefault(); if(this.state.status==='loading')return;
+        const v=this.validate(this.state.f); if(Object.keys(v).length){ this.setState({err:v}); const el=document.getElementById('f-'+Object.keys(v)[0]); el&&el.focus(); return; }
+        this.setState({status:'loading',err:{}}); const f=this.state.f;
+        const payload={timestamp:new Date().toISOString(),formName:FORM_CONFIG.formName,sourcePage:FORM_CONFIG.sourcePage,fullName:f.name.trim(),email:f.email.trim(),phone:f.phone.trim(),treatmentInterest:f.interest||'Not specified',preferredContactMethod:f.contact,message:f.message.trim(),status:'New',notes:''};
+        try{ if(FORM_CONFIG.endpoint){ const r=await fetch(FORM_CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}); if(!r.ok)throw new Error('fail'); } else { await new Promise(r=>setTimeout(r,1300)); console.info('[NJSC] Preview submission:',payload); } this.setState({status:'success'}); }catch(x){ this.setState({status:'error'}); } },
+      resetForm:()=>this.setState({status:'idle',f:{...EMPTY},err:{}}),
+      mobileOpen:s.modal==='menu', mobileLinks:NAVL, openMenu:()=>this.setState({modal:'menu',mOpen:null,mega:null}),
+      popupOpen:s.modal==='popup', closeModal:()=>this.setState({modal:null}), backdropClose:e=>{ if(e.target===e.currentTarget)this.setState({modal:null}); },
+      popCols:vw>=820?'minmax(0,0.85fr) minmax(0,1.4fr)':'minmax(0,1fr)',
+      year:new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>

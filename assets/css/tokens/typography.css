@@ -1,0 +1,12 @@
+:root{
+--font-display:'Outfit',ui-sans-serif,system-ui,sans-serif;
+--font-body:'Figtree',ui-sans-serif,system-ui,sans-serif;
+--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;
+--text-display-xl:64px;--text-display-lg:52px;--text-h1:40px;--text-h2:32px;--text-h3:24px;--text-h4:20px;
+--text-body-lg:18px;--text-body:16px;--text-sm:14px;--text-xs:12px;
+--leading-tight:1.08;--leading-snug:1.25;--leading-normal:1.5;--leading-relaxed:1.65;
+--tracking-tight:-0.02em;--tracking-normal:0;--tracking-eyebrow:0.12em;
+/* Semantic */
+--font-heading:var(--font-display);
+--font-ui:var(--font-body);
+}
