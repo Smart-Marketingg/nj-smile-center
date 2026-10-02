@@ -356,10 +356,17 @@ a:hover{color:#064A00}
         <div><p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">ADVANCED TECHNOLOGY</p><h2 id="tech-h" data-reveal="" data-delay="80" style="margin:0;max-width:700px;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-wrap:balance;text-transform:capitalize">Understand your smile before we treat it.</h2></div>
         <p data-reveal="" data-delay="160" style="margin:0;max-width:400px;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">We invest in technology that helps us see your smile, bite and function clearly — and plan with you.</p>
       </div>
-      <div data-reveal="" role="tablist" aria-label="Technology" style="display:flex;flex-wrap:nowrap;gap:8px;margin:0 calc(-1 * clamp(24px,4vw,56px)) 20px;padding:0 clamp(24px,4vw,56px) 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch">
+      <div data-reveal="" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:20px">
+        <div role="tablist" aria-label="Technology" style="flex:1 1 {{ techTabBasis }};min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:{{ techTabCol }};gap:{{ techTabGap }}">
         <sc-for list="{{ techTabs }}" as="t" hint-placeholder-count="3">
-          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:999px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.color }};font:700 14px/1 'Figtree',sans-serif;cursor:pointer;transition:background .2s ease;text-transform:capitalize;justify-content:center"><span style="opacity:.6">{{ t.n }}</span>{{ t.label }}</button>
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="display:flex;flex-direction:{{ t.dir }};align-items:center;justify-content:center;gap:{{ t.gap }};min-height:52px;padding:{{ t.pad }};border-radius:{{ t.radius }};border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.color }};font:700 {{ t.fs }}/1.15 'Figtree',sans-serif;cursor:pointer;transition:background .2s ease;text-transform:capitalize;text-align:center;white-space:{{ t.ws }}"><span style="opacity:.6">{{ t.n }}</span><span style="white-space:{{ t.ws }};text-wrap:balance;max-width:100%">{{ t.label }}</span></button>
         </sc-for>
+      </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto">
+          <sc-if value="{{ techMobile }}" hint-placeholder-val="{{ false }}"><span style="margin-right:6px;font:700 13px/1 'Figtree',sans-serif;letter-spacing:.08em;color:rgba(255,255,255,0.7)">{{ techCounter }}</span></sc-if>
+          <button type="button" onClick="{{ techPrev }}" aria-label="Previous technology" style="width:52px;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.25);background:transparent;color:#fff;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease" style-hover="background:#fff;color:#121513">←</button>
+          <button type="button" onClick="{{ techNext }}" aria-label="Next technology" style="width:52px;height:52px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.9);transition:transform .2s ease" style-hover="transform:translateY(-2px)">→</button>
+        </div>
       </div>
       <div data-reveal="" style="display:grid;grid-template-columns:{{ techCols }};gap:clamp(24px,4vw,64px);align-items:center;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,0.9)">
         <div style="position:relative;width:100%;max-width:{{ techVidMax }};justify-self:center;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,0.9)">
@@ -764,6 +771,10 @@ class Component extends DCLogic {
     box.appendChild(v); this.heroVid=v;
     if(!this.reduced){ const pr=v.play(); pr&&pr.catch&&pr.catch(()=>{}); }
   }
+  onTechChange(){
+    this.mountTechVideo();
+    const t=this.techTextRef.current; if(t&&!this.reduced)t.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
   mountTechVideo(){
     const box=this.techVideoBox.current; if(!box)return;
     const t=TECH[this.state.techIdx];
@@ -789,7 +800,7 @@ class Component extends DCLogic {
   componentDidUpdate(pp,ps){
     const s=this.state;
     if((ps.svcIdx!==s.svcIdx||ps.tab!==s.tab)&&!this.reduced){ const i=this.svcImgRef.current; i&&i.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.2,.7,.2,1)'}); }
-    if(ps.techIdx!==s.techIdx){ const t=this.techTextRef.current; t&&!this.reduced&&t.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+    if(false){ const t=this.techTextRef.current; t&&!this.reduced&&t.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
     if(ps.tIdx!==s.tIdx){ const q=this.quoteRef.current; q&&!this.reduced&&q.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.7,.2,1)'}); this.startTesti(); }
     if(ps.mega!==s.mega&&s.mega&&!this.reduced){ const mp=this.megaRef.current; mp&&mp.animate([{opacity:0,transform:'translateX(-50%) translateY(-10px)'},{opacity:1,transform:'translateX(-50%) translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'}); }
     if(ps.modal!==s.modal&&s.modal==='menu'&&!this.reduced){ setTimeout(()=>{ const r=this.menuRef.current; if(!r)return; r.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'}); r.querySelectorAll('[data-mstag]').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:480,delay:60+i*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})); },0); }
@@ -814,7 +825,7 @@ class Component extends DCLogic {
     const err=s.err, bd=k=>err[k]?'#C0261A':'#DCE3DE', loading=s.status==='loading';
     return {
       baRef:this.baRef, heroVideoRef:this.heroVideoRef, heroVideoBox:this.heroVideoBox, svcImgRef:this.svcImgRef, teamRef:this.teamRef, techVideoRef:this.techVideoRef, techTextRef:this.techTextRef, quoteRef:this.quoteRef, tBarRef:this.tBarRef, popupRef:this.popupRef,
-      wide:vw>=1180, compact:vw<1180, toastOpen:!!s.toast, toast:s.toast||{label:''}, toastRef:this.toastRef, toastBottom:(vw<640&&s.pastHero)?'84px':'24px',
+      wide:vw>=1180, compact:vw<1180, techMobile:vw<760, techCounter:'0'+(s.techIdx+1)+' / 0'+TECH.length, techTabBasis:vw<760?'100%':'0', techTabCol:vw<760?'minmax(0,1fr)':'max-content', techTabGap:vw<400?'6px':'8px', techPrev:()=>this.setState(st=>({techIdx:(st.techIdx+TECH.length-1)%TECH.length}),()=>this.onTechChange()), techNext:()=>this.setState(st=>({techIdx:(st.techIdx+1)%TECH.length}),()=>this.onTechChange()), toastOpen:!!s.toast, toast:s.toast||{label:''}, toastRef:this.toastRef, toastBottom:(vw<640&&s.pastHero)?'84px':'24px',
       subpageClick:e=>{ e.preventDefault(); const a=e.currentTarget; const t={label:a.getAttribute('data-label')||'This page',href:a.getAttribute('href')||'#top',future:a.getAttribute('data-future-url')||''}; clearTimeout(this.closeT); clearTimeout(this.toastT); this.setState({toast:t,mega:null,modal:this.state.modal==='menu'?null:this.state.modal}); this.toastT=setTimeout(()=>this.setState({toast:null}),9000); },
       toastClose:()=>{ clearTimeout(this.toastT); this.setState({toast:null}); },
       toastGo:()=>{ const href=(this.state.toast&&this.state.toast.href)||'#top'; clearTimeout(this.toastT); this.setState({toast:null}); const el=document.querySelector(href); if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90,behavior:this.reduced?'auto':'smooth'}); }, radioCols:vw<640?'1fr 1fr':'repeat(3,max-content)', mBtn:vw<640?'264px':'0px', techVidMax:vw<640?'240px':'380px', techParas:(vw<640&&!s.techMore)?[]:(tech.paras||[]), techCanExpand:vw<640&&!!(tech.paras&&tech.paras.length), techMoreExp:s.techMore?'true':'false', techMoreLabel:s.techMore?'Show less':'Read more', techMoreRot:s.techMore?'rotate(180deg)':'none', techToggleMore:()=>this.setState({techMore:!this.state.techMore}), notMobile:vw>=640, logoH:vw<640?'36px':'46px', hdrPad:vw<640?'7px 7px 7px 18px':'10px 10px 10px 26px', svcPreview:vw>=960, teamAR:vw<640?'4/3':(vw<1000?'16/9':'21/8'), qSize:vw<640?'52px':'64px', qFont:vw<640?'46px':'56px', qPad:vw<640?'16px':'20px', showMobileBar:vw<640&&!!s.pastHero&&!s.modal, showPhone:vw>=1440||(vw<1180&&vw>=760),
@@ -841,7 +852,7 @@ class Component extends DCLogic {
       techPlayIcon:s.techPlaying?'❚❚':'▶', techPlayText:s.techPlaying?'Pause':'Play video', techPlayLabel:s.techPlaying?'Pause video':'Play video',
       techMute:()=>{ const v=this.techVid; if(!v)return; v.muted=!v.muted; this.setState({techMuted:v.muted}); },
       techMuteText:s.techMuted===false?'Sound on':'Sound off', techMuteLabel:s.techMuted===false?'Mute video':'Unmute video',
-      techTabs:TECH.map((x,i)=>{const a=i===s.techIdx; return {n:'0'+(i+1),label:x.tab,sel:a?'true':'false',bg:a?'#04CC18':'#1C1E1C',color:a?'#0A0B0A':'#fff',border:a?'#04CC18':'rgba(255,255,255,0.1)',pick:()=>{ if(this.state.techIdx===i)return; this.setState({techIdx:i},()=>this.mountTechVideo()); }};}),
+      techTabs:TECH.map((x,i)=>{const a=i===s.techIdx; return {dir:vw<760?'column':'row',ws:vw<760?'normal':'nowrap',gap:vw<760?'6px':'10px',pad:vw<400?'12px 2px':(vw<760?'12px 6px':'15px 22px'),radius:vw<760?'18px':'999px',fs:vw<400?'11px':(vw<760?'13px':'14px'),n:'0'+(i+1),label:x.tab,sel:a?'true':'false',bg:a?'#04CC18':'#1C1E1C',color:a?'#0A0B0A':'#fff',border:a?'#04CC18':'rgba(255,255,255,0.1)',pick:()=>{ if(this.state.techIdx===i)return; this.setState({techIdx:i},()=>this.onTechChange()); }};}),
       testi:{...t,initial:t.name[0]}, tCounter:'0'+(s.tIdx+1)+' / 0'+TESTI.length,
       tPrev:()=>this.setState({tIdx:(s.tIdx+TESTI.length-1)%TESTI.length}), tNext:()=>this.setState({tIdx:(s.tIdx+1)%TESTI.length}),
       tPause:()=>{this.tPaused=true; this.barAnim&&this.barAnim.pause();}, tResume:()=>{this.tPaused=false; this.barAnim&&this.barAnim.play();},
