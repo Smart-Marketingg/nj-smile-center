@@ -446,7 +446,7 @@ a:hover{color:#064A00}
         <div data-reveal="" style="background:#FFFFFF;border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,0.9);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)">
   <span style="display:inline-block;margin-bottom:28px;padding:9px 13px;border-radius:999px;background:#0E0F0E;color:#04CC18;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">FINANCING</span>
   <p style="margin:0 0 10px;font:600 24px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">CareCredit</p>
-  <p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">A healthcare credit option many patients already know.</p>
+  <p style="margin:0;font:400 15px/1.55 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">A patient payment option available through our office.</p>
 </div>
       </div>
     </div>
@@ -634,7 +634,7 @@ a:hover{color:#064A00}
       <div style="padding:clamp(28px,3.4vw,44px) clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center">
         <button type="button" onClick="{{ closeModal }}" aria-label="Close offer" style="position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:999px;border:0;background:#0E0F0E;cursor:pointer"><span style="position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;background:#fff;transform:rotate(45deg)"></span><span style="position:absolute;left:50%;top:50%;width:20px;height:2px;margin:-1px 0 0 -10px;background:#fff;transform:rotate(-45deg)"></span></button>
         <h2 id="np-h" style="margin:0 0 18px;padding-right:40px;font:600 clamp(28px,3vw,38px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;text-transform:capitalize;text-wrap:balance">Start with a fresh smile. <span style="color:#0B8600">Choose what comes next.</span></h2>
-        <p style="margin:0 0 14px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">New patients receive their choice of a Complimentary Whitening Treatment or Complimentary Invisalign Simulation after completing their initial cleaning and comprehensive exam.</p>
+        <p style="margin:0 0 14px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">New patients receive their choice of a Complimentary Whitening Treatment or Complimentary Invisalign Simulation after completing their initial cleaning, x-rays and comprehensive exam.</p>
         <p style="margin:0 0 26px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Whether you're looking for a brighter smile or curious about what Invisalign could do for you, your first visit is the perfect place to start.</p>
         <a href="#contact" onClick="{{ closeModal }}" style="align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 16px 32px -14px rgba(4,204,24,0.9);text-transform:capitalize" style-hover="color:#0A0B0A">Book your visit</a>
         <p style="margin:16px 0 0;font:400 11px/1.55 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Offer available to new patients only. Complimentary service available after completion of initial cleaning. Additional terms may apply.</p>
@@ -659,15 +659,14 @@ const SVC={cosmetic:[
  {name:'Gumline recontouring',desc:'Precise laser shaping that balances and frames your teeth.',img:'assets/svc/gumline-recontouring.avif',pos:'55% 45%'}],
 general:[
  {name:'Preventive & diagnostic care',desc:'Thorough exams, cleanings and digital imaging that catch concerns early.',img:'assets/svc/preventive-care.avif',pos:'62% 40%'},
- {name:'Natural composite fillings',desc:'Restorations that repair decay and blend in naturally.',img:'assets/img/NJSmileCenterJuly13Shoot2026-8.jpg',pos:'50% 30%'},
- {name:'Root canal therapy',desc:'Treatment that clears infection and preserves your natural tooth.',img:'assets/img/NJSmileCenterJuly13Shoot2026-34.jpg',pos:'55% 30%'},
- {name:'Gum therapy',desc:'Care that protects the gums and bone supporting your smile.',img:'assets/img/NJSmileCenterJuly13Shoot2026-27.jpg',pos:'50% 50%'},
- {name:'Dental implants',desc:'A stable, long-term replacement that looks and feels natural.',img:'assets/img/NJSmileCenterJuly7th2026-20.jpg',pos:'50% 40%'},
+ {name:'Natural composite fillings',desc:'Restorations that repair decay and blend in naturally.',img:'assets/svc/fillings-dr-vocaturo-jr.jpg',pos:'45% 38%'},
+ {name:'Root canal therapy',desc:'Treatment that clears infection and preserves your natural tooth.',img:'assets/svc/root-canal-dr-garofalo.jpg',pos:'50% 32%'},
+ {name:'Gum therapy',desc:'Care that protects the gums and bone supporting your smile.',img:'assets/svc/gum-therapy.jpg',pos:'38% 45%'},
+ {name:'Dental implants',desc:'A stable, long-term replacement that looks and feels natural.',img:'assets/svc/dental-implant.avif',pos:'40% 45%'},
  {name:'Partials & dentures',desc:'Comfortable, natural-looking options for multiple missing teeth.',img:'assets/svc/partials-dentures.avif',pos:'50% 40%'}]};
 const TEAM=[
- {name:'Dr. Vocaturo Jr.',role:'Doctor',img:'assets/img/team-vocaturo-jr.jpg',pos:'50% 22%',alt:'Dr. Anthony J. Vocaturo Jr. at NJ Smile Center'},
- {name:'Dr. Chris',role:'Doctor',img:'assets/img/team-chris.jpg',pos:'45% 22%',alt:'Dr. Chris at NJ Smile Center'},
- {name:'Dr. Ursomanno',role:'Doctor',img:'assets/img/team-ursomanno.jpg',pos:'50% 18%',alt:'Dr. Brendon Ursomanno at NJ Smile Center'},
+ {name:'Dr. Anthony Vocaturo Jr.',role:'DMD, MBS',img:'assets/img/team-vocaturo-jr.jpg',pos:'50% 22%',alt:'Dr. Anthony Vocaturo Jr., DMD, MBS'},
+ {name:'Dr. Christopher Garofalo',role:'DDS',img:'assets/img/team-chris.jpg',pos:'45% 22%',alt:'Dr. Christopher Garofalo, DDS'},
  {name:'Jacquelyn Serra',role:'Office Manager',img:'assets/img/team-serra.jpg',pos:'30% 30%',alt:'Jacquelyn Serra, Office Manager'},
  {name:'Chelsea Strivelli',role:'Registered Dental Hygienist',img:'assets/img/team-strivelli.jpg',pos:'32% 34%',alt:'Chelsea Strivelli, Registered Dental Hygienist'},
  {name:'Melanie Jost',role:'Registered Dental Hygienist',img:'assets/img/team-jost.jpg',pos:'30% 30%',alt:'Melanie Jost, Registered Dental Hygienist'},
@@ -704,11 +703,10 @@ const MENUS={
   {label:'Whitening',desc:'ZOOM! in-office whitening',href:'#services',future:'/services/whitening'},
   {label:'Hygiene / Wellness',desc:'Cleanings, exams and gum health',href:'#services',future:'/services/hygiene-wellness'},
   {label:'Advanced Technology',desc:'MODJAW™, iTero Lumina™ and 3D imaging',href:'#technology',future:'/technology'}]},
- team:{eyebrow:'OUR PEOPLE',title:'Meet the Team',intro:'Led by Dr. Anthony J. Vocaturo and a team that gets to know you by name.',img:'assets/img/NJSmileCenterJuly13Shoot2026-42.jpg',pos:'50% 30%',imgAlt:'Dr. Vocaturo and Dr. Vocaturo Jr. reviewing a treatment plan',cap:'Dr. Vocaturo and Dr. Vocaturo Jr.',items:[
-  {label:'Dr. Vocaturo',desc:'Anthony J. Vocaturo, DDS, AAACD',href:'#doctor',future:'/team/dr-anthony-vocaturo'},
-  {label:'Dr. Vocaturo Jr.',desc:'Doctor at NJ Smile Center',href:'#team',future:'/team/dr-vocaturo-jr'},
-  {label:'Dr. Chris',desc:'Doctor at NJ Smile Center',href:'#team',future:'/team/dr-chris'},
-  {label:'Dr. Ursomanno',desc:'Doctor at NJ Smile Center',href:'#team',future:'/team/dr-ursomanno'},
+ team:{eyebrow:'OUR PEOPLE',title:'Meet the Team',intro:'Led by Dr. Anthony J. Vocaturo and a team that gets to know you by name.',img:'assets/img/NJSmileCenterJuly13Shoot2026-42.jpg',pos:'50% 30%',imgAlt:'Dr. Anthony J. Vocaturo and Dr. Anthony Vocaturo Jr. reviewing a treatment plan',cap:'Dr. Anthony J. Vocaturo and Dr. Anthony Vocaturo Jr.',items:[
+  {label:'Dr. Anthony J. Vocaturo',desc:'DDS, AAACD, FACE, FAGD, FIADFE',href:'#doctor',future:'/team/dr-anthony-vocaturo'},
+  {label:'Dr. Anthony Vocaturo Jr.',desc:'DMD, MBS',href:'#team',future:'/team/dr-vocaturo-jr'},
+  {label:'Dr. Christopher Garofalo',desc:'DDS',href:'#team',future:'/team/dr-christopher-garofalo'},
   {label:'Our Team',desc:'Hygienists, assistants and office team',href:'#team',future:'/team'}]},
  work:{eyebrow:'RESULTS',title:'Our Work',intro:'Smile transformations, celebrity and pageant smiles, and the words of our patients.',img:'assets/media/celebrity-smile.avif',pos:'50% 30%',imgAlt:'Dr. Vocaturo with a celebrity patient in the office',cap:'From Dr. Vocaturo’s celebrity smiles gallery.',items:[
   {label:'Gallery',desc:'Smile transformations',href:'#work',future:'/gallery'},
@@ -718,7 +716,7 @@ const MENUS={
  financing:{eyebrow:'MEMBERSHIP & FINANCING',title:'Invest With Confidence',intro:'Membership and payment options to help you plan the care you want.',img:'assets/img/NJSmileCenterJuly13Shoot2026-19.jpg',pos:'50% 35%',imgAlt:'Patient arriving at NJ Smile Center',cap:'Ask our team about your options.',items:[
   {label:'Signature Membership Plan',desc:'Our in-office membership plan',href:'#financing',future:'/membership-plan'},
   {label:'Cherry Financing',desc:'Patient payment option',href:'#financing',future:'external:cherry'},
-  {label:'CareCredit',desc:'Healthcare credit option',href:'#financing',future:'external:carecredit'}]}};
+  {label:'CareCredit',desc:'Patient payment option',href:'#financing',future:'external:carecredit'}]}};
 const NAV=[{key:'about',label:'About',href:'#about'},{key:'services',label:'What We Provide',menu:true},{key:'team',label:'Meet the Team',menu:true},{key:'work',label:'Our Work',menu:true},{key:'financing',label:'Financing',menu:true},{key:'contact',label:'Contact',href:'#contact'}];
 const NAVL=[{label:'About',href:'#about'},{label:'What We Provide',href:'#services'},{label:'Meet the Team',href:'#team'},{label:'Our Work',href:'#work'},{label:'Financing',href:'#financing'},{label:'Contact',href:'#contact'}];
 
