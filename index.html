@@ -255,48 +255,37 @@ a:hover{color:#064A00}
           <p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">OUR WORK</p>
           <h2 id="work-h" data-reveal="" data-delay="80" style="margin:0;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-transform:capitalize;text-wrap:balance">The work speaks for itself.</h2>
         </div>
-        <p data-reveal="" data-delay="160" style="margin:0;max-width:380px;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">Real smiles from our Colts Neck office. Drag the green handle to compare before and after. Individual results vary.</p>
+        <div data-reveal="" data-delay="160" style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:380px">
+          <p style="margin:0;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">Real smiles from our Colts Neck office. Use the arrows or thumbnails to browse each transformation. Individual results vary.</p>
+          <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book a consultation <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div style="display:grid;grid-template-columns:{{ workCols }};gap:16px">
-        <div data-reveal="" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 50px 90px -40px rgba(0,0,0,0.9)">
-          <div ref="{{ baRef }}" role="slider" tabIndex="0" aria-label="{{ baAria }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ baRound }}" onKeyDown="{{ baKey }}" onPointerDown="{{ baDown }}" style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;background:#2A2C2A">
-            <img src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
-            <img src="{{ cur.after }}" alt="{{ cur.afterAlt }}" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;clip-path:{{ baClip }}">
-            <span style="position:absolute;top:16px;left:16px;padding:10px 14px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">BEFORE</span>
-            <span style="position:absolute;top:16px;right:16px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">AFTER</span>
-            <div aria-hidden="true" style="position:absolute;top:0;bottom:0;left:{{ baLeft }};width:3px;margin-left:-1.5px;background:#04CC18">
-              <div data-pulse="" style="position:absolute;top:50%;left:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:999px;background:#04CC18;box-shadow:0 0 0 8px rgba(4,204,24,0.25), 0 12px 30px -6px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;gap:10px">
-                <span style="width:8px;height:8px;border-left:2.5px solid #0A0B0A;border-bottom:2.5px solid #0A0B0A;transform:rotate(45deg)"></span>
-                <span style="width:8px;height:8px;border-right:2.5px solid #0A0B0A;border-top:2.5px solid #0A0B0A;transform:rotate(45deg)"></span>
-              </div>
-            </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:{{ pairCols }};gap:16px">
+        <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,0.9)">
+          <div style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#000">
+            <img ref="{{ baBeforeRef }}" src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;padding:10px 14px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em">BEFORE</span>
+          </div>
+        </figure>
+        <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(4,204,24,0.35);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(4,204,24,0.35)">
+          <div style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#000">
+            <img ref="{{ baAfterRef }}" src="{{ cur.after }}" alt="{{ cur.afterAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <span style="position:absolute;top:14px;left:14px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em">AFTER</span>
+          </div>
+        </figure>
+      </div>
+      <div data-reveal="" data-delay="80" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 24px;margin-top:18px">
+        <div style="display:flex;align-items:center;gap:14px;flex:1 1 {{ workRowBasis }};min-width:0">
+          <div role="tablist" aria-label="Choose a smile" style="flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,{{ thumbMax }}));gap:{{ thumbGap }}">
+            <sc-for list="{{ cases }}" as="c" hint-placeholder-count="5">
+              <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="padding:0;aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:2px solid {{ c.border }};opacity:{{ c.op }};background:#000;cursor:pointer;transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)"><img src="{{ c.after }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+            </sc-for>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div data-reveal="" data-delay="80" style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:20px">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-              <div>
-                <p style="margin:0 0 6px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-wrap:pretty">SMILE TRANSFORMATION</p>
-                <p aria-live="polite" style="margin:0;font:600 34px/1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-wrap:pretty">{{ caseNum }}<span style="font:500 16px/1 'Figtree',sans-serif;color:rgba(255,255,255,0.55);text-wrap:pretty"> / {{ caseTotal }}</span></p>
-              </div>
-              <div style="display:flex;gap:8px">
-                <button type="button" onClick="{{ casePrev }}" aria-label="Previous smile" style="width:52px;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.25);background:transparent;color:#fff;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#121513">←</button>
-                <button type="button" onClick="{{ caseNext }}" aria-label="Next smile" style="width:52px;height:52px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.9);transition:transform .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px)">→</button>
-              </div>
-            </div>
-            <div role="tablist" aria-label="Choose a smile" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
-              <sc-for list="{{ cases }}" as="c" hint-placeholder-count="5">
-                <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="position:relative;padding:0;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid {{ c.border }};background:#0E0F0E;cursor:pointer;opacity:{{ c.op }};transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)">
-                  <img src="{{ c.after }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
-                </button>
-              </sc-for>
-            </div>
-            <p style="margin:0;font:400 14px/1.55 'Figtree',sans-serif;color:rgba(255,255,255,0.72);text-wrap:pretty">Every smile is planned around the patient's features, function and goals — from veneers and crowns to complete makeovers.</p>
-          </div>
-          <a data-reveal="" data-delay="160" href="#contact" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px;border-radius:28px;background:#04CC18;color:#0A0B0A;box-shadow:0 24px 50px -24px rgba(4,204,24,0.7);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-4px);color:#0A0B0A">
-            <span><span style="display:block;font:600 22px/1.15 'Outfit',sans-serif;color:#0A0B0A;text-transform:capitalize;text-wrap:pretty">Imagine your new smile</span><span style="display:block;margin-top:4px;font:500 14px/1.4 'Figtree',sans-serif;color:#0A0B0A;text-wrap:pretty">Book a consultation with Dr. Vocaturo</span></span>
-            <span aria-hidden="true" style="flex-shrink:0;width:48px;height:48px;border-radius:999px;background:#0A0B0A;color:#04CC18;display:flex;align-items:center;justify-content:center;font:600 20px/1 'Figtree',sans-serif;text-wrap:pretty">→</span>
-          </a>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+          <span aria-live="polite" style="margin-right:6px;font:600 26px/1 'Outfit',sans-serif;color:#fff">{{ caseNum }}<span style="font:500 15px/1 'Figtree',sans-serif;color:rgba(255,255,255,0.55)"> / {{ caseTotal }}</span></span>
+          <button type="button" onClick="{{ casePrev }}" aria-label="Previous smile" style="width:52px;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.25);background:transparent;color:#fff;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease" style-hover="background:#fff;color:#121513">←</button>
+          <button type="button" onClick="{{ caseNext }}" aria-label="Next smile" style="width:52px;height:52px;border-radius:999px;border:0;background:#04CC18;color:#0A0B0A;cursor:pointer;font:600 20px/1 'Figtree',sans-serif;box-shadow:0 12px 26px -12px rgba(4,204,24,0.9);transition:transform .2s ease" style-hover="transform:translateY(-2px)">→</button>
         </div>
       </div>
     </div>
@@ -722,7 +711,7 @@ const NAVL=[{label:'About',href:'#about'},{label:'What We Provide',href:'#servic
 
 class Component extends DCLogic {
   state={vw:typeof window!=='undefined'?window.innerWidth:1400,scrolled:false,caseIdx:0,ba:50,tab:'cosmetic',svcIdx:0,techIdx:0,tIdx:0,modal:null,mega:null,mOpen:null,f:{...EMPTY},err:{},status:'idle'};
-  baRef=React.createRef(); heroVideoRef=React.createRef(); svcImgRef=React.createRef(); teamRef=React.createRef(); techVideoRef=React.createRef(); techVideoBox=React.createRef(); heroVideoBox=React.createRef(); techTextRef=React.createRef(); quoteRef=React.createRef(); tBarRef=React.createRef(); popupRef=React.createRef(); toastRef=React.createRef(); menuRef=React.createRef(); headerRef=React.createRef(); megaRef=React.createRef();
+  baRef=React.createRef(); heroVideoRef=React.createRef(); svcImgRef=React.createRef(); teamRef=React.createRef(); techVideoRef=React.createRef(); techVideoBox=React.createRef(); heroVideoBox=React.createRef(); techTextRef=React.createRef(); quoteRef=React.createRef(); tBarRef=React.createRef(); popupRef=React.createRef(); baBeforeRef=React.createRef(); baAfterRef=React.createRef(); toastRef=React.createRef(); menuRef=React.createRef(); headerRef=React.createRef(); megaRef=React.createRef();
   componentDidMount(){
     this.reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.onR=()=>this.setState({vw:window.innerWidth});
@@ -797,6 +786,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate(pp,ps){
     const s=this.state;
+    if(ps.caseIdx!==s.caseIdx&&!this.reduced){ [this.baBeforeRef.current,this.baAfterRef.current].forEach((el,k)=>{ el&&el.animate([{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'none'}],{duration:500,delay:k*70,easing:'cubic-bezier(.2,.7,.2,1)'}); }); }
     if((ps.svcIdx!==s.svcIdx||ps.tab!==s.tab)&&!this.reduced){ const i=this.svcImgRef.current; i&&i.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.2,.7,.2,1)'}); }
     if(false){ const t=this.techTextRef.current; t&&!this.reduced&&t.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
     if(ps.tIdx!==s.tIdx){ const q=this.quoteRef.current; q&&!this.reduced&&q.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:550,easing:'cubic-bezier(.2,.7,.2,1)'}); this.startTesti(); }
@@ -823,7 +813,7 @@ class Component extends DCLogic {
     const err=s.err, bd=k=>err[k]?'#C0261A':'#DCE3DE', loading=s.status==='loading';
     return {
       baRef:this.baRef, heroVideoRef:this.heroVideoRef, heroVideoBox:this.heroVideoBox, svcImgRef:this.svcImgRef, teamRef:this.teamRef, techVideoRef:this.techVideoRef, techTextRef:this.techTextRef, quoteRef:this.quoteRef, tBarRef:this.tBarRef, popupRef:this.popupRef,
-      wide:vw>=1180, compact:vw<1180, techMobile:vw<760, techCounter:'0'+(s.techIdx+1)+' / 0'+TECH.length, techTabBasis:vw<760?'100%':'0', techTabCol:vw<760?'minmax(0,1fr)':'max-content', techTabGap:vw<400?'6px':'8px', techPrev:()=>this.setState(st=>({techIdx:(st.techIdx+TECH.length-1)%TECH.length}),()=>this.onTechChange()), techNext:()=>this.setState(st=>({techIdx:(st.techIdx+1)%TECH.length}),()=>this.onTechChange()), toastOpen:!!s.toast, toast:s.toast||{label:''}, toastRef:this.toastRef, toastBottom:(vw<640&&s.pastHero)?'84px':'24px',
+      wide:vw>=1180, compact:vw<1180, pairCols:vw>=760?'minmax(0,1fr) minmax(0,1fr)':'minmax(0,1fr)', workRowBasis:vw>=760?'420px':'100%', thumbMax:vw>=760?'104px':'1fr', thumbGap:vw<400?'6px':'10px', baBeforeRef:this.baBeforeRef, baAfterRef:this.baAfterRef, techMobile:vw<760, techCounter:'0'+(s.techIdx+1)+' / 0'+TECH.length, techTabBasis:vw<760?'100%':'0', techTabCol:vw<760?'minmax(0,1fr)':'max-content', techTabGap:vw<400?'6px':'8px', techPrev:()=>this.setState(st=>({techIdx:(st.techIdx+TECH.length-1)%TECH.length}),()=>this.onTechChange()), techNext:()=>this.setState(st=>({techIdx:(st.techIdx+1)%TECH.length}),()=>this.onTechChange()), toastOpen:!!s.toast, toast:s.toast||{label:''}, toastRef:this.toastRef, toastBottom:(vw<640&&s.pastHero)?'84px':'24px',
       subpageClick:e=>{ e.preventDefault(); const a=e.currentTarget; const t={label:a.getAttribute('data-label')||'This page',href:a.getAttribute('href')||'#top',future:a.getAttribute('data-future-url')||''}; clearTimeout(this.closeT); clearTimeout(this.toastT); this.setState({toast:t,mega:null,modal:this.state.modal==='menu'?null:this.state.modal}); this.toastT=setTimeout(()=>this.setState({toast:null}),9000); },
       toastClose:()=>{ clearTimeout(this.toastT); this.setState({toast:null}); },
       toastGo:()=>{ const href=(this.state.toast&&this.state.toast.href)||'#top'; clearTimeout(this.toastT); this.setState({toast:null}); const el=document.querySelector(href); if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90,behavior:this.reduced?'auto':'smooth'}); }, radioCols:vw<640?'1fr 1fr':'repeat(3,max-content)', mBtn:vw<640?'264px':'0px', techVidMax:vw<640?'240px':'380px', techParas:(vw<640&&!s.techMore)?[]:(tech.paras||[]), techCanExpand:vw<640&&!!(tech.paras&&tech.paras.length), techMoreExp:s.techMore?'true':'false', techMoreLabel:s.techMore?'Show less':'Read more', techMoreRot:s.techMore?'rotate(180deg)':'none', techToggleMore:()=>this.setState({techMore:!this.state.techMore}), notMobile:vw>=640, logoH:vw<640?'36px':'46px', hdrPad:vw<640?'7px 7px 7px 18px':'10px 10px 10px 26px', svcPreview:vw>=960, teamAR:vw<640?'4/3':(vw<1000?'16/9':'21/8'), qSize:vw<640?'52px':'64px', qFont:vw<640?'46px':'56px', qPad:vw<640?'16px':'20px', showMobileBar:vw<640&&!!s.pastHero&&!s.modal, showPhone:vw>=1440||(vw<1180&&vw>=760),
