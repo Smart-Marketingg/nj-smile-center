@@ -90,7 +90,7 @@ html,body{overflow-x:clip}
     </sc-if>
     <div style="display:flex;align-items:center;gap:6px">
       <sc-if value="{{ showPhone }}" hint-placeholder-val="{{ true }}"><a href="tel:+17326772777" style="padding:13px 14px;font:600 14px/1 'Figtree',sans-serif;color:#fff;white-space:nowrap" style-hover="color:#04CC18">732-677-2777</a></sc-if>
-      <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:16px 24px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 10px 26px -10px rgba(4,204,24,0.8);transition:transform .2s ease, background .2s ease;text-transform:capitalize;white-space:nowrap;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-1px)">Book an appointment</a></sc-if>
+      <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><a href="{{ contactHref }}" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:16px 24px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 10px 26px -10px rgba(4,204,24,0.8);transition:transform .2s ease, background .2s ease;text-transform:capitalize;white-space:nowrap;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-1px)">Book an appointment</a></sc-if>
       <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ openMenu }}" aria-label="Open menu" style="width:50px;height:50px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px"><span style="width:18px;height:2px;background:#fff"></span><span style="width:18px;height:2px;background:#fff"></span></button></sc-if>
     </div>
   </div>
@@ -102,7 +102,7 @@ html,body{overflow-x:clip}
           <p style="margin:0 0 14px;font:600 30px/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-transform:capitalize;text-wrap:balance">{{ mega.title }}</p>
           <p style="margin:0;font:400 15px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.75);text-wrap:pretty">{{ mega.intro }}</p>
         </div>
-        <a href="#contact" onClick="{{ closeMega }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#04CC18;color:#0A0B0A;padding:15px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 12px 28px -12px rgba(4,204,24,0.85);text-transform:capitalize;justify-content:center;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Book an appointment →</a>
+        <a href="{{ contactHref }}" onClick="{{ closeMega }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#04CC18;color:#0A0B0A;padding:15px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 12px 28px -12px rgba(4,204,24,0.85);text-transform:capitalize;justify-content:center;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Book an appointment →</a>
       </div>
       <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;align-content:stretch">
         <sc-for list="{{ mega.items }}" as="it" hint-placeholder-count="5">
@@ -136,7 +136,7 @@ html,body{overflow-x:clip}
         <sc-if value="{{ pg.hasCreds }}" hint-placeholder-val="{{ false }}"><p data-reveal="" data-delay="140" style="margin:0 0 18px;font:600 16px/1.5 'Figtree',sans-serif;letter-spacing:.04em;color:#04CC18">{{ pg.creds }}</p></sc-if>
         <p data-reveal="" data-delay="200" style="margin:0 0 34px;max-width:560px;font:400 clamp(17px,1.35vw,19px)/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.9);text-wrap:pretty">{{ pg.intro }}</p>
         <div data-reveal="" data-delay="300" style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book an appointment <span aria-hidden="true">→</span></a>
+          <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book an appointment <span aria-hidden="true">→</span></a>
           <a href="{{ heroSecondaryHref }}" onClick="{{ heroSecondaryClick }}" style="display:inline-flex;align-items:center;white-space:nowrap;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:16px 24px;border-radius:999px;font:600 15px/1 'Figtree',sans-serif;backdrop-filter:blur(6px);text-transform:capitalize" style-hover="background:rgba(255,255,255,0.18);color:#fff">{{ heroSecondary }}</a>
         </div>
       </div>
@@ -278,7 +278,7 @@ html,body{overflow-x:clip}
               </button>
             </sc-for>
           </div>
-          <a href="#contact" style="margin-top:16px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A">Book an appointment</a>
+          <a href="{{ contactHref }}" style="margin-top:16px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A">Book an appointment</a>
           <a href="tel:+17326772777" style="margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);color:#fff;font:600 14px/1 'Figtree',sans-serif" style-hover="background:rgba(255,255,255,0.1);color:#fff">Call 732-677-2777</a>
         </nav>
       </sc-if>
@@ -331,7 +331,7 @@ html,body{overflow-x:clip}
         </ul>
       </sc-if>
       <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:12px">
-        <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px);color:#0A0B0A">Book an appointment</a>
+        <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="transform:translateY(-2px);color:#0A0B0A">Book an appointment</a>
         <a href="{{ teamHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:1.5px solid #121513;color:#121513;padding:16px 22px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize" style-hover="background:#121513;color:#fff">Meet the full team</a>
       </div>
     </div>
@@ -467,7 +467,7 @@ html,body{overflow-x:clip}
       </sc-for>
       <div style="margin-top:40px;padding:clamp(24px,3vw,36px);border-radius:28px;background:#0E0F0E;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px">
         <div style="flex:1 1 320px"><p style="margin:0 0 8px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18">READY WHEN YOU ARE</p><p style="margin:0;font:600 clamp(22px,2.2vw,28px)/1.2 'Outfit',sans-serif;color:#fff;text-wrap:balance;text-transform:capitalize">Talk with Dr. Vocaturo about your smile</p></div>
-        <a href="{{ home }}#contact" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A">Book an appointment <span aria-hidden="true">→</span></a>
+        <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A">Book an appointment <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <aside aria-label="About this article" style="position:{{ postSticky }};top:110px;display:flex;flex-direction:column;gap:16px;min-width:0">
@@ -676,7 +676,7 @@ html,body{overflow-x:clip}
         </li>
       </ul>
       <div data-reveal="" data-delay="420" style="display:flex;flex-wrap:wrap;gap:12px">
-        <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:18px 26px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 30px -14px rgba(4,204,24,0.85);transition:transform .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="transform:translateY(-2px);color:#0A0B0A">Book an appointment</a>
+        <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:18px 26px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 30px -14px rgba(4,204,24,0.85);transition:transform .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="transform:translateY(-2px);color:#0A0B0A">Book an appointment</a>
         <a href="{{ drBioHref }}" style="display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #121513;color:#121513;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#121513;color:#fff">Read Dr. Vocaturo's Full Bio</a>
       </div>
     </div>
@@ -815,7 +815,7 @@ html,body{overflow-x:clip}
               <h3 id="team-bio-h" style="margin:0 0 18px;padding-right:56px;font:600 clamp(26px,2.6vw,36px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff">{{ pp.name }}</h3>
               <div style="display:flex;flex-direction:column;gap:14px"><sc-for list="{{ pp.bio }}" as="bp" hint-placeholder-count="2"><p style="margin:0;font:400 16px/1.7 'Figtree',sans-serif;color:rgba(255,255,255,0.84);text-wrap:pretty">{{ bp }}</p></sc-for></div>
               <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
-                <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:16px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85)" style-hover="background:#fff;color:#0A0B0A">Book An Appointment</a>
+                <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:16px 22px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85)" style-hover="background:#fff;color:#0A0B0A">Book An Appointment</a>
                 <sc-if value="{{ hasNextBio }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ nextBio }}" style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid rgba(255,255,255,0.3);background:transparent;color:#fff;padding:15px 20px;border-radius:999px;font:700 14px/1 'Figtree',sans-serif;cursor:pointer" style-hover="background:#fff;color:#121513">Next: {{ nextBioName }} →</button></sc-if>
               </div>
             </div>
@@ -853,7 +853,7 @@ html,body{overflow-x:clip}
           <h2 id="work-h" data-reveal="" data-delay="80" style="margin:0;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-transform:capitalize;text-wrap:balance">The work speaks for itself.</h2>
           <p style="margin:20px 0 0;max-width:560px;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">Real smiles from our Colts Neck office. Use the arrows or thumbnails to browse each transformation. Individual results vary.</p>
         </div>
-        <div data-reveal="" data-delay="160" style="flex-shrink:0"><a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book a consultation <span aria-hidden="true">→</span></a></div>
+        <div data-reveal="" data-delay="160" style="flex-shrink:0"><a href="{{ contactHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book a consultation <span aria-hidden="true">→</span></a></div>
       </div>
       <div data-reveal="" style="display:grid;grid-template-columns:{{ pairCols }};gap:16px">
         <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,0.9)">
@@ -921,7 +921,7 @@ html,body{overflow-x:clip}
           <h2 id="work-h" data-reveal="" data-delay="80" style="margin:0;font:600 clamp(40px,4.6vw,68px)/1.04 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-transform:capitalize;text-wrap:balance">The work speaks for itself.</h2>
           <p style="margin:20px 0 0;max-width:560px;font:400 16px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78);text-wrap:pretty">Real smiles from our Colts Neck office. Use the arrows or thumbnails to browse each transformation. Individual results vary.</p>
         </div>
-        <div data-reveal="" data-delay="160" style="flex-shrink:0"><a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book a consultation <span aria-hidden="true">→</span></a></div>
+        <div data-reveal="" data-delay="160" style="flex-shrink:0"><a href="{{ contactHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 24px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease;text-transform:capitalize" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book a consultation <span aria-hidden="true">→</span></a></div>
       </div>
       <div data-reveal="" style="display:grid;grid-template-columns:{{ pairCols }};gap:16px">
         <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,0.9)">
@@ -992,7 +992,7 @@ html,body{overflow-x:clip}
       <h2 id="grid-cta-h" data-reveal="" data-delay="80" style="margin:0 auto 18px;max-width:820px;font:600 clamp(34px,4.2vw,60px)/1.05 'Outfit',sans-serif;letter-spacing:-0.025em;color:#fff;text-wrap:balance;text-transform:capitalize">{{ gc.title }}</h2>
       <p data-reveal="" data-delay="140" style="margin:0 auto 32px;max-width:720px;font:400 17px/1.7 'Figtree',sans-serif;color:rgba(255,255,255,0.84);text-wrap:pretty">{{ gc.text }}</p>
       <div data-reveal="" data-delay="200" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
-        <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 26px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book An Appointment <span aria-hidden="true">→</span></a>
+        <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#04CC18;color:#0A0B0A;padding:17px 26px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);transition:transform .2s ease, background .2s ease" style-hover="background:#fff;color:#0A0B0A;transform:translateY(-2px)">Book An Appointment <span aria-hidden="true">→</span></a>
         <a href="tel:+17326772777" style="display:inline-flex;align-items:center;white-space:nowrap;border:1px solid rgba(255,255,255,0.35);color:#fff;padding:16px 24px;border-radius:999px;font:600 15px/1 'Figtree',sans-serif" style-hover="background:rgba(255,255,255,0.12);color:#fff">Call 732-677-2777</a>
       </div>
     </div>
@@ -1292,7 +1292,7 @@ html,body{overflow-x:clip}
           <a href="{{ home }}#top" aria-label="NJ Smile Center — back to homepage top" style="display:inline-block;margin-bottom:28px;border-radius:12px;transition:opacity .2s ease" style-hover="opacity:.8"><img src="assets/img/logo-white.png" alt="NJ Smile Center — Dr. Anthony J. Vocaturo" loading="lazy" style="height:60px;width:auto;display:block;margin-bottom:0"></a>
           <p style="margin:0;font:600 clamp(30px,3.4vw,48px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#fff;text-transform:capitalize;text-wrap:balance">Known for beautiful smiles. <span style="color:#04CC18">Trusted for so much more.</span></p>
         </div>
-        <a href="#contact" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:19px 28px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Book an appointment</a>
+        <a href="{{ contactHref }}" style="display:inline-flex;align-items:center;justify-content:center;background:#04CC18;color:#0A0B0A;padding:19px 28px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 14px 34px -12px rgba(4,204,24,0.85);text-transform:capitalize;min-width:{{ mBtn }};box-sizing:border-box;text-align:center" style-hover="background:#fff;color:#0A0B0A">Book an appointment</a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:36px 24px;padding:48px 0">
         <nav aria-label="Services"><p style="margin:0 0 18px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#fff;text-wrap:pretty">WHAT WE PROVIDE</p><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font:500 15px/1.4 'Figtree',sans-serif"><li><a href="{{ home }}#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Cosmetic dentistry</a></li><li><a href="{{ home }}#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">General dentistry</a></li><li><a href="{{ home }}#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Invisalign</a></li><li><a href="{{ home }}#services" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Whitening</a></li><li><a href="{{ home }}#technology" style="color:rgba(255,255,255,0.75);transition:color .15s ease" style-hover="color:#04CC18">Technology</a></li></ul></nav>
@@ -1316,7 +1316,7 @@ html,body{overflow-x:clip}
       <button type="button" onClick="{{ closeModal }}" aria-label="Close menu" style="position:relative;width:48px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);cursor:pointer"><span style="position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:#fff;transform:rotate(45deg)"></span><span style="position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:#fff;transform:rotate(-45deg)"></span></button>
     </div>
     <div data-mstag="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 18px 6px">
-      <a href="#contact" onClick="{{ closeModal }}" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;padding:16px;border-radius:22px;background:#04CC18;color:#0A0B0A;box-shadow:0 18px 36px -18px rgba(4,204,24,0.8)"><span aria-hidden="true" style="font-size:20px"><i class="fa-regular fa-calendar"></i></span><span style="font:700 15px/1.2 'Figtree',sans-serif;text-transform:capitalize;text-wrap:pretty">Book an appointment</span></a>
+      <a href="{{ contactHref }}" onClick="{{ closeModal }}" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;padding:16px;border-radius:22px;background:#04CC18;color:#0A0B0A;box-shadow:0 18px 36px -18px rgba(4,204,24,0.8)"><span aria-hidden="true" style="font-size:20px"><i class="fa-regular fa-calendar"></i></span><span style="font:700 15px/1.2 'Figtree',sans-serif;text-transform:capitalize;text-wrap:pretty">Book an appointment</span></a>
       <a href="tel:+17326772777" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:104px;padding:16px;border-radius:22px;background:#1A1C1A;border:1px solid rgba(255,255,255,0.08);color:#fff"><span aria-hidden="true" style="font-size:18px;color:#04CC18">✆</span><span style="font:700 15px/1.2 'Figtree',sans-serif;text-wrap:pretty">732-677-2777</span></a>
     </div>
     <nav aria-label="Mobile" style="position:relative;flex:1;padding:10px 18px 8px">
@@ -1357,7 +1357,7 @@ html,body{overflow-x:clip}
 <sc-if value="{{ showMobileBar }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;left:12px;right:84px;bottom:14px;z-index:45;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(14,15,14,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);box-shadow:0 18px 40px -14px rgba(0,0,0,0.6)">
     <a href="tel:+17326772777" aria-label="Call NJ Smile Center" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);font:700 14px/1 'Figtree',sans-serif;color:#fff">Call</a>
-    <a href="#contact" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize;white-space:nowrap">Book an appointment</a>
+    <a href="{{ contactHref }}" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize;white-space:nowrap">Book an appointment</a>
   </div>
 </sc-if>
 
@@ -1390,7 +1390,7 @@ html,body{overflow-x:clip}
         <h2 id="np-h" style="margin:0 0 18px;padding-right:40px;font:600 clamp(28px,3vw,38px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;text-transform:capitalize;text-wrap:balance">Start with a fresh smile. <span style="color:#0B8600">Choose what comes next.</span></h2>
         <p style="margin:0 0 14px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">New patients receive their choice of a Complimentary Whitening Treatment or Complimentary Invisalign Simulation after completing their initial cleaning, x-rays and comprehensive exam.</p>
         <p style="margin:0 0 26px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Whether you're looking for a brighter smile or curious about what Invisalign could do for you, your first visit is the perfect place to start.</p>
-        <a href="#contact" onClick="{{ closeModal }}" style="align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 16px 32px -14px rgba(4,204,24,0.9);text-transform:capitalize" style-hover="color:#0A0B0A">Book your visit</a>
+        <a href="{{ contactHref }}" onClick="{{ closeModal }}" style="align-self:flex-start;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 15px/1 'Figtree',sans-serif;box-shadow:0 16px 32px -14px rgba(4,204,24,0.9);text-transform:capitalize" style-hover="color:#0A0B0A">Book your visit</a>
         <p style="margin:16px 0 0;font:400 12px/1.55 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">Offer available to new patients only. Complimentary service available after completion of initial cleaning. Additional terms may apply.</p>
       </div>
     </div>
