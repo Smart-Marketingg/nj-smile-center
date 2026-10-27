@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<base href="/">
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>NJ Smile Center CRM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="assets/logo-mark-green.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css">
+<script src="site-data.js"></script>
+<script src="config.js"></script>
+<script src="crm-store.js"></script>
+<style>
+html,body{overflow-x:clip}
+body{margin:0;background:#F3F5F3;color:#121513;font-family:'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#0B8600;text-decoration:none}
+a:hover{color:#064A00}
+button,input,select,textarea{font-family:inherit}
+*:focus-visible{outline:3px solid rgba(4,204,24,0.55);outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:#0B8600 !important;box-shadow:0 0 0 4px rgba(4,204,24,0.16)}
+@keyframes njspin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F3F5F3">
+
+<sc-if value="{{ showBoot }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0E0F0E"><img src="assets/logo-mark-green.png" alt="NJ Smile Center" width="56" height="56" style="width:56px;height:56px;object-fit:contain"></div>
+</sc-if>
+
+<sc-if value="{{ showSignin }}" hint-placeholder-val="{{ false }}">
+<main style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0E0F0E;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;right:-15%;top:-25%;width:60%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.22) 0%,rgba(4,204,24,0) 65%)"></div>
+  <div style="position:relative;width:100%;max-width:460px;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);border-radius:32px;padding:clamp(28px,5vw,44px)">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px"><img src="assets/logo-mark-green.png" alt="" width="44" height="44" style="width:44px;height:44px;object-fit:contain"><div><p style="margin:0 0 4px;font:600 18px/1 'Outfit',sans-serif;color:#121513">NJ Smile Center</p><p style="margin:0;font:600 13px/1 'Figtree',sans-serif;color:#5B645E">Team CRM</p></div></div>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <h1 style="margin:0 0 10px;font:600 30px/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">Sign in</h1>
+      <p style="margin:0 0 24px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">Enter your team email and we'll send a one-time sign-in link. No password needed.</p>
+      <form onSubmit="{{ requestLink }}" noValidate="">
+        <label for="si-email" style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Team email</label>
+        <input id="si-email" type="email" autoComplete="email" value="{{ signEmail }}" onChange="{{ setSignEmail }}" placeholder="you@example.com" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;margin-bottom:14px">
+        <label style="display:flex;align-items:center;gap:10px;margin:0 0 20px;font:500 14px/1.4 'Figtree',sans-serif;color:#121513;cursor:pointer"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}" style="width:18px;height:18px;accent-color:#0B8600">Keep me signed in on this device for 30 days</label>
+        <button type="submit" disabled="{{ busy }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);width:100%;min-height:52px">{{ signBtn }}</button>
+      </form>
+      <sc-if value="{{ hasSignErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FDECEA;font:600 14px/1.5 'Figtree',sans-serif;color:#B42318">{{ signErr }}</p></sc-if>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin-bottom:20px;border-radius:18px;background:#04CC18;color:#0A0B0A;font-size:22px"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <h1 style="margin:0 0 10px;font:600 30px/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">Check your inbox</h1>
+      <p style="margin:0 0 24px;font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">If {{ signEmail }} is on the team, a sign-in link is on its way. It works once and expires in 15 minutes.</p>
+      <button type="button" onClick="{{ resetSign }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;width:100%">Use a different email</button>
+    </sc-if>
+    <sc-if value="{{ notConnected }}" hint-placeholder-val="{{ false }}"><p style="margin:18px 0 0;padding:12px 14px;border-radius:12px;background:#F4F8F5;font:500 13px/1.5 'Figtree',sans-serif;color:#4A524C">The CRM isn't connected yet. Add the Apps Script URL to config.js to enable sign-in.</p></sc-if>
+    <div style="display:flex;align-items:center;gap:12px;margin:22px 0 16px"><span style="flex:1;height:1px;background:#E7ECE8"></span><span style="font:600 12px/1 'Figtree',sans-serif;color:#7A847D">OR</span><span style="flex:1;height:1px;background:#E7ECE8"></span></div>
+    <button type="button" onClick="{{ startDemo }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;width:100%">Preview with sample data</button>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ showApp }}" hint-placeholder-val="{{ false }}">
+<header style="position:sticky;top:0;z-index:40;padding:10px clamp(10px,2vw,20px) 0">
+  <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 12px 10px 16px;background:rgba(14,15,14,0.96);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:28px;box-shadow:0 20px 40px -22px rgba(0,0,0,0.6)">
+    <div style="display:flex;align-items:center;gap:10px;margin-right:auto">
+      <img src="assets/logo-mark-green.png" alt="NJ Smile Center" width="36" height="36" style="width:36px;height:36px;object-fit:contain;background:#fff;border-radius:10px;padding:3px">
+      <div><p style="margin:0 0 3px;font:600 16px/1 'Outfit',sans-serif;color:#fff">NJ Smile Center CRM</p><p style="margin:0;font:600 12px/1.2 'Figtree',sans-serif;color:rgba(255,255,255,0.72)">{{ meName }} · {{ meRole }} · <span style="color:{{ syncColor }}">{{ syncText }}</span></p></div>
+    </div>
+    <nav aria-label="CRM sections" style="display:flex;flex-wrap:wrap;gap:4px;order:{{ navOrder }};width:{{ navWidth }}">
+      <sc-for list="{{ navs }}" as="n" hint-placeholder-count="4">
+        <button type="button" onClick="{{ n.pick }}" aria-current="{{ n.current }}" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:{{ n.bg }};color:{{ n.color }};font:700 14px/1 'Figtree',sans-serif;cursor:pointer"><i class="{{ n.icon }}" aria-hidden="true" style="font-size:13px"></i>{{ n.label }}<sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:{{ n.badgeBg }};color:#0A0B0A;font:700 12px/20px 'Figtree',sans-serif;text-align:center">{{ n.badge }}</span></sc-if></button>
+      </sc-for>
+    </nav>
+    <div style="position:relative;flex:1 1 220px;max-width:340px;order:{{ searchOrder }}">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.6);font-size:13px"></i>
+      <input type="search" aria-label="Search records and tasks" value="{{ gq }}" onChange="{{ setGq }}" placeholder="Search everything" style="width:100%;min-height:40px;padding:0 14px 0 36px;border:1px solid rgba(255,255,255,0.14);border-radius:999px;background:rgba(255,255,255,0.08);color:#fff;font:500 14px/1 'Figtree',sans-serif;outline:none">
+      <sc-if value="{{ hasGResults }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;right:0;top:calc(100% + 8px);background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);border-radius:18px;padding:6px;max-height:60vh;overflow:auto;z-index:5">
+          <sc-for list="{{ gResults }}" as="g" hint-placeholder-count="3"><button type="button" onClick="{{ g.open }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer" style-hover="background:#F4F8F5"><i class="{{ g.icon }}" aria-hidden="true" style="width:16px;color:#0B8600"></i><span style="flex:1;min-width:0"><span style="display:block;font:600 14px/1.3 'Figtree',sans-serif;color:#121513">{{ g.title }}</span><span style="display:block;font:500 12px/1.3 'Figtree',sans-serif;color:#5B645E">{{ g.sub }}</span></span></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;order:{{ searchOrder }}">
+      <button type="button" onClick="{{ refresh }}" aria-label="Refresh" title="Refresh" style="width:40px;height:40px;border:0;border-radius:999px;background:rgba(255,255,255,0.1);color:#fff;cursor:pointer"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+      <button type="button" onClick="{{ exportCsv }}" aria-label="Export CSV" title="Export CSV" style="width:40px;height:40px;border:0;border-radius:999px;background:rgba(255,255,255,0.1);color:#fff;cursor:pointer"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></button>
+      <button type="button" onClick="{{ lock }}" aria-label="Lock and sign out" title="Lock" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 13px/1 'Figtree',sans-serif;cursor:pointer"><i class="fa-solid fa-lock" aria-hidden="true"></i>Lock</button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ isDemo }}" hint-placeholder-val="{{ false }}"><div style="max-width:1440px;margin:12px auto 0;padding:0 clamp(10px,2vw,20px)"><p style="margin:0;padding:12px 16px;border-radius:16px;background:#FFF7E6;border:1px solid #F5DDA8;font:600 14px/1.5 'Figtree',sans-serif;color:#7A4B00">Preview mode with sample data. Nothing you change here is saved.</p></div></sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;max-width:calc(100% - 24px);padding:14px 20px;border-radius:999px;background:#0E0F0E;color:#fff;font:600 14px/1.3 'Figtree',sans-serif;box-shadow:0 20px 40px -16px rgba(0,0,0,0.6)">{{ toast }}</div></sc-if>
+
+<main style="max-width:1440px;margin:0 auto;padding:20px clamp(10px,2vw,20px) 64px">
+
+<sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 18px"><div><p style="margin:0;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">DASHBOARD</p><h1 style="margin:10px 0 0;font:600 clamp(26px,3vw,34px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">{{ greeting }}</h1></div></div>
+  <div style="display:grid;grid-template-columns:{{ dashCols }};gap:12px">
+    <sc-for list="{{ dashCards }}" as="c" hint-placeholder-count="6">
+      <button type="button" onClick="{{ c.go }}" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform .2s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-3px)">
+        <span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font:700 12px/1.2 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E;text-transform:uppercase">{{ c.label }}</span><span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:{{ c.iconBg }};color:{{ c.iconColor }};font-size:14px"><i class="{{ c.icon }}"></i></span></span>
+        <span style="font:600 34px/1 'Outfit',sans-serif;color:#121513">{{ c.value }}</span>
+        <span style="font:500 13px/1.4 'Figtree',sans-serif;color:{{ c.subColor }}">{{ c.sub }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:{{ dash2Cols }};gap:12px;margin-top:12px">
+    <section aria-labelledby="sp-h" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:22px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px"><h2 id="sp-h" style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px">Leads, last 30 days</h2><span style="font:600 13px/1 'Figtree',sans-serif;color:#5B645E">{{ sparkTotal }} total</span></div>
+      <div role="img" aria-label="{{ sparkLabel }}" style="display:flex;align-items:flex-end;gap:3px;height:150px;padding-bottom:2px;border-bottom:1px solid #E7ECE8">
+        <sc-for list="{{ spark }}" as="b" hint-placeholder-count="30"><span title="{{ b.title }}" style="flex:1;min-width:0;height:{{ b.h }};border-radius:6px 6px 2px 2px;background:{{ b.bg }}"></span></sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font:600 12px/1 'Figtree',sans-serif;color:#7A847D"><span>{{ sparkStart }}</span><span>Today</span></div>
+    </section>
+    <section aria-labelledby="na-h" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:22px">
+      <h2 id="na-h" style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:14px">Needs attention</h2>
+      <sc-if value="{{ noAttention }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:18px;border-radius:16px;background:#F4F8F5;font:500 14px/1.5 'Figtree',sans-serif;color:#4A524C">You're all caught up.</p></sc-if>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ attention }}" as="a" hint-placeholder-count="3"><li><button type="button" onClick="{{ a.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid #E7ECE8;border-radius:16px;background:#fff;text-align:left;cursor:pointer" style-hover="border-color:#04CC18"><span aria-hidden="true" style="flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:{{ a.bg }};color:{{ a.color }}"><i class="{{ a.icon }}"></i></span><span style="flex:1;min-width:0"><span style="display:block;font:600 14px/1.3 'Figtree',sans-serif;color:#121513">{{ a.title }}</span><span style="display:block;font:500 12px/1.3 'Figtree',sans-serif;color:#5B645E">{{ a.sub }}</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true" style="color:#9AA39C;font-size:12px"></i></button></li></sc-for>
+      </ul>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isRecords }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 16px">
+    <div><p style="margin:0;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">RECORDS</p><h1 style="margin:10px 0 0;font:600 clamp(26px,3vw,34px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">Form submissions</h1></div>
+    <div role="tablist" aria-label="View" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid #E7ECE8">
+      <sc-for list="{{ viewTabs }}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ v.sel }}" onClick="{{ v.pick }}" style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:{{ v.bg }};color:{{ v.color }};font:700 13px/1 'Figtree',sans-serif;cursor:pointer"><i class="{{ v.icon }}" aria-hidden="true"></i>{{ v.label }}</button></sc-for>
+    </div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:14px;margin-bottom:12px">
+    <div role="tablist" aria-label="Form type" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+      <sc-for list="{{ formTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid {{ t.border }};border-radius:999px;background:{{ t.bg }};color:{{ t.color }};font:700 13px/1 'Figtree',sans-serif;cursor:pointer">{{ t.label }}<span style="padding:3px 8px;border-radius:999px;background:{{ t.cBg }};font:700 12px/1 'Figtree',sans-serif">{{ t.count }}</span></button></sc-for>
+      <sc-if value="{{ isPipeline }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;align-self:center;font:600 13px/1.3 'Figtree',sans-serif;color:#0B8600">{{ conversion }}</span></sc-if>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ filterCols }};gap:8px">
+      <input type="search" name="q" aria-label="Search records" value="{{ f.q }}" onChange="{{ setF }}" placeholder="Search name, email, phone, message" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none">
+      <select name="stage" aria-label="Stage" value="{{ f.stage }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ stageOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+      <select name="assignee" aria-label="Assignee" value="{{ f.assignee }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ assigneeOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+      <select name="tag" aria-label="Tag" value="{{ f.tag }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ tagOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+      <select name="source" aria-label="Source" value="{{ f.source }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ sourceOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+      <select name="date" aria-label="Date received" value="{{ f.date }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ dateOpts }}" as="o" hint-placeholder-count="11"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+    </div>
+    <sc-if value="{{ showCustom }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><label style="flex:1 1 160px"><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">From</span><input type="date" name="from" value="{{ f.from }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label><label style="flex:1 1 160px"><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">To</span><input type="date" name="to" value="{{ f.to }}" onChange="{{ setF }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label></div></sc-if>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px">
+      <select aria-label="Saved views" value="" onChange="{{ applyView }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;width:auto;min-width:180px;flex:0 1 220px"><option value="">Saved views</option><sc-for list="{{ savedViews }}" as="sv" hint-placeholder-count="2"><option value="{{ sv.name }}">{{ sv.name }}</option></sc-for></select>
+      <button type="button" onClick="{{ saveView }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:40px"><i class="fa-solid fa-bookmark" aria-hidden="true"></i>Save view</button>
+      <sc-if value="{{ hasSavedViews }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ deleteView }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:40px">Delete a view</button></sc-if>
+      <button type="button" onClick="{{ clearFilters }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:40px">Clear filters</button>
+      <span style="margin-left:auto;font:600 13px/1 'Figtree',sans-serif;color:#5B645E">{{ shownLabel }}</span>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+    <div role="region" aria-label="Bulk actions" style="position:sticky;top:{{ bulkTop }};z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;padding:10px 12px;border-radius:22px;background:#0E0F0E;color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,0.6)">
+      <span style="font:700 14px/1 'Figtree',sans-serif;padding:0 6px">{{ selCount }} selected</span>
+      <select aria-label="Change stage" value="" onChange="{{ bulkStage }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;width:auto;min-height:40px;flex:0 1 180px"><option value="">Change stage</option><sc-for list="{{ bulkStageOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+      <select aria-label="Assign" value="" onChange="{{ bulkAssign }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;width:auto;min-height:40px;flex:0 1 180px"><option value="">Assign to</option><sc-for list="{{ teamOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+      <input aria-label="Add tag" value="{{ bulkTag }}" onChange="{{ setBulkTag }}" placeholder="Add tag" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;width:auto;min-height:40px;flex:0 1 140px">
+      <button type="button" onClick="{{ bulkAddTag }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);min-height:40px">Add tag</button>
+      <button type="button" onClick="{{ exportCsv }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:40px">Export</button>
+      <button type="button" onClick="{{ bulkDelete }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #F1C9C5;border-radius:999px;background:#fff;color:#B42318;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px">{{ bulkDelLabel }}</button>
+      <button type="button" onClick="{{ clearSel }}" style="margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,0.25)">Clear</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:40px;text-align:center"><p style="margin:0 0 6px;font:600 20px/1.2 'Outfit',sans-serif;color:#121513">No records match</p><p style="margin:0;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Try clearing filters or choosing a different date range.</p></div></sc-if>
+
+  <sc-if value="{{ showTable }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font:500 14px/1.35 'Figtree',sans-serif">
+        <thead><tr style="background:#F4F8F5;text-align:left">
+          <th style="padding:12px 14px;width:44px"><input type="checkbox" aria-label="Select all shown" checked="{{ allSel }}" onChange="{{ toggleAll }}" style="width:18px;height:18px;accent-color:#0B8600"></th>
+          <th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">CONTACT</th><th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">FORM</th><th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">INTEREST</th><th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">SOURCE</th><th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">STAGE</th><th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">ASSIGNEE</th><th style="padding:12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">TAGS</th><th style="padding:12px 14px 12px 10px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E">RECEIVED</th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+            <tr onClick="{{ r.open }}" style="border-top:1px solid #EEF2EF;cursor:pointer;background:{{ r.bg }}" style-hover="background:#F7FBF7">
+              <td style="padding:12px 14px" onClick="{{ stop }}"><input type="checkbox" aria-label="{{ r.selLabel }}" checked="{{ r.sel }}" onChange="{{ r.toggle }}" style="width:18px;height:18px;accent-color:#0B8600"></td>
+              <td style="padding:12px 10px"><span style="display:flex;align-items:center;gap:8px"><span style="font:600 15px/1.25 'Figtree',sans-serif;color:#121513">{{ r.name }}</span><sc-if value="{{ r.isDup }}" hint-placeholder-val="{{ false }}"><span title="Possible duplicate" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:#FFF7E6;color:#7A4B00">DUP</span></sc-if></span><span style="display:block;color:#5B645E;font-size:13px">{{ r.email }}</span></td>
+              <td style="padding:12px 10px;color:#121513">{{ r.formShort }}</td>
+              <td style="padding:12px 10px;color:#121513">{{ r.interest }}</td>
+              <td style="padding:12px 10px;color:#5B645E">{{ r.source }}</td>
+              <td style="padding:12px 10px"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:{{ r.stBg }};color:{{ r.stColor }}">{{ r.stage }}</span></td>
+              <td style="padding:12px 10px;color:#121513">{{ r.assignee }}</td>
+              <td style="padding:12px 10px;color:#5B645E;font-size:13px">{{ r.tags }}</td>
+              <td style="padding:12px 14px 12px 10px;color:#121513;white-space:nowrap"><span style="display:block">{{ r.date }}</span><span style="display:block;color:{{ r.ageColor }};font-size:12px">{{ r.age }}</span></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+        <li style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:flex-start">
+          <input type="checkbox" aria-label="{{ r.selLabel }}" checked="{{ r.sel }}" onChange="{{ r.toggle }}" style="flex:none;margin-top:4px;width:20px;height:20px;accent-color:#0B8600">
+          <button type="button" onClick="{{ r.open }}" style="flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer">
+            <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:6px"><span style="font:600 16px/1.25 'Figtree',sans-serif;color:#121513">{{ r.name }}</span><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:{{ r.stBg }};color:{{ r.stColor }}">{{ r.stage }}</span></span>
+            <span style="display:block;font:500 13px/1.45 'Figtree',sans-serif;color:#5B645E;overflow-wrap:anywhere">{{ r.formShort }} · {{ r.interest }}</span>
+            <span style="display:block;font:500 13px/1.45 'Figtree',sans-serif;color:#5B645E">{{ r.date }} · <span style="color:{{ r.ageColor }}">{{ r.age }}</span></span>
+          </button>
+        </li>
+      </sc-for>
+    </ul>
+  </sc-if>
+
+  <sc-if value="{{ isPipeline }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:{{ pipeCols }};gap:10px;align-items:start">
+      <sc-for list="{{ columns }}" as="col" hint-placeholder-count="5">
+        <section aria-label="{{ col.label }}" onDragOver="{{ col.over }}" onDragLeave="{{ col.leave }}" onDrop="{{ col.drop }}" style="min-width:0;border-radius:22px;padding:10px;background:{{ col.bg }};border:1.5px dashed {{ col.border }};transition:background .15s ease">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 10px"><h2 style="margin:0;font:600 15px/1.2 'Outfit',sans-serif;color:#121513">{{ col.label }}</h2><span style="padding:4px 9px;border-radius:999px;background:#fff;font:700 12px/1 'Figtree',sans-serif;color:#4A524C">{{ col.count }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:60px">
+            <sc-for list="{{ col.cards }}" as="k" hint-placeholder-count="2">
+              <article draggable="{{ k.draggable }}" onDragStart="{{ k.dragStart }}" onDragEnd="{{ k.dragEnd }}" style="background:#fff;border:1px solid #E7ECE8;border-radius:16px;padding:12px;box-shadow:0 10px 24px -20px rgba(10,20,12,0.5);cursor:grab">
+                <button type="button" onClick="{{ k.open }}" style="display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer"><span style="display:block;font:600 15px/1.25 'Figtree',sans-serif;color:#121513;overflow-wrap:anywhere">{{ k.name }}</span><span style="display:block;margin-top:4px;font:500 12px/1.4 'Figtree',sans-serif;color:#5B645E">{{ k.interest }}</span><span style="display:block;margin-top:6px;font:600 12px/1 'Figtree',sans-serif;color:{{ k.ageColor }}">{{ k.inStage }}</span></button>
+                <select aria-label="{{ k.moveLabel }}" value="" onChange="{{ k.move }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;margin-top:10px;min-height:36px;font-size:13px;padding:0 10px"><option value="">Move to…</option><sc-for list="{{ k.moveOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 16px">
+    <div><p style="margin:0;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">TASKS</p><h1 style="margin:10px 0 0;font:600 clamp(26px,3vw,34px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">Follow-ups</h1></div>
+    <div role="tablist" aria-label="Task scope" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1px solid #E7ECE8"><sc-for list="{{ taskTabs }}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ v.sel }}" onClick="{{ v.pick }}" style="min-height:38px;padding:0 16px;border:0;border-radius:999px;background:{{ v.bg }};color:{{ v.color }};font:700 13px/1 'Figtree',sans-serif;cursor:pointer">{{ v.label }}</button></sc-for></div>
+  </div>
+  <form onSubmit="{{ addTask }}" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:14px;margin-bottom:12px;display:grid;grid-template-columns:{{ taskFormCols }};gap:8px;align-items:end">
+    <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">New task</span><input value="{{ nt.title }}" name="title" onChange="{{ setNt }}" placeholder="e.g. Call back about veneers" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+    <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Due</span><input type="date" name="due" value="{{ nt.due }}" onChange="{{ setNt }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+    <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Assignee</span><select name="assignee" value="{{ nt.assignee }}" onChange="{{ setNt }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ teamOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+    <button type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);min-height:46px">Add task</button>
+  </form>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <sc-for list="{{ taskGroups }}" as="g" hint-placeholder-count="3">
+      <section style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:16px">
+        <h2 style="margin:0 0 10px;font:600 17px/1.2 'Outfit',sans-serif;color:{{ g.color }}">{{ g.label }} <span style="font:600 13px/1 'Figtree',sans-serif;color:#7A847D">({{ g.count }})</span></h2>
+        <sc-if value="{{ g.empty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font:500 14px/1.5 'Figtree',sans-serif;color:#7A847D">Nothing here.</p></sc-if>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2">
+            <li style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#F7FAF7">
+              <input type="checkbox" aria-label="{{ t.doneLabel }}" checked="{{ t.done }}" onChange="{{ t.toggle }}" style="flex:none;width:20px;height:20px;accent-color:#0B8600">
+              <span style="flex:1;min-width:0"><span style="display:block;font:600 15px/1.3 'Figtree',sans-serif;color:#121513;text-decoration:{{ t.strike }}">{{ t.title }}</span><span style="display:block;font:500 12px/1.4 'Figtree',sans-serif;color:#5B645E">{{ t.meta }}</span></span>
+              <sc-if value="{{ t.hasRecord }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ t.openRecord }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:36px;padding:0 12px;font-size:13px">{{ t.recordName }}</button></sc-if>
+              <button type="button" onClick="{{ t.remove }}" aria-label="Delete task" style="flex:none;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:#9AA39C;cursor:pointer"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+            </li>
+          </sc-for>
+        </ul>
+      </section>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isBlogTab }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ blogList }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 16px">
+    <div><p style="margin:0;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">BLOG</p><h1 style="margin:10px 0 0;font:600 clamp(26px,3vw,34px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">Blog posts</h1></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" onClick="{{ toggleAi }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0E0F0E;color:#fff;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" style="color:#04CC18"></i>Generate with AI</button><button type="button" onClick="{{ newPost }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9)"><i class="fa-solid fa-plus" aria-hidden="true"></i>New post</button></div>
+  </div>
+  <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="ai-h" style="position:relative;overflow:hidden;margin-bottom:12px;padding:clamp(20px,2.6vw,30px);border-radius:28px;background:#0E0F0E;color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,0.7)">
+      <div aria-hidden="true" style="position:absolute;right:-12%;top:-40%;width:50%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.22) 0%,rgba(4,204,24,0) 65%)"></div>
+      <div style="position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px">
+        <div style="max-width:640px"><h2 id="ai-h" style="margin:0 0 6px;font:600 22px/1.2 'Outfit',sans-serif;color:#fff">AI blog writer</h2><p style="margin:0;font:400 14px/1.6 'Figtree',sans-serif;color:rgba(255,255,255,0.78)">Topic ideas come from the Google searches already bringing visitors to the site (Search Console) and a seasonal calendar. Claude writes a full draft in the practice's voice. Drafts are never published automatically; a team member reviews each one.</p></div>
+        <button type="button" onClick="{{ findTopics }}" disabled="{{ topicsBusy }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9)"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>{{ topicsBtn }}</button>
+      </div>
+      <sc-if value="{{ genBusy }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:relative;display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.08);font:600 14px/1.4 'Figtree',sans-serif;color:#fff"><span aria-hidden="true" style="flex:none;width:18px;height:18px;border-radius:999px;border:2px solid rgba(255,255,255,0.25);border-top-color:#04CC18;animation:njspin .8s linear infinite"></span>Writing a draft on "{{ genTopic }}". This usually takes 30 to 60 seconds.</div></sc-if>
+      <ul style="position:relative;list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:{{ topicCols }};gap:8px">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="4"><li style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08)"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;align-self:flex-start;background:{{ t.srcBg }};color:#0A0B0A">{{ t.source }}</span><span style="font:600 16px/1.35 'Figtree',sans-serif;color:#fff;text-transform:capitalize">{{ t.topic }}</span><span style="font:500 12px/1.4 'Figtree',sans-serif;color:rgba(255,255,255,0.65)">{{ t.reason }}</span><button type="button" onClick="{{ t.write }}" disabled="{{ genBusy }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);margin-top:auto;min-height:38px;font-size:13px">Write draft</button></li></sc-for>
+      </ul>
+      <form onSubmit="{{ writeCustom }}" style="position:relative;display:flex;flex-wrap:wrap;gap:8px"><input value="{{ customTopic }}" onChange="{{ setCustomTopic }}" aria-label="Your own topic" placeholder="Or type your own topic, e.g. Are veneers right for a single chipped tooth?" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;flex:1 1 280px;width:auto;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#fff"><button type="submit" disabled="{{ genBusy }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;background:transparent;color:#fff;border-color:rgba(255,255,255,0.3)">Write draft</button></form>
+    </section>
+  </sc-if>
+  <div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:14px">
+    <div role="tablist" aria-label="Post status" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><sc-for list="{{ postTabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid {{ t.border }};border-radius:999px;background:{{ t.bg }};color:{{ t.color }};font:700 13px/1 'Figtree',sans-serif;cursor:pointer">{{ t.label }}<span style="padding:3px 8px;border-radius:999px;background:{{ t.cBg }};font:700 12px/1 'Figtree',sans-serif">{{ t.count }}</span></button></sc-for></div>
+    <sc-if value="{{ noPosts }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:24px;text-align:center;font:500 14px/1.5 'Figtree',sans-serif;color:#5B645E">No posts here yet.</p></sc-if>
+    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ postRows }}" as="p" hint-placeholder-count="4">
+        <li><button type="button" onClick="{{ p.open }}" style="display:grid;grid-template-columns:{{ postRowCols }};gap:12px;align-items:center;width:100%;padding:10px;border:1px solid #EEF2EF;border-radius:18px;background:#fff;text-align:left;cursor:pointer" style-hover="border-color:#04CC18">
+          <span style="display:block;width:72px;height:54px;border-radius:12px;overflow:hidden;background:#EEF2EF"><sc-if value="{{ p.hasCover }}" hint-placeholder-val="{{ true }}"><img src="{{ p.cover }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ p.pos }};display:block"></sc-if></span>
+          <span style="min-width:0"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:{{ p.stBg }};color:{{ p.stColor }}">{{ p.status }}</span><sc-if value="{{ p.isAi }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:#0E0F0E;color:#04CC18"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>{{ p.aiLabel }}</span></sc-if></span><span style="display:block;font:600 16px/1.3 'Figtree',sans-serif;color:#121513;overflow-wrap:anywhere">{{ p.title }}</span><span style="display:block;margin-top:3px;font:500 12px/1.4 'Figtree',sans-serif;color:#5B645E">{{ p.meta }}</span></span>
+          <sc-if value="{{ p.wide }}" hint-placeholder-val="{{ true }}"><span style="text-align:right;font:600 13px/1.3 'Figtree',sans-serif;color:#121513">{{ p.views }}<span style="display:block;font:500 12px/1.3 'Figtree',sans-serif;color:#7A847D">views</span></span></sc-if>
+        </button></li>
+      </sc-for>
+    </ul>
+  </div>
+</sc-if>
+
+<sc-if value="{{ blogEditing }}" hint-placeholder-val="{{ false }}">
+  <div style="position:sticky;top:{{ edTop }};z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px;padding:10px 12px;border-radius:22px;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border:1px solid #E7ECE8;box-shadow:0 16px 36px -24px rgba(10,20,12,0.5)">
+    <button type="button" onClick="{{ backToPosts }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>All posts</button>
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:{{ ed.stBg }};color:{{ ed.stColor }}">{{ ed.statusLabel }}</span>
+    <span style="font:600 13px/1.3 'Figtree',sans-serif;color:{{ saveColor }}">{{ saveText }}</span>
+    <span style="flex:1"></span>
+    <button type="button" onClick="{{ saveDraft }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px">Save draft</button>
+    <sc-if value="{{ ed.isLive }}" hint-placeholder-val="{{ false }}"><a href="{{ ed.liveUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px;text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>View live</a><button type="button" onClick="{{ unpublish }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px">Unpublish</button></sc-if>
+    <button type="button" onClick="{{ publish }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);min-height:40px">{{ publishLabel }}</button>
+  </div>
+  <sc-if value="{{ ed.needsReview }}" hint-placeholder-val="{{ false }}"><div role="note" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;padding:14px 16px;border-radius:18px;background:#FFF7E6;border:1px solid #F5DDA8"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" style="margin-top:3px;color:#8A5A00"></i><div><p style="margin:0 0 4px;font:700 14px/1.3 'Figtree',sans-serif;color:#7A4B00">AI draft: review before publishing</p><p style="margin:0;font:500 14px/1.55 'Figtree',sans-serif;color:#7A4B00">Check every clinical statement, remove anything the practice wouldn't say, pick a cover photo with alt text, and confirm the related treatment. Topic: {{ ed.topic }}</p></div></div></sc-if>
+  <div style="display:grid;grid-template-columns:{{ edCols }};gap:12px;align-items:start">
+    <div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:14px;min-width:0">
+      <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Title</span><input value="{{ ed.title }}" name="title" onChange="{{ edField }}" placeholder="Post title" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;min-height:54px;font:600 20px/1.2 'Outfit',sans-serif"></label>
+      <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">URL</span><span style="display:flex;align-items:center;border:1.5px solid #DCE3DE;border-radius:12px;overflow:hidden"><span style="padding:0 0 0 14px;font:500 14px/1 'Figtree',sans-serif;color:#7A847D;white-space:nowrap">njsmilecenter.com/blog/</span><input value="{{ ed.slug }}" name="slug" onChange="{{ edField }}" aria-label="URL slug" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;border:0;padding-left:2px"></span></label>
+      <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Excerpt <span style="font-weight:500;color:#7A847D">(shown on the blog page and in previews)</span></span><textarea rows="2" value="{{ ed.excerpt }}" name="excerpt" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;padding:12px 14px;min-height:70px;resize:vertical"></textarea></label>
+      <div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <div role="tablist" aria-label="Editor mode" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#F1F4F2"><sc-for list="{{ modeTabs }}" as="m" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ m.sel }}" onClick="{{ m.pick }}" style="min-height:34px;padding:0 14px;border:0;border-radius:999px;background:{{ m.bg }};color:{{ m.color }};font:700 13px/1 'Figtree',sans-serif;cursor:pointer">{{ m.label }}</button></sc-for></div>
+          <sc-if value="{{ isWrite }}" hint-placeholder-val="{{ true }}"><div role="toolbar" aria-label="Formatting" style="display:flex;flex-wrap:wrap;gap:2px"><button type="button" onClick="{{ fmtH2 }}" aria-label="Heading" title="Heading" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-heading" aria-hidden="true"></i></button><button type="button" onClick="{{ fmtH3 }}" aria-label="Subheading" title="Subheading" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer;font:700 12px/1 'Figtree',sans-serif" style-hover="background:#EEF2EF">H3</button><button type="button" onClick="{{ fmtBold }}" aria-label="Bold" title="Bold" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-bold" aria-hidden="true"></i></button><button type="button" onClick="{{ fmtItalic }}" aria-label="Italic" title="Italic" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-italic" aria-hidden="true"></i></button><button type="button" onClick="{{ fmtLink }}" aria-label="Link" title="Link" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-link" aria-hidden="true"></i></button><button type="button" onClick="{{ fmtList }}" aria-label="Bulleted list" title="Bulleted list" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button><button type="button" onClick="{{ fmtQuote }}" aria-label="Quote" title="Quote" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></button><button type="button" onClick="{{ fmtHr }}" aria-label="Divider" title="Divider" style="width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#121513;cursor:pointer" style-hover="background:#EEF2EF"><i class="fa-solid fa-minus" aria-hidden="true"></i></button></div></sc-if>
+        </div>
+        <sc-if value="{{ isWrite }}" hint-placeholder-val="{{ true }}"><textarea ref="{{ bodyRef }}" rows="22" value="{{ ed.body }}" name="body" onChange="{{ edField }}" aria-label="Post body (Markdown)" placeholder="Write your post. Use ## for headings and - for bullet points." style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;padding:14px 16px;min-height:460px;resize:vertical;font:400 16px/1.7 'Figtree',sans-serif"></textarea><p style="margin:6px 0 0;font:500 12px/1.4 'Figtree',sans-serif;color:#7A847D">{{ wordCount }}</p></sc-if>
+        <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}"><article style="padding:clamp(16px,2vw,28px);border-radius:18px;background:#FBFCFB;border:1px solid #EEF2EF;min-height:460px">
+          <h1 style="margin:0 0 18px;font:600 clamp(26px,3vw,36px)/1.12 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">{{ ed.title }}</h1>
+          <sc-for list="{{ previewBlocks }}" as="b" hint-placeholder-count="4">
+            <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 18px;font:400 17px/1.75 'Figtree',sans-serif;color:#2E3430">{{ b.text }}</p></sc-if>
+            <sc-if value="{{ b.isH2 }}" hint-placeholder-val="{{ false }}"><h2 style="margin:30px 0 12px;font:600 26px/1.2 'Outfit',sans-serif;color:#121513">{{ b.text }}</h2></sc-if>
+            <sc-if value="{{ b.isH3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:24px 0 10px;font:600 20px/1.25 'Outfit',sans-serif;color:#121513">{{ b.text }}</h3></sc-if>
+            <sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul style="margin:0 0 18px;padding:16px 18px 16px 36px;border-radius:16px;background:#F4F8F5;display:flex;flex-direction:column;gap:8px"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="2"><li style="font:500 16px/1.6 'Figtree',sans-serif;color:#121513">{{ it }}</li></sc-for></ul></sc-if>
+          </sc-for>
+        </article></sc-if>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <section aria-label="Publishing" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:18px"><p style="margin:0 0 12px;font:600 17px/1.2 'Outfit',sans-serif;color:#121513">Publishing</p>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Publish date and time</span><input type="datetime-local" value="{{ ed.pubLocal }}" onChange="{{ setPubAt }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+        <p style="margin:8px 0 0;font:500 12px/1.5 'Figtree',sans-serif;color:#5B645E">{{ pubHint }}</p>
+        <button type="button" onClick="{{ delPost }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #F1C9C5;border-radius:999px;background:#fff;color:#B42318;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;margin-top:14px;min-height:40px">{{ delPostLabel }}</button></section>
+      <section aria-label="Cover image" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:18px"><p style="margin:0 0 12px;font:600 17px/1.2 'Outfit',sans-serif;color:#121513">Cover image</p>
+        <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#EEF2EF;margin-bottom:10px;display:flex;align-items:center;justify-content:center"><sc-if value="{{ ed.hasCover }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ ed.coverAlt }}" style="width:100%;height:100%;background-color:#EEF2EF;background-image:{{ edCoverBg }};background-size:cover;background-position:{{ ed.coverPos }};background-repeat:no-repeat"></div></sc-if><sc-if value="{{ ed.noCover }}" hint-placeholder-val="{{ true }}"><span style="font:600 13px/1 'Figtree',sans-serif;color:#7A847D">No cover selected</span></sc-if></div>
+        <button type="button" onClick="{{ toggleLib }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;width:100%;min-height:40px"><i class="fa-solid fa-images" aria-hidden="true"></i>{{ libBtn }}</button>
+        <sc-if value="{{ libOpen }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;max-height:320px;overflow-y:auto;padding:2px"><sc-for list="{{ library }}" as="im" hint-placeholder-count="9"><button type="button" onClick="{{ im.pick }}" aria-label="{{ im.label }}" style="padding:0;border:2px solid {{ im.border }};border-radius:10px;overflow:hidden;aspect-ratio:1;background:#EEF2EF;cursor:pointer"><img src="{{ im.src }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button></sc-for></div></sc-if>
+        <label style="display:block;margin-top:10px"><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Alt text <span style="color:#B42318">*</span></span><input value="{{ ed.coverAlt }}" name="coverAlt" onChange="{{ edField }}" placeholder="Describe the photo for screen readers and Google" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label></section>
+      <section aria-label="Details" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:18px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font:600 17px/1.2 'Outfit',sans-serif;color:#121513">Details</p>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Category</span><select value="{{ ed.category }}" name="category" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ catOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Tags (comma separated)</span><input value="{{ ed.tagsText }}" name="tags" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Author</span><input value="{{ ed.author }}" name="author" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Related treatment page</span><select value="{{ ed.svc }}" name="svc" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><sc-for list="{{ svcOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label></section>
+      <section aria-label="Search engine listing" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:18px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font:600 17px/1.2 'Outfit',sans-serif;color:#121513">Google listing</p>
+        <label><span style="display:flex;justify-content:space-between;display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C"><span>SEO title</span><span style="color:{{ seoTColor }}">{{ seoTCount }}/60</span></span><input value="{{ ed.seoTitle }}" name="seoTitle" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+        <label><span style="display:flex;justify-content:space-between;display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C"><span>Meta description</span><span style="color:{{ seoDColor }}">{{ seoDCount }}/160</span></span><textarea rows="3" value="{{ ed.seoDesc }}" name="seoDesc" onChange="{{ edField }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;padding:12px 14px;min-height:84px;resize:vertical"></textarea></label>
+        <div aria-label="Search result preview" style="padding:14px;border-radius:14px;background:#F8F9FA;border:1px solid #ECEFF1"><p style="margin:0 0 4px;font:400 12px/1.3 Arial,sans-serif;color:#4D5156">njsmilecenter.com › blog › {{ ed.slug }}</p><p style="margin:0 0 4px;font:400 18px/1.3 Arial,sans-serif;color:#1A0DAB;overflow-wrap:anywhere">{{ serpTitle }}</p><p style="margin:0;font:400 13px/1.5 Arial,sans-serif;color:#4D5156">{{ serpDesc }}</p></div></section>
+      <section aria-label="Revisions" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:18px"><p style="margin:0 0 10px;font:600 17px/1.2 'Outfit',sans-serif;color:#121513">Revisions</p>
+        <sc-if value="{{ noRevs }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font:500 13px/1.5 'Figtree',sans-serif;color:#7A847D">Each "Save draft" keeps a revision. The last 20 are listed here.</p></sc-if>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px"><sc-for list="{{ revRows }}" as="r" hint-placeholder-count="2"><li style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #EEF2EF"><span style="flex:1;min-width:0;font:500 13px/1.35 'Figtree',sans-serif;color:#121513">{{ r.meta }}</span><button type="button" onClick="{{ r.restore }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:32px;padding:0 12px;font-size:12px">Restore</button></li></sc-for></ul></section>
+    </div>
+  </div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isAnalytics }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 16px">
+    <div><p style="margin:0;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">ANALYTICS</p><h1 style="margin:10px 0 0;font:600 clamp(26px,3vw,34px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">Website performance</h1><p style="margin:8px 0 0;font:500 13px/1.4 'Figtree',sans-serif;color:#5B645E">{{ anRangeLabel }}</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
+      <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Date range</span><select value="{{ anRange }}" onChange="{{ setAnRange }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;width:190px"><sc-for list="{{ anRangeOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+      <sc-if value="{{ anCustom }}" hint-placeholder-val="{{ false }}"><label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">From</span><input type="date" value="{{ anFrom }}" onChange="{{ setAnFrom }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;width:160px"></label><label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">To</span><input type="date" value="{{ anTo }}" onChange="{{ setAnTo }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;width:160px"></label></sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ anHasBanner }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;padding:14px 16px;border-radius:18px;background:#FFF7E6;border:1px solid #F5DDA8"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true" style="margin-top:3px;color:#8A5A00"></i><div><p style="margin:0 0 4px;font:700 14px/1.3 'Figtree',sans-serif;color:#7A4B00">{{ anBannerTitle }}</p><p style="margin:0;font:500 14px/1.5 'Figtree',sans-serif;color:#7A4B00">{{ anBannerText }}</p></div></div></sc-if>
+  <sc-if value="{{ anLoading }}" hint-placeholder-val="{{ false }}"><div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:40px;display:flex;align-items:center;justify-content:center;gap:12px;font:600 14px/1 'Figtree',sans-serif;color:#5B645E"><span aria-hidden="true" style="width:18px;height:18px;border-radius:999px;border:2px solid #DCE3DE;border-top-color:#0B8600;animation:njspin .8s linear infinite"></span>Loading analytics…</div></sc-if>
+  <sc-if value="{{ anReady }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:{{ anCardCols }};gap:12px;margin-bottom:12px">
+      <sc-for list="{{ anCards }}" as="c" hint-placeholder-count="5"><div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:20px;display:flex;flex-direction:column;gap:10px"><span style="font:700 12px/1.2 'Figtree',sans-serif;letter-spacing:.06em;color:#5B645E;text-transform:uppercase">{{ c.label }}</span><span style="font:600 32px/1 'Outfit',sans-serif;color:#121513">{{ c.value }}</span><span style="display:inline-flex;align-items:center;gap:6px;font:600 13px/1.3 'Figtree',sans-serif;color:{{ c.dColor }}"><i class="{{ c.dIcon }}" aria-hidden="true" style="font-size:11px"></i>{{ c.delta }}</span></div></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ anChartCols }};gap:12px;align-items:stretch">
+      <sc-for list="{{ anCharts }}" as="ch" hint-placeholder-count="6">
+        <section aria-label="{{ ch.title }}" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:20px;display:flex;flex-direction:column;min-height:320px;grid-column:{{ ch.span }}">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px"><div><h2 style="margin:0 0 4px;font:600 18px/1.2 'Outfit',sans-serif;color:#121513">{{ ch.title }}</h2><p style="margin:0;font:500 13px/1.4 'Figtree',sans-serif;color:#5B645E">{{ ch.sub }}</p></div><button type="button" onClick="{{ ch.csv }}" aria-label="{{ ch.csvLabel }}" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 12px/1 'Figtree',sans-serif;cursor:pointer"><i class="fa-solid fa-file-csv" aria-hidden="true"></i>CSV</button></div>
+          <sc-if value="{{ ch.empty }}" hint-placeholder-val="{{ false }}"><p style="margin:auto 0;padding:20px;border-radius:14px;background:#F4F8F5;text-align:center;font:500 14px/1.5 'Figtree',sans-serif;color:#5B645E">No data for this range yet.</p></sc-if>
+          <sc-if value="{{ ch.isCols }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end"><div role="img" aria-label="{{ ch.aria }}" style="display:flex;align-items:flex-end;gap:2px;height:200px;border-bottom:1px solid #E7ECE8"><sc-for list="{{ ch.cols }}" as="b" hint-placeholder-count="30"><span title="{{ b.title }}" style="flex:1;min-width:0;height:{{ b.h }};border-radius:5px 5px 1px 1px;background:{{ b.bg }}"></span></sc-for></div><div style="display:flex;justify-content:space-between;margin-top:8px;font:600 12px/1 'Figtree',sans-serif;color:#7A847D"><span>{{ ch.startLabel }}</span><span>{{ ch.endLabel }}</span></div></div></sc-if>
+          <sc-if value="{{ ch.isBars }}" hint-placeholder-val="{{ true }}"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><sc-for list="{{ ch.bars }}" as="b" hint-placeholder-count="5"><li><div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font:600 13px/1.3 'Figtree',sans-serif;color:#121513"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.label }}</span><span style="flex:none;color:#4A524C">{{ b.valueText }}</span></div><div style="height:10px;border-radius:999px;background:#EEF2EF;overflow:hidden"><div style="height:100%;width:{{ b.pct }};border-radius:999px;background:{{ b.bg }}"></div></div><sc-if value="{{ b.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font:500 12px/1.3 'Figtree',sans-serif;color:{{ b.noteColor }}">{{ b.note }}</p></sc-if></li></sc-for></ul></sc-if>
+        </section>
+      </sc-for>
+    </div>
+    <p style="margin:14px 4px 0;font:500 12px/1.5 'Figtree',sans-serif;color:#7A847D">Traffic is measured without cookies and ignores visitors with Do Not Track or Global Privacy Control turned on, so counts are a close estimate. Summaries refresh every 10 minutes.</p>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+  <div style="margin:8px 4px 16px"><p style="margin:0;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">SETTINGS</p><h1 style="margin:10px 0 0;font:600 clamp(26px,3vw,34px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513">CRM settings</h1></div>
+  <div role="tablist" aria-label="Settings sections" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><sc-for list="{{ setTabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height:40px;padding:0 16px;border:1px solid {{ t.border }};border-radius:999px;background:{{ t.bg }};color:{{ t.color }};font:700 13px/1 'Figtree',sans-serif;cursor:pointer">{{ t.label }}</button></sc-for></div>
+  <section style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 24px 50px -34px rgba(10,20,12,0.4);padding:clamp(18px,2.4vw,28px)">
+    <sc-if value="{{ stPipes }}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:6px">Pipeline stage labels</h2><p style="margin:0 0 18px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Each form has five stages. Rename them to match how your team works.</p>
+      <div style="display:grid;grid-template-columns:{{ twoCols }};gap:16px">
+        <sc-for list="{{ stageForms }}" as="sf" hint-placeholder-count="2"><div style="padding:16px;border-radius:18px;background:#F4F8F5"><p style="margin:0 0 12px;font:600 16px/1.2 'Outfit',sans-serif;color:#121513">{{ sf.label }}</p><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{ sf.stages }}" as="sg" hint-placeholder-count="5"><label style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:28px;height:28px;border-radius:9px;background:#0E0F0E;color:#04CC18;display:flex;align-items:center;justify-content:center;font:700 12px/1 'Figtree',sans-serif">{{ sg.n }}</span><input value="{{ sg.value }}" data-form="{{ sf.key }}" data-i="{{ sg.i }}" onChange="{{ setStageLabel }}" aria-label="{{ sg.aria }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label></sc-for></div></div></sc-for>
+      </div>
+      <button type="button" onClick="{{ saveSettings }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);margin-top:18px">Save stage labels</button>
+    </sc-if>
+    <sc-if value="{{ stNotify }}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:6px">Notifications</h2><p style="margin:0 0 18px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Who receives each form's email (with PDF copy). Separate multiple addresses with commas.</p>
+      <div style="display:grid;grid-template-columns:{{ twoCols }};gap:12px">
+        <sc-for list="{{ recipientRows }}" as="rr" hint-placeholder-count="2"><label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">{{ rr.label }}</span><input value="{{ rr.value }}" data-form="{{ rr.key }}" onChange="{{ setRecipient }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:16px">
+        <label style="display:flex;align-items:center;gap:10px;min-height:46px;font:600 14px/1.3 'Figtree',sans-serif;color:#121513;cursor:pointer"><input type="checkbox" checked="{{ digestOn }}" onChange="{{ toggleDigest }}" style="width:18px;height:18px;accent-color:#0B8600">Send a daily digest to Owners and Managers</label>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Digest time</span><select value="{{ digestHour }}" onChange="{{ setDigestHour }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;width:160px"><sc-for list="{{ hourOpts }}" as="o" hint-placeholder-count="24"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+      </div>
+      <label style="display:block;margin-top:16px"><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Spam filter: banned words (comma separated)</span><textarea rows="3" value="{{ banned }}" onChange="{{ setBanned }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;padding:12px 14px;min-height:90px;resize:vertical"></textarea></label>
+      <button type="button" onClick="{{ saveSettings }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);margin-top:18px">Save notifications</button>
+    </sc-if>
+    <sc-if value="{{ stTemplates }}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:6px">Email templates</h2><p style="margin:0 0 18px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Use {first_name} and {business} as placeholders. Templates appear in each record's Reply menu.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ tplRows }}" as="tp" hint-placeholder-count="2"><div style="padding:16px;border-radius:18px;background:#F4F8F5;display:flex;flex-direction:column;gap:8px">
+          <div style="display:grid;grid-template-columns:{{ twoCols }};gap:8px"><input value="{{ tp.name }}" data-id="{{ tp.id }}" name="name" onChange="{{ editTpl }}" aria-label="Template name" placeholder="Template name" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"><input value="{{ tp.subject }}" data-id="{{ tp.id }}" name="subject" onChange="{{ editTpl }}" aria-label="Subject" placeholder="Subject" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></div>
+          <textarea rows="5" value="{{ tp.body }}" data-id="{{ tp.id }}" name="body" onChange="{{ editTpl }}" aria-label="Body" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;padding:12px 14px;min-height:120px;resize:vertical"></textarea>
+          <div style="display:flex;gap:8px"><button type="button" onClick="{{ tp.save }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);min-height:40px">Save</button><button type="button" onClick="{{ tp.remove }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #F1C9C5;border-radius:999px;background:#fff;color:#B42318;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px">{{ tp.delLabel }}</button></div>
+        </div></sc-for>
+      </div>
+      <button type="button" onClick="{{ addTpl }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;margin-top:14px"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add template</button>
+    </sc-if>
+    <sc-if value="{{ stTeam }}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:6px">Team</h2><p style="margin:0 0 18px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Only active members can request a sign-in link. Owners manage settings and the team; Managers work records and tasks. Saving signs out anyone whose access changed.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ teamRows }}" as="m" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:{{ teamCols }};gap:8px;align-items:center;padding:10px;border-radius:16px;background:#F4F8F5">
+          <input value="{{ m.name }}" data-i="{{ m.i }}" name="name" onChange="{{ editMember }}" aria-label="Name" placeholder="Name" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none">
+          <input value="{{ m.email }}" data-i="{{ m.i }}" name="email" onChange="{{ editMember }}" aria-label="Email" placeholder="email@example.com" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none">
+          <select value="{{ m.role }}" data-i="{{ m.i }}" name="role" onChange="{{ editMember }}" aria-label="Role" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><option value="Owner">Owner</option><option value="Manager">Manager</option></select>
+          <label style="display:flex;align-items:center;gap:8px;font:600 14px/1 'Figtree',sans-serif;color:#121513;cursor:pointer"><input type="checkbox" checked="{{ m.active }}" data-i="{{ m.i }}" name="active" onChange="{{ editMember }}" style="width:18px;height:18px;accent-color:#0B8600">Active</label>
+          <button type="button" onClick="{{ m.remove }}" aria-label="Remove member" style="width:40px;height:40px;border:0;border-radius:999px;background:#fff;color:#B42318;cursor:pointer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button type="button" onClick="{{ addMember }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add member</button><button type="button" onClick="{{ saveTeam }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9)">Save team</button></div>
+    </sc-if>
+    <sc-if value="{{ stSpam }}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:6px">Spam quarantine</h2><p style="margin:0 0 18px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Submissions caught by the spam filter. Approve to move one into Records.</p>
+      <sc-if value="{{ noSpam }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:18px;border-radius:16px;background:#F4F8F5;font:500 14px/1.5 'Figtree',sans-serif;color:#4A524C">Quarantine is empty.</p></sc-if>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ spamRows }}" as="q" hint-placeholder-count="1"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px;border-radius:16px;background:#F4F8F5"><div style="flex:1 1 260px;min-width:0"><p style="margin:0 0 4px;font:600 15px/1.3 'Figtree',sans-serif;color:#121513">{{ q.name }} · <span style="font-weight:500;color:#5B645E">{{ q.email }}</span></p><p style="margin:0 0 4px;font:600 12px/1.3 'Figtree',sans-serif;color:#B42318">{{ q.reason }} · {{ q.date }}</p><p style="margin:0;font:400 13px/1.5 'Figtree',sans-serif;color:#4A524C;overflow-wrap:anywhere">{{ q.message }}</p></div><button type="button" onClick="{{ q.approve }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9);min-height:40px">Approve</button><button type="button" onClick="{{ q.remove }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #F1C9C5;border-radius:999px;background:#fff;color:#B42318;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;min-height:40px">Delete</button></div></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ stPrivacy }}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin:0;font:600 26px/1.15 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;font-size:20px;margin-bottom:6px">Privacy</h2><p style="margin:0 0 18px;font:400 14px/1.5 'Figtree',sans-serif;color:#5B645E">Export or permanently erase everything stored for one email address.</p>
+      <div style="display:grid;grid-template-columns:{{ twoCols }};gap:12px;align-items:end">
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Email address</span><input type="email" value="{{ pvEmail }}" onChange="{{ setPvEmail }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Type ERASE to enable erasing</span><input value="{{ pvConfirm }}" onChange="{{ setPvConfirm }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button type="button" onClick="{{ pvExport }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none"><i class="fa-solid fa-file-export" aria-hidden="true"></i>Export JSON</button><button type="button" onClick="{{ pvErase }}" disabled="{{ pvEraseDisabled }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #F1C9C5;border-radius:999px;background:#fff;color:#B42318;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;opacity:{{ pvEraseOpacity }}">Erase all data</button></div>
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E7ECE8"><p style="margin:0 0 10px;font:600 16px/1.2 'Outfit',sans-serif;color:#121513">Sessions</p><button type="button" onClick="{{ signOutAll }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0E0F0E;color:#fff;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none">{{ signOutAllLabel }}</button></div>
+    </sc-if>
+  </section>
+</sc-if>
+</main>
+
+<sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDetail }}" style="position:fixed;inset:0;z-index:60;background:rgba(8,9,8,0.45);backdrop-filter:blur(3px)"></div>
+  <aside role="dialog" aria-modal="true" aria-labelledby="dt-h" style="position:fixed;top:{{ drawerInset }};right:{{ drawerInset }};bottom:{{ drawerInset }};z-index:61;width:{{ drawerW }};overflow-y:auto;background:#fff;border-radius:{{ drawerRadius }};box-shadow:0 40px 80px -30px rgba(0,0,0,0.6)">
+    <div style="position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;background:#0E0F0E;color:#fff">
+      <div style="flex:1;min-width:0"><p style="margin:0 0 8px;font:700 11px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18">{{ d.formLabelCaps }}</p><h2 id="dt-h" style="margin:0 0 6px;font:600 24px/1.15 'Outfit',sans-serif;color:#fff;overflow-wrap:anywhere">{{ d.name }}</h2><p style="margin:0;font:500 13px/1.45 'Figtree',sans-serif;color:rgba(255,255,255,0.75)">{{ d.date }} · {{ d.attrib }}</p></div>
+      <button type="button" onClick="{{ closeDetail }}" aria-label="Close record" style="flex:none;width:40px;height:40px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;cursor:pointer;font-size:16px"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div style="padding:18px 20px 28px;display:flex;flex-direction:column;gap:18px">
+      <sc-if value="{{ d.hasDup }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#FFF7E6;border:1px solid #F5DDA8"><p style="flex:1 1 220px;margin:0;font:600 14px/1.45 'Figtree',sans-serif;color:#7A4B00">{{ d.dupText }}</p><button type="button" onClick="{{ d.merge }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0E0F0E;color:#fff;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:38px">Merge</button></div></sc-if>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <select aria-label="Email template" value="{{ d.tplId }}" onChange="{{ pickTpl }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer;flex:1 1 180px;width:auto"><option value="">Blank email</option><sc-for list="{{ tplOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+          <a href="{{ d.mailto }}" onClick="{{ d.logEmail }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px -12px rgba(4,204,24,0.9)"><i class="fa-solid fa-reply" aria-hidden="true"></i>Reply by email</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="{{ d.tel }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call {{ d.phone }}</a><button type="button" onClick="{{ d.followUp }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none"><i class="fa-solid fa-clock" aria-hidden="true"></i>Follow up in 2 days</button></div>
+      </div>
+      <div><p style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Stage</p><ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px">
+        <sc-for list="{{ d.steps }}" as="st" hint-placeholder-count="5"><li><button type="button" onClick="{{ st.pick }}" aria-pressed="{{ st.cur }}" style="width:100%;min-height:56px;padding:8px 4px;border:0;border-radius:12px;background:{{ st.bg }};color:{{ st.color }};font:700 11px/1.2 'Figtree',sans-serif;cursor:pointer;text-align:center"><span style="display:block;margin-bottom:4px;font-size:12px">{{ st.n }}</span>{{ st.label }}</button></li></sc-for>
+      </ol></div>
+      <div style="display:grid;grid-template-columns:{{ twoCols }};gap:10px">
+        <label><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Assignee</span><select value="{{ d.assignee }}" onChange="{{ d.assign }}" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;cursor:pointer"><option value="">Unassigned</option><sc-for list="{{ teamOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+        <div><span style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Tags</span><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><sc-for list="{{ d.tags }}" as="tg" hint-placeholder-count="1"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font:700 12px/1 'Figtree',sans-serif;white-space:nowrap;background:#E6F9E8;color:#0B8600">{{ tg.t }}<button type="button" onClick="{{ tg.remove }}" aria-label="{{ tg.aria }}" style="border:0;background:none;padding:0;color:#0B8600;cursor:pointer;font-size:12px"><i class="fa-solid fa-xmark"></i></button></span></sc-for><form onSubmit="{{ d.addTag }}" style="display:flex;gap:4px;flex:1 1 120px"><input value="{{ tagDraft }}" onChange="{{ setTagDraft }}" aria-label="New tag" placeholder="Add tag" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;min-height:36px;font-size:13px"></form></div></div>
+      </div>
+      <dl style="margin:0;display:grid;grid-template-columns:{{ twoCols }};gap:8px">
+        <sc-for list="{{ d.fields }}" as="fd" hint-placeholder-count="5"><div style="padding:10px 12px;border-radius:12px;background:#F4F8F5;min-width:0"><dt style="margin:0 0 4px;font:600 12px/1 'Figtree',sans-serif;color:#5B645E">{{ fd.l }}</dt><dd style="margin:0;font:600 14px/1.4 'Figtree',sans-serif;color:#121513;overflow-wrap:anywhere">{{ fd.v }}</dd></div></sc-for>
+      </dl>
+      <div><p style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Message</p><p style="margin:0;padding:14px;border-radius:14px;background:#F4F8F5;font:400 15px/1.6 'Figtree',sans-serif;color:#121513;white-space:pre-wrap;overflow-wrap:anywhere">{{ d.message }}</p></div>
+      <div><p style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Tasks</p>
+        <ul style="list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px"><sc-for list="{{ d.tasks }}" as="t" hint-placeholder-count="1"><li style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#F4F8F5"><input type="checkbox" checked="{{ t.done }}" onChange="{{ t.toggle }}" aria-label="{{ t.doneLabel }}" style="width:18px;height:18px;accent-color:#0B8600"><span style="flex:1;font:600 14px/1.35 'Figtree',sans-serif;color:#121513;text-decoration:{{ t.strike }}">{{ t.title }}</span><span style="font:600 12px/1 'Figtree',sans-serif;color:{{ t.dueColor }}">{{ t.dueText }}</span></li></sc-for></ul>
+        <form onSubmit="{{ d.addTask }}" style="display:flex;flex-wrap:wrap;gap:6px"><input value="{{ dTask }}" onChange="{{ setDTask }}" aria-label="New task for this record" placeholder="New task" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;flex:1 1 180px;width:auto"><input type="date" value="{{ dTaskDue }}" onChange="{{ setDTaskDue }}" aria-label="Due date" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;flex:0 1 160px;width:auto"><button type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #DCE3DE;border-radius:999px;background:#fff;color:#121513;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none">Add</button></form>
+      </div>
+      <div><p style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Notes</p>
+        <ul style="list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px"><sc-for list="{{ d.notes }}" as="n" hint-placeholder-count="1"><li style="padding:12px 14px;border-radius:14px;background:#F4F8F5"><p style="margin:0 0 6px;font:400 14px/1.55 'Figtree',sans-serif;color:#121513;white-space:pre-wrap">{{ n.text }}</p><p style="margin:0;font:600 12px/1 'Figtree',sans-serif;color:#7A847D">{{ n.meta }}</p></li></sc-for></ul>
+        <form onSubmit="{{ d.addNote }}"><textarea rows="3" value="{{ noteDraft }}" onChange="{{ setNoteDraft }}" aria-label="Add a note" placeholder="Add a note" style="width:100%;min-height:46px;padding:0 14px;border:1.5px solid #DCE3DE;border-radius:12px;background:#fff;font:500 15px/1.2 'Figtree',sans-serif;color:#121513;outline:none;padding:12px 14px;min-height:80px;resize:vertical"></textarea><button type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#0E0F0E;color:#fff;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;margin-top:8px">Add note</button></form>
+      </div>
+      <div><p style="display:block;margin:0 0 6px;font:600 13px/1.2 'Figtree',sans-serif;color:#4A524C">Activity</p><ol style="list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #E7ECE8;display:flex;flex-direction:column;gap:10px"><sc-for list="{{ d.activity }}" as="a" hint-placeholder-count="2"><li style="position:relative"><span aria-hidden="true" style="position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:999px;background:{{ a.dot }};border:2px solid #fff"></span><p style="margin:0 0 2px;font:600 14px/1.35 'Figtree',sans-serif;color:#121513">{{ a.text }}</p><p style="margin:0;font:500 12px/1.3 'Figtree',sans-serif;color:#7A847D">{{ a.meta }}</p></li></sc-for></ol></div>
+      <button type="button" onClick="{{ d.del }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid #F1C9C5;border-radius:999px;background:#fff;color:#B42318;font:700 14px/1 'Figtree',sans-serif;cursor:pointer;white-space:nowrap;align-self:flex-start">{{ d.delLabel }}</button>
+    </div>
+  </aside>
+</sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state={bPosts:[],bFilter:'all',bCats:[],bSvcs:{},aiOpen:false,topics:[],topicsBusy:false,genBusy:false,genTopic:'',customTopic:'',ed:null,edDirty:false,edSaving:false,edSavedAt:null,edMode:'write',revs:[],libOpen:false,anRange:'30d',anFrom:'',anTo:'',an:null,anLoading:false,anErr:'',anCheck:null,phase:'boot',signEmail:'',remember:false,busy:false,signErr:'',vw:typeof window!=='undefined'?window.innerWidth:1280,me:null,records:[],activity:[],tasks:[],templates:[],settings:null,team:[],teamEdit:null,quarantine:[],tab:'dash',view:'list',form:'all',f:{q:'',stage:'',assignee:'',tag:'',source:'',date:'any',from:'',to:''},sel:{},openId:null,toast:'',gq:'',sync:'Synced',confirm:'',bulkTag:'',nt:{title:'',due:'',assignee:''},taskScope:'mine',setTab:'pipes',tplEdit:{},pvEmail:'',pvConfirm:'',tplId:'',tagDraft:'',dTask:'',dTaskDue:'',noteDraft:'',dragId:null,dragOver:null,views:[]};
+  bodyRef=React.createRef();
+  S(){ return window.NJSC_CRM; }
+  componentDidMount(){
+    this.onR=()=>this.setState({vw:window.innerWidth}); window.addEventListener('resize',this.onR);
+    try{ this.setState({views:JSON.parse(localStorage.getItem('njsc_crm_views')||'[]')}); }catch(e){}
+    this.last=Date.now(); this.onAct=()=>{ this.last=Date.now(); }; ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,this.onAct,{passive:true}));
+    this.idle=setInterval(()=>{ if(this.state.phase==='app'&&!this.S().isDemo()&&!localStorage.getItem('njsc_crm_token')&&Date.now()-this.last>30*60e3){ this.lock(); this.flash('Locked after 30 minutes of inactivity.'); } },60e3);
+    this.onHash=()=>this.readHash(); window.addEventListener('hashchange',this.onHash);
+    this.autoT=setInterval(()=>{ const s=this.state; if(s.tab==='blog'&&s.ed&&s.edDirty&&!s.edSaving&&(s.ed.title||s.ed.body)) this.savePost(false,true); },20000);
+    this.onBU=e=>{ if(this.state.edDirty){ e.preventDefault(); e.returnValue=''; } }; window.addEventListener('beforeunload',this.onBU);
+    const wait=()=>{ if(!this.S()) return setTimeout(wait,50); this.boot(); }; wait();
+  }
+  componentWillUnmount(){ clearInterval(this.autoT); window.removeEventListener('beforeunload',this.onBU); window.removeEventListener('resize',this.onR); window.removeEventListener('hashchange',this.onHash); clearInterval(this.idle); }
+  async boot(){
+    const h=location.hash, m=h.match(/[#&]t=([A-Za-z0-9]+)/), r=h.match(/[#&]r=([A-Za-z0-9_]+)/);
+    if(r) this.pendingRecord=r[1];
+    if(m){ history.replaceState(null,'',location.pathname+(r?'#r='+r[1]:'')); try{ await this.S().redeem(m[1]); }catch(e){ this.setState({phase:'signin',signErr:e.message}); return; } }
+    if(this.S().hasToken()){ try{ await this.load(); return; }catch(e){ this.S().logout(); } }
+    this.setState({phase:'signin'});
+  }
+  readHash(){ const r=location.hash.match(/[#&]r=([A-Za-z0-9_]+)/); if(r&&this.state.phase==='app') this.openRecord(r[1]); }
+  async load(){
+    this.setState({sync:'Syncing'});
+    const S=this.S(), j=await S.pull();
+    const owner=j.me&&j.me.role==='Owner';
+    const [tp,st,tm,q]=await Promise.all([S.templates.list(),S.settings.get(),owner?S.team.list():Promise.resolve({team:[]}),owner?S.quarantine.list():Promise.resolve({quarantine:[]})]);
+    let team=tm.team; if(!owner) team=Array.from(new Set(j.records.map(x=>x.assignee).filter(Boolean).concat([j.me.email]))).map(e=>({email:e,name:e.split('@')[0],role:'',active:true}));
+    this.setState({phase:'app',me:j.me,records:j.records,activity:j.activity,tasks:j.tasks,templates:tp.templates,settings:st.settings,team,teamEdit:null,quarantine:q.quarantine,sync:'Synced '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),nt:{title:'',due:'',assignee:j.me.email}});
+    if(this.pendingRecord){ this.openRecord(this.pendingRecord); this.pendingRecord=null; }
+    { const pm=location.hash.match(/[#&]post=([A-Za-z0-9_]+)/); if(pm){ this.setState({tab:'blog'}); await this.loadPosts(); this.openPost(pm[1]); history.replaceState(null,'',location.pathname); } }
+  }
+  flash(t){ clearTimeout(this.ft); this.setState({toast:t}); this.ft=setTimeout(()=>this.setState({toast:''}),3200); }
+  fail(e){ this.setState({sync:'Sync error'}); this.flash(e&&e.message||'Something went wrong'); if(e&&e.code==='auth'){ this.S().logout(); this.setState({phase:'signin',signErr:e.message}); } }
+  lock(){ this.S().logout(); this.setState({phase:'signin',me:null,records:[],activity:[],tasks:[],openId:null,sel:{},sent:false,signErr:''}); }
+  openRecord(id){ if(this.state.records.some(r=>r.id===id)) this.setState({openId:id,tab:this.state.tab==='dash'||this.state.tab==='tasks'?this.state.tab:'records',tplId:'',tagDraft:'',noteDraft:'',dTask:'',dTaskDue:'',confirm:''}); }
+  mergeRec(rec,acts){ this.setState(s=>({records:s.records.map(r=>r.id===rec.id?rec:r),activity:s.activity.concat(acts||[])})); }
+  async patch(id,p,msg){ this.setState({sync:'Saving'}); try{ const j=await this.S().update(id,p); this.mergeRec(j.record,j.activity); this.setState({sync:'Saved'}); if(msg)this.flash(msg); }catch(e){ this.fail(e); } }
+  async bulk(p,msg){ const ids=Object.keys(this.state.sel).filter(k=>this.state.sel[k]); if(!ids.length)return; try{ const j=await this.S().bulk(ids,p); this.setState(s=>({records:s.records.map(r=>j.records.find(x=>x.id===r.id)||r),activity:s.activity.concat(j.activity||[])})); this.flash(msg); }catch(e){ this.fail(e); } }
+  confirm2(key,fn){ if(this.state.confirm===key){ this.setState({confirm:''}); fn(); } else { this.setState({confirm:key}); clearTimeout(this.ct); this.ct=setTimeout(()=>this.setState({confirm:''}),4000); } }
+  stageLabels(form){ const s=this.state.settings, d=this.S()?this.S().settings.defaults().stages:{}; return (s&&s.stages&&s.stages[form])||d[form]||this.S().statuses; }
+  memberName(e){ if(!e) return 'Unassigned'; const m=(this.state.team||[]).find(x=>x.email===e); return m&&m.name?m.name:e.split('@')[0]; }
+  srcOf(r){ return r.utm_source?r.utm_source+(r.utm_medium?' / '+r.utm_medium:''):(r.referrer?r.referrer.replace(/^www\./,''):'Direct'); }
+  range(key,f){ const n=new Date(), d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()), day=86400e3;
+    const R={any:null,'24h':[Date.now()-day,Infinity],today:[+d0,Infinity],'7d':[Date.now()-7*day,Infinity],week:[+d0-((d0.getDay()+6)%7)*day,Infinity],'30d':[Date.now()-30*day,Infinity],month:[+new Date(n.getFullYear(),n.getMonth(),1),Infinity],lastmonth:[+new Date(n.getFullYear(),n.getMonth()-1,1),+new Date(n.getFullYear(),n.getMonth(),1)],'90d':[Date.now()-90*day,Infinity],year:[+new Date(n.getFullYear(),0,1),Infinity]};
+    if(key==='custom') return [f.from?+new Date(f.from+'T00:00'):-Infinity,f.to?+new Date(f.to+'T23:59:59'):Infinity];
+    return R[key]||null; }
+  filtered(ignoreForm){ const s=this.state,f=s.f,q=f.q.trim().toLowerCase(),rg=this.range(f.date,f),me=s.me&&s.me.email;
+    return s.records.filter(r=>{ if(!ignoreForm&&s.form!=='all'&&r.form!==s.form)return false; if(f.stage&&r.status!==f.stage)return false;
+      if(f.assignee==='me'&&r.assignee!==me)return false; if(f.assignee==='none'&&r.assignee)return false; if(f.assignee&&f.assignee!=='me'&&f.assignee!=='none'&&r.assignee!==f.assignee)return false;
+      if(f.tag&&(r.tags||[]).indexOf(f.tag)<0)return false; if(f.source&&this.srcOf(r)!==f.source)return false;
+      if(rg){ const t=+new Date(r.createdAt); if(t<rg[0]||t>=rg[1])return false; }
+      if(q&&![r.name,r.email,r.phone,r.message,r.interest].join(' ').toLowerCase().includes(q))return false; return true; }).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)); }
+  csv(list){ const cols=['createdAt','form','status','assignee','tags','name','email','phone','interest','contact','message','page','landing','referrer','utm_source','utm_medium','utm_campaign'];
+    const esc=v=>{ v=Array.isArray(v)?v.join('; '):String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+    const txt=[cols.join(',')].concat(list.map(r=>cols.map(c=>esc(c==='status'?this.stageLabels(r.form)[this.S().statuses.indexOf(r.status)]:r[c])).join(','))).join('\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'})); a.download='njsc-records-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); a.remove(); }
+  fmtDate(iso){ try{ return new Date(iso).toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'}); }catch(e){ return iso; } }
+  fmtDT(iso){ try{ return new Date(iso).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){ return iso; } }
+  ago(iso){ const h=(Date.now()-new Date(iso))/3600e3; if(h<1)return Math.max(1,Math.round(h*60))+' min ago'; if(h<24)return Math.round(h)+' h ago'; const d=Math.round(h/24); return d+(d===1?' day ago':' days ago'); }
+  fill(t,r){ return String(t||'').replace(/\{first_name\}/g,(r.name||'').split(/\s+/)[0]||'there').replace(/\{business\}/g,'NJ Smile Center'); }
+  async saveTask(t,msg){ try{ const j=await this.S().tasks.save(t); this.setState(s=>({tasks:s.tasks.some(x=>x.id===j.task.id)?s.tasks.map(x=>x.id===j.task.id?j.task:x):s.tasks.concat([j.task])})); if(msg)this.flash(msg); return j.task; }catch(e){ this.fail(e); } }
+  anDates(){ const s=this.state, n=new Date(), iso=d=>{ const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,10); }, day=864e5, t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    switch(s.anRange){ case '7d': return [iso(new Date(+t-6*day)),iso(t)]; case '90d': return [iso(new Date(+t-89*day)),iso(t)]; case 'month': return [iso(new Date(n.getFullYear(),n.getMonth(),1)),iso(t)];
+      case 'lastmonth': return [iso(new Date(n.getFullYear(),n.getMonth()-1,1)),iso(new Date(n.getFullYear(),n.getMonth(),0))]; case 'year': return [iso(new Date(n.getFullYear(),0,1)),iso(t)];
+      case 'custom': return [s.anFrom||iso(new Date(+t-29*day)),s.anTo||iso(t)]; default: return [iso(new Date(+t-29*day)),iso(t)]; } }
+  async loadAnalytics(){ const [f,t]=this.anDates(); this.setState({anLoading:true,anErr:''}); try{ const j=await this.S().analytics.summary(f,t); this.setState({an:j,anLoading:false}); }catch(e){ this.setState({anLoading:false,anErr:e.message}); this.fail(e); }
+    if(!this.S().isDemo()&&!this.anChecked){ this.anChecked=true; try{ const r=await fetch('/api/collect',{cache:'no-store'}); const j=await r.json(); this.setState({anCheck:j}); }catch(e){ this.setState({anCheck:{fetchError:true}}); } } }
+  csvDl(name,rows){ const esc=v=>{ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }; const txt=rows.map(r=>r.map(esc).join(',')).join('\n'); const el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'})); el.download='njsc-'+name+'.csv'; document.body.appendChild(el); el.click(); el.remove(); }
+  slugify(t){ return String(t||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80); }
+  async loadPosts(){ try{ const j=await this.S().posts.list(); this.setState({bPosts:j.posts,bCats:j.categories||[],bSvcs:j.services||{}}); }catch(e){ this.fail(e); } }
+  async openPost(id){ try{ const [j,r]=await Promise.all([this.S().posts.get(id),this.S().posts.revisions(id)]); this.setState({ed:j.post,revs:r.revisions||[],edDirty:false,edSavedAt:j.post.updatedAt,edMode:'write',libOpen:false,aiOpen:false}); window.scrollTo(0,0); }catch(e){ this.fail(e); } }
+  async savePost(revision,quiet){ const s=this.state; if(!s.ed||s.edSaving) return s.ed; const sent=s.ed; this.setState({edSaving:true});
+    try{ const j=await this.S().posts.save(sent,revision); const changed=this.state.ed!==sent;
+      this.setState(x=>({ed:changed?{...x.ed,id:j.post.id,slug:x.ed.slug||j.post.slug,status:j.post.status,publishAt:j.post.publishAt,updatedAt:j.post.updatedAt}:j.post,edDirty:changed,edSaving:false,edSavedAt:j.post.updatedAt,bPosts:x.bPosts.some(p=>p.id===j.post.id)?x.bPosts.map(p=>p.id===j.post.id?{...p,...j.post}:p):[j.post].concat(x.bPosts)}));
+      if(revision){ const r=await this.S().posts.revisions(j.post.id); this.setState({revs:r.revisions||[]}); }
+      if(!quiet) this.flash(revision?'Draft saved':'Saved'); return j.post; }catch(e){ this.setState({edSaving:false}); this.fail(e); return null; } }
+  edSet(patch){ this.setState(x=>({ed:{...x.ed,...patch},edDirty:true})); }
+  wrapSel(before,after,ph,lineMode){ const ta=this.bodyRef.current, v=(this.state.ed&&this.state.ed.body)||''; if(!ta){ this.edSet({body:v+before+ph+after}); return; }
+    let st=ta.selectionStart, en=ta.selectionEnd, sel=v.slice(st,en)||ph;
+    if(lineMode){ const ls=v.lastIndexOf('\n',st-1)+1; st=ls; sel=(v.slice(ls,en)||ph).split('\n').map(l=>before+l.replace(/^(#{1,3}\s|-\s|>\s)/,'')).join('\n'); before=''; after=''; }
+    const nv=v.slice(0,st)+before+sel+after+v.slice(en); this.edSet({body:nv}); setTimeout(()=>{ try{ ta.focus(); ta.setSelectionRange(st+before.length,st+before.length+sel.length); }catch(e){} },0); }
+  persistViews(v){ try{ localStorage.setItem('njsc_crm_views',JSON.stringify(v)); }catch(e){} this.setState({views:v}); }
+
+  renderVals(){
+    const s=this.state, S=this.S(), vw=s.vw, mob=vw<768, wide=vw>=1024, ST=S?S.statuses:['New','Contacted','Scheduled','Won','Closed'];
+    const me=s.me||{email:'',name:'',role:''}, owner=me.role==='Owner', today=new Date().toISOString().slice(0,10), day=86400e3;
+    const FL={contact:'Contact Form Inquiry',financing:'Financing Inquiry'}, FS={contact:'Contact form',financing:'Financing'};
+    const stCol=i=>[['#E6F0FF','#1D4ED8'],['#FFF4D6','#8A5A00'],['#EDE7FF','#5B3FD1'],['#E6F9E8','#0B8600'],['#EEF0EE','#4A524C']][i]||['#EEF0EE','#4A524C'];
+    const teamOpts=(s.team||[]).filter(m=>m.active!==false).map(m=>({v:m.email,l:m.name||m.email}));
+    const recs=s.records, newCount=recs.filter(r=>r.status==='New').length;
+    const openTasks=s.tasks.filter(t=>!t.done), overdue=openTasks.filter(t=>t.due&&t.due<today);
+    const go=(tab,extra)=>()=>this.setState(Object.assign({tab,openId:null,gq:''},extra||{}));
+    const navs=[{k:'dash',label:'Dashboard',icon:'fa-solid fa-gauge'},{k:'records',label:'Records',icon:'fa-solid fa-inbox',badge:newCount,bb:'#04CC18'},{k:'tasks',label:'Tasks',icon:'fa-solid fa-list-check',badge:overdue.length,bb:'#F5B43C'},{k:'blog',label:'Blog',icon:'fa-solid fa-pen-nib',badge:s.bPosts.filter(p=>p.status==='draft').length,bb:'#F5B43C'},{k:'analytics',label:'Analytics',icon:'fa-solid fa-chart-line'}].concat(owner?[{k:'settings',label:'Settings',icon:'fa-solid fa-gear'}]:[]).map(n=>({...n,pick:n.k==='blog'?()=>{ this.setState({tab:'blog',openId:null,gq:''}); this.loadPosts(); }:n.k==='analytics'?()=>{ this.setState({tab:'analytics',openId:null,gq:''}); this.loadAnalytics(); }:go(n.k),current:s.tab===n.k?'page':'false',bg:s.tab===n.k?'#04CC18':'transparent',color:s.tab===n.k?'#0A0B0A':'#fff',hasBadge:!!n.badge,badge:n.badge||0,badgeBg:s.tab===n.k?'#fff':(n.bb||'#04CC18')}));
+    // global search
+    const gq=s.gq.trim().toLowerCase(); let gResults=[];
+    if(gq.length>1){ gResults=recs.filter(r=>[r.name,r.email,r.phone,r.message].join(' ').toLowerCase().includes(gq)).slice(0,6).map(r=>({icon:'fa-solid fa-user',title:r.name,sub:FS[r.form]+' · '+this.fmtDate(r.createdAt),open:()=>{ this.setState({gq:''}); this.openRecord(r.id); }}))
+      .concat(s.tasks.filter(t=>t.title.toLowerCase().includes(gq)).slice(0,4).map(t=>({icon:'fa-solid fa-list-check',title:t.title,sub:'Task'+(t.due?' · due '+t.due:''),open:()=>this.setState({gq:'',tab:'tasks',taskScope:'all'})}))); }
+    // dashboard
+    const wk=recs.filter(r=>Date.now()-new Date(r.createdAt)<7*day).length, stale=recs.filter(r=>r.status==='New'&&Date.now()-new Date(r.createdAt)>=day);
+    const resp=recs.filter(r=>r.firstContactedAt).map(r=>(new Date(r.firstContactedAt)-new Date(r.createdAt))/3600e3).sort((a,b)=>a-b);
+    const med=resp.length?resp[Math.floor(resp.length/2)]:null;
+    const byForm=k=>{ const l=recs.filter(r=>r.form===k); return [l.length,l.filter(r=>r.status==='Won').length]; };
+    const [cN,cW]=byForm('contact'), [fN,fW]=byForm('financing');
+    const dashCards=[
+      {label:'New',value:newCount,sub:stale.length?stale.length+' older than 24 hours':'None waiting over 24 hours',subColor:stale.length?'#B42318':'#5B645E',icon:'fa-solid fa-bell',iconBg:'#E6F9E8',iconColor:'#0B8600',go:go('records',{f:{...s.f,stage:'New'},form:'all',view:'list'})},
+      {label:'This week',value:wk,sub:'Submissions in the last 7 days',subColor:'#5B645E',icon:'fa-solid fa-calendar-week',iconBg:'#E6F0FF',iconColor:'#1D4ED8',go:go('records',{f:{...s.f,date:'7d',stage:''},form:'all'})},
+      {label:'Contact form',value:cN,sub:cW+' became patients',subColor:'#0B8600',icon:'fa-solid fa-tooth',iconBg:'#E6F9E8',iconColor:'#0B8600',go:go('records',{form:'contact',f:{...s.f,stage:''}})},
+      {label:'Financing',value:fN,sub:fW+' approved',subColor:'#0B8600',icon:'fa-solid fa-credit-card',iconBg:'#EDE7FF',iconColor:'#5B3FD1',go:go('records',{form:'financing',f:{...s.f,stage:''}})},
+      {label:'Overdue tasks',value:overdue.length,sub:openTasks.length+' open in total',subColor:overdue.length?'#B42318':'#5B645E',icon:'fa-solid fa-triangle-exclamation',iconBg:'#FFF4D6',iconColor:'#8A5A00',go:go('tasks',{taskScope:'all'})},
+      {label:'First response',value:med==null?'–':(med<1?Math.round(med*60)+'m':med<48?Math.round(med)+'h':Math.round(med/24)+'d'),sub:'Median time from New to Contacted',subColor:'#5B645E',icon:'fa-solid fa-stopwatch',iconBg:'#EEF0EE',iconColor:'#121513',go:go('records')}];
+    const d0=new Date(); d0.setHours(0,0,0,0); const counts=[]; for(let i=29;i>=0;i--){ const a=+d0-i*day, b=a+day; counts.push({a,n:recs.filter(r=>{const t=+new Date(r.createdAt); return t>=a&&t<b;}).length}); }
+    const mx=Math.max(1,...counts.map(c=>c.n));
+    const spark=counts.map((c,i)=>({h:Math.max(4,Math.round(c.n/mx*140))+'px',bg:c.n?(i===29?'#04CC18':'#0E0F0E'):'#E7ECE8',title:new Date(c.a).toLocaleDateString([],{month:'short',day:'numeric'})+': '+c.n}));
+    const attention=stale.slice(0,5).map(r=>({icon:'fa-solid fa-hourglass-half',bg:'#FDECEA',color:'#B42318',title:r.name+' is still New',sub:FS[r.form]+' · received '+this.ago(r.createdAt),open:()=>this.openRecord(r.id)}))
+      .concat(overdue.slice(0,5).map(t=>({icon:'fa-solid fa-list-check',bg:'#FFF4D6',color:'#8A5A00',title:t.title,sub:'Overdue since '+t.due+(t.assignee?' · '+this.memberName(t.assignee):''),open:()=>t.recordId?this.openRecord(t.recordId):this.setState({tab:'tasks'})})));
+    // records
+    const isPipe=s.view==='pipeline', pForm=s.form==='all'?'contact':s.form;
+    const base=this.filtered(true), list=isPipe?base.filter(r=>r.form===pForm):this.filtered(false);
+    const formTabs=(isPipe?[]:[{k:'all',label:'All forms',n:base.length}]).concat([{k:'contact',label:'Contact form',n:base.filter(r=>r.form==='contact').length},{k:'financing',label:'Financing',n:base.filter(r=>r.form==='financing').length}]).map(t=>{ const a=(isPipe?pForm:s.form)===t.k; return {...t,count:t.n,sel:a?'true':'false',bg:a?'#0E0F0E':'#fff',color:a?'#fff':'#121513',border:a?'#0E0F0E':'#DCE3DE',cBg:a?'#04CC18':'#EEF2EF',pick:()=>this.setState({form:t.k,sel:{}})}; });
+    const won=list.filter(r=>r.status==='Won').length;
+    const labelsFor=f=>this.stageLabels(f), lbl=(r)=>labelsFor(r.form)[ST.indexOf(r.status)]||r.status;
+    const tagsAll=Array.from(new Set(recs.flatMap(r=>r.tags||[]))).sort(), srcAll=Array.from(new Set(recs.map(r=>this.srcOf(r)))).sort();
+    const stageLabelSet=labelsFor(s.form==='financing'?'financing':'contact');
+    const sel=s.sel, selIds=Object.keys(sel).filter(k=>sel[k]);
+    const rowOf=r=>{ const i=ST.indexOf(r.status), c=stCol(i), old=r.status==='New'&&Date.now()-new Date(r.createdAt)>=day; return {id:r.id,name:r.name,email:r.email,formShort:FS[r.form]||r.form,interest:r.interest||'—',source:this.srcOf(r),stage:lbl(r),stBg:c[0],stColor:c[1],assignee:this.memberName(r.assignee),tags:(r.tags||[]).join(', ')||'—',date:this.fmtDate(r.createdAt),age:this.ago(r.createdAt),ageColor:old?'#B42318':'#7A847D',isDup:!!r.duplicateOf,sel:!!sel[r.id],selLabel:'Select '+r.name,bg:sel[r.id]?'#F3FBF3':'#fff',toggle:()=>this.setState(x=>({sel:{...x.sel,[r.id]:!x.sel[r.id]}})),open:()=>this.openRecord(r.id)}; };
+    const rows=isPipe?[]:list.map(rowOf);
+    const columns=ST.map((st,i)=>{ const cards=list.filter(r=>r.status===st); const over=s.dragOver===st;
+      return {label:labelsFor(pForm)[i],count:cards.length,bg:over?'#E6F9E8':'#EAEFEB',border:over?'#04CC18':'transparent',
+        over:e=>{ e.preventDefault(); if(s.dragOver!==st)this.setState({dragOver:st}); }, leave:()=>{}, drop:e=>{ e.preventDefault(); const id=s.dragId||e.dataTransfer.getData('text/plain'); this.setState({dragOver:null,dragId:null}); const r=recs.find(x=>x.id===id); if(r&&r.status!==st) this.patch(id,{status:st},'Moved to '+labelsFor(pForm)[i]); },
+        cards:cards.map(r=>({name:r.name,interest:(r.interest||FS[r.form])+(r.assignee?' · '+this.memberName(r.assignee):''),inStage:Math.max(0,Math.floor((Date.now()-new Date(r.statusAt||r.createdAt))/day))+' days in stage',ageColor:r.status==='New'&&Date.now()-new Date(r.createdAt)>=day?'#B42318':'#7A847D',draggable:wide?'true':'false',dragStart:e=>{ e.dataTransfer.setData('text/plain',r.id); e.dataTransfer.effectAllowed='move'; this.setState({dragId:r.id}); },dragEnd:()=>this.setState({dragOver:null,dragId:null}),open:()=>this.openRecord(r.id),moveLabel:'Move '+r.name+' to another stage',moveOpts:ST.map((x,j)=>({v:x,l:labelsFor(pForm)[j]})).filter(o=>o.v!==st),move:e=>{ const v=e.target.value; if(v) this.patch(r.id,{status:v},'Moved to '+labelsFor(pForm)[ST.indexOf(v)]); }})) }; });
+    // detail
+    const R=recs.find(r=>r.id===s.openId); let d={steps:[],tags:[],fields:[],tasks:[],notes:[],activity:[]};
+    if(R){ const ix=ST.indexOf(R.status), L=labelsFor(R.form), dups=recs.filter(x=>x.id!==R.id&&((R.email&&x.email&&x.email.toLowerCase()===R.email.toLowerCase())||(R.phone&&x.phone&&x.phone.replace(/\D/g,'').length>=10&&x.phone.replace(/\D/g,'')===R.phone.replace(/\D/g,''))));
+      const tp=s.templates.find(t=>t.id===s.tplId); const subj=tp?this.fill(tp.subject,R):'Re: your message to NJ Smile Center', body=tp?this.fill(tp.body,R):'Hi '+((R.name||'').split(/\s+/)[0]||'there')+',\n\n';
+      const del='del-'+R.id;
+      d={name:R.name,formLabelCaps:(FL[R.form]||R.form).toUpperCase(),date:this.fmtDT(R.createdAt),attrib:'Source: '+this.srcOf(R)+(R.landing?' · landed on '+R.landing:'')+(R.page&&R.page!==R.landing?' · sent from '+R.page:''),
+        hasDup:dups.length>0,dupText:dups.length?'Possible duplicate: '+dups[0].name+' also submitted the '+FS[dups[0].form].toLowerCase()+' on '+this.fmtDate(dups[0].createdAt)+'. Merging keeps this record and folds the other into it.':'',
+        merge:async()=>{ try{ const j=await S.merge(R.id,dups[0].id); this.setState(x=>({records:x.records.filter(y=>y.id!==j.removed).map(y=>y.id===j.record.id?j.record:y),activity:x.activity.filter(a=>a.recordId!==R.id&&a.recordId!==j.removed).concat(j.activity),tasks:j.tasks||x.tasks})); this.flash('Records merged'); }catch(e){ this.fail(e); } },
+        tplId:s.tplId,mailto:'mailto:'+encodeURIComponent(R.email||'')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),logEmail:()=>this.patch(R.id,{emailed:subj}),
+        tel:'tel:'+String(R.phone||'').replace(/[^\d+]/g,''),phone:R.phone||'',
+        followUp:()=>this.saveTask({title:'Follow up with '+R.name,due:new Date(Date.now()+2*day).toISOString().slice(0,10),assignee:R.assignee||me.email,recordId:R.id,done:false},'Follow-up task added for '+new Date(Date.now()+2*day).toLocaleDateString([],{weekday:'long'})),
+        steps:L.map((l,i)=>({n:i+1,label:l,cur:i===ix?'true':'false',bg:i<ix?'#E6F9E8':i===ix?'#04CC18':'#F1F4F2',color:i<=ix?'#0A0B0A':'#5B645E',pick:()=>{ if(i!==ix) this.patch(R.id,{status:ST[i]},'Moved to '+l); }})),
+        assignee:R.assignee||'',assign:e=>this.patch(R.id,{assignee:e.target.value},'Assignment updated'),
+        tags:(R.tags||[]).map(t=>({t,aria:'Remove tag '+t,remove:()=>this.patch(R.id,{tags:(R.tags||[]).filter(x=>x!==t)})})),
+        addTag:e=>{ e.preventDefault(); const t=s.tagDraft.trim(); if(t){ this.setState({tagDraft:''}); this.patch(R.id,{addTag:t}); } },
+        fields:[{l:'Email',v:R.email||'—'},{l:'Phone',v:R.phone||'—'},{l:'Interested in',v:R.interest||'—'},{l:'Preferred contact',v:R.contact||'—'},{l:'Assigned to',v:this.memberName(R.assignee)},{l:'Form',v:FL[R.form]||R.form}],
+        message:R.message||'No message',
+        tasks:s.tasks.filter(t=>t.recordId===R.id).map(t=>({title:t.title,done:!!t.done,doneLabel:'Mark '+t.title+' done',strike:t.done?'line-through':'none',dueText:t.due||'',dueColor:!t.done&&t.due&&t.due<today?'#B42318':'#7A847D',toggle:()=>this.saveTask({...t,done:!t.done})})),
+        addTask:e=>{ e.preventDefault(); const t=s.dTask.trim(); if(!t)return; this.setState({dTask:'',dTaskDue:''}); this.saveTask({title:t,due:s.dTaskDue,assignee:R.assignee||me.email,recordId:R.id,done:false},'Task added'); },
+        notes:(R.notes||[]).slice().reverse().map(n=>({text:n.text,meta:this.memberName(n.by)+' · '+this.fmtDT(n.at)})),
+        addNote:e=>{ e.preventDefault(); const t=s.noteDraft.trim(); if(!t)return; this.setState({noteDraft:''}); this.patch(R.id,{note:t},'Note added'); },
+        activity:s.activity.filter(a=>a.recordId===R.id).sort((a,b)=>b.at.localeCompare(a.at)).map(a=>({text:a.text,meta:(a.by==='website'?'Website':this.memberName(a.by))+' · '+this.fmtDT(a.at),dot:a.type==='stage'?'#04CC18':a.type==='created'?'#0E0F0E':'#9AA39C'})),
+        delLabel:s.confirm===del?'Click again to delete':'Delete record',
+        del:()=>this.confirm2(del,async()=>{ try{ await S.remove([R.id]); this.setState(x=>({records:x.records.filter(y=>y.id!==R.id),openId:null})); this.flash('Record deleted'); }catch(e){ this.fail(e); } })}; }
+    // tasks
+    const tlist=s.tasks.filter(t=>s.taskScope==='all'||t.assignee===me.email);
+    const rname=id=>{ const r=recs.find(x=>x.id===id); return r?r.name:''; };
+    const tItem=t=>({title:t.title,done:!!t.done,doneLabel:'Mark '+t.title+' done',strike:t.done?'line-through':'none',meta:(t.due?'Due '+t.due:'No due date')+' · '+this.memberName(t.assignee),hasRecord:!!rname(t.recordId),recordName:rname(t.recordId),openRecord:()=>this.openRecord(t.recordId),toggle:()=>this.saveTask({...t,done:!t.done}),remove:async()=>{ try{ await S.tasks.remove(t.id); this.setState(x=>({tasks:x.tasks.filter(y=>y.id!==t.id)})); }catch(e){ this.fail(e); } }});
+    const grp=(label,color,arr)=>({label,color,count:arr.length,empty:!arr.length,items:arr.map(tItem)});
+    const open_=tlist.filter(t=>!t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+    const taskGroups=[grp('Overdue','#B42318',open_.filter(t=>t.due&&t.due<today)),grp('Today','#0B8600',open_.filter(t=>t.due===today)),grp('Upcoming','#121513',open_.filter(t=>!t.due||t.due>today)),grp('Done','#7A847D',tlist.filter(t=>t.done).slice(0,20))];
+    // settings
+    const st=s.settings||(S?S.settings.defaults():{stages:{},recipients:{},digest:{}}), team=s.teamEdit||s.team||[];
+    const setTabs=[['pipes','Pipelines'],['notify','Notifications'],['templates','Templates'],['team','Team'],['spam','Spam ('+s.quarantine.length+')'],['privacy','Privacy']].map(([k,l])=>({label:l,sel:s.setTab===k?'true':'false',bg:s.setTab===k?'#0E0F0E':'#fff',color:s.setTab===k?'#fff':'#121513',border:s.setTab===k?'#0E0F0E':'#DCE3DE',pick:()=>this.setState({setTab:k})}));
+    const tplRows=s.templates.map(t=>{ const e=s.tplEdit[t.id]||t, k='tpl-'+t.id; return {...e,id:t.id,delLabel:s.confirm===k?'Click again':'Delete',save:async()=>{ try{ const j=await S.templates.save(e); this.setState(x=>({templates:x.templates.map(y=>y.id===t.id?j.template:y)})); this.flash('Template saved'); }catch(er){ this.fail(er); } },remove:()=>this.confirm2(k,async()=>{ try{ await S.templates.remove(t.id); this.setState(x=>({templates:x.templates.filter(y=>y.id!==t.id)})); }catch(er){ this.fail(er); } })}; });
+    const pvOk=s.pvConfirm.trim()==='ERASE'&&/@/.test(s.pvEmail);
+    return {
+      showBoot:s.phase==='boot', showSignin:s.phase==='signin', showApp:s.phase==='app',
+      sent:!!s.sent, notSent:!s.sent, signEmail:s.signEmail, remember:s.remember, busy:s.busy, signBtn:s.busy?'Sending…':'Email me a sign-in link', hasSignErr:!!s.signErr, signErr:s.signErr, notConnected:!!S&&!S.connected(),
+      setSignEmail:e=>this.setState({signEmail:e.target.value}), toggleRemember:()=>this.setState({remember:!s.remember}), resetSign:()=>this.setState({sent:false,signErr:''}),
+      requestLink:async e=>{ e.preventDefault(); const em=s.signEmail.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ this.setState({signErr:'Please enter a valid email address.'}); return; } this.setState({busy:true,signErr:''}); try{ await S.requestLink(em,s.remember); this.setState({busy:false,sent:true}); }catch(er){ this.setState({busy:false,signErr:er.message}); } },
+      startDemo:async()=>{ await S.startDemo(); await this.load(); },
+      meName:me.name||me.email, meRole:me.role, syncText:S&&S.isDemo()?'Preview':s.sync, syncColor:/error/i.test(s.sync)?'#FF8A80':'#04CC18',
+      navs, navOrder:vw<1100?3:0, navWidth:vw<1100?'100%':'auto', searchOrder:vw<1100?2:0,
+      gq:s.gq, setGq:e=>this.setState({gq:e.target.value}), hasGResults:gResults.length>0, gResults,
+      refresh:async()=>{ try{ await this.load(); this.flash('Up to date'); }catch(e){ this.fail(e); } },
+      exportCsv:()=>{ const l=selIds.length?recs.filter(r=>sel[r.id]):list; this.csv(l); this.flash('Exported '+l.length+' records'); },
+      lock:()=>this.lock(), isDemo:!!S&&S.isDemo(), hasToast:!!s.toast, toast:s.toast,
+      isDash:s.tab==='dash', isRecords:s.tab==='records', isTasks:s.tab==='tasks', isSettings:s.tab==='settings'&&owner,
+      greeting:(new Date().getHours()<12?'Good morning':new Date().getHours()<17?'Good afternoon':'Good evening')+(me.name?', '+me.name:''),
+      dashCols:vw>=1200?'repeat(6,minmax(0,1fr))':vw>=640?'repeat(3,minmax(0,1fr))':'repeat(2,minmax(0,1fr))', dash2Cols:wide?'minmax(0,1.4fr) minmax(0,1fr)':'minmax(0,1fr)', dashCards,
+      spark, sparkTotal:counts.reduce((a,c)=>a+c.n,0), sparkLabel:'Leads per day for the last 30 days, '+counts.reduce((a,c)=>a+c.n,0)+' total', sparkStart:new Date(counts[0].a).toLocaleDateString([],{month:'short',day:'numeric'}), attention, noAttention:!attention.length,
+      viewTabs:[['list','List','fa-solid fa-table-list'],['pipeline','Pipeline','fa-solid fa-table-columns']].map(([k,l,ic])=>({label:l,icon:ic,sel:s.view===k?'true':'false',bg:s.view===k?'#0E0F0E':'transparent',color:s.view===k?'#fff':'#121513',pick:()=>this.setState({view:k,sel:{}})})),
+      formTabs, isPipeline:isPipe, conversion:(list.length?Math.round(won/list.length*100):0)+'% won · '+won+' of '+list.length,
+      filterCols:wide?'minmax(0,2fr) repeat(5,minmax(0,1fr))':vw>=640?'repeat(3,minmax(0,1fr))':'minmax(0,1fr)',
+      f:s.f, setF:e=>{ const {name,value}=e.target; this.setState(x=>({f:{...x.f,[name]:value}})); },
+      stageOpts:[{v:'',l:'Any stage'}].concat(ST.map((x,i)=>({v:x,l:stageLabelSet[i]}))),
+      assigneeOpts:[{v:'',l:'Anyone'},{v:'me',l:'Assigned to me'},{v:'none',l:'Unassigned'}].concat(teamOpts),
+      tagOpts:[{v:'',l:'Any tag'}].concat(tagsAll.map(t=>({v:t,l:t}))), sourceOpts:[{v:'',l:'Any source'}].concat(srcAll.map(t=>({v:t,l:t}))),
+      dateOpts:[['any','Any time'],['24h','Last 24 hours'],['today','Today'],['7d','Last 7 days'],['week','This week'],['30d','Last 30 days'],['month','This month'],['lastmonth','Last month'],['90d','Last 90 days'],['year','This year'],['custom','Custom range']].map(([v,l])=>({v,l})),
+      showCustom:s.f.date==='custom',
+      savedViews:s.views, hasSavedViews:s.views.length>0,
+      applyView:e=>{ const v=s.views.find(x=>x.name===e.target.value); if(v) this.setState({f:{...v.f},form:v.form,view:v.view||s.view}); },
+      saveView:()=>{ const n=(window.prompt('Name this view')||'').trim(); if(!n)return; this.persistViews(s.views.filter(v=>v.name!==n).concat([{name:n,f:s.f,form:s.form,view:s.view}])); this.flash('View saved'); },
+      deleteView:()=>{ const n=(window.prompt('Type the name of the view to delete:\n'+s.views.map(v=>v.name).join(', '))||'').trim(); if(n) this.persistViews(s.views.filter(v=>v.name!==n)); },
+      clearFilters:()=>this.setState({f:{q:'',stage:'',assignee:'',tag:'',source:'',date:'any',from:'',to:''},form:'all'}),
+      shownLabel:list.length+(list.length===1?' record':' records'),
+      hasSel:selIds.length>0, selCount:selIds.length, bulkTop:vw<1100?'150px':'90px',
+      bulkStageOpts:ST.map((x,i)=>({v:x,l:stageLabelSet[i]})), teamOpts,
+      bulkStage:e=>{ const v=e.target.value; if(v) this.bulk({status:v},'Stage updated'); }, bulkAssign:e=>{ const v=e.target.value; if(v) this.bulk({assignee:v},'Assigned'); },
+      bulkTag:s.bulkTag, setBulkTag:e=>this.setState({bulkTag:e.target.value}), bulkAddTag:()=>{ const t=s.bulkTag.trim(); if(t){ this.setState({bulkTag:''}); this.bulk({addTag:t},'Tag added'); } },
+      bulkDelLabel:s.confirm==='bulkdel'?'Click again to delete':'Delete',
+      bulkDelete:()=>this.confirm2('bulkdel',async()=>{ try{ await S.remove(selIds); this.setState(x=>({records:x.records.filter(r=>!x.sel[r.id]),sel:{}})); this.flash('Deleted '+selIds.length+' records'); }catch(e){ this.fail(e); } }),
+      clearSel:()=>this.setState({sel:{}}),
+      noRows:!list.length, showTable:!isPipe&&wide&&list.length>0, showCards:!isPipe&&!wide&&list.length>0, rows,
+      allSel:list.length>0&&list.every(r=>sel[r.id]), toggleAll:()=>{ const all=list.every(r=>sel[r.id]); const n={}; if(!all) list.forEach(r=>n[r.id]=true); this.setState({sel:n}); },
+      stop:e=>e.stopPropagation(),
+      pipeCols:wide?'repeat(5,minmax(0,1fr))':vw>=640?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)', columns,
+      taskTabs:[['mine','My tasks'],['all','All tasks']].map(([k,l])=>({label:l,sel:s.taskScope===k?'true':'false',bg:s.taskScope===k?'#0E0F0E':'transparent',color:s.taskScope===k?'#fff':'#121513',pick:()=>this.setState({taskScope:k})})),
+      taskFormCols:vw>=900?'minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto':'minmax(0,1fr)', nt:s.nt, setNt:e=>{ const {name,value}=e.target; this.setState(x=>({nt:{...x.nt,[name]:value}})); },
+      addTask:e=>{ e.preventDefault(); if(!s.nt.title.trim())return; this.saveTask({title:s.nt.title.trim(),due:s.nt.due,assignee:s.nt.assignee||me.email,recordId:'',done:false},'Task added'); this.setState(x=>({nt:{...x.nt,title:'',due:''}})); },
+      taskGroups,
+      setTabs, stPipes:s.setTab==='pipes', stNotify:s.setTab==='notify', stTemplates:s.setTab==='templates', stTeam:s.setTab==='team', stSpam:s.setTab==='spam', stPrivacy:s.setTab==='privacy',
+      twoCols:vw>=768?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)',
+      stageForms:['contact','financing'].map(k=>({key:k,label:FL[k],stages:(st.stages[k]||[]).map((v,i)=>({n:i+1,i,value:v,aria:FL[k]+' stage '+(i+1)}))})),
+      setStageLabel:e=>{ const k=e.target.getAttribute('data-form'), i=+e.target.getAttribute('data-i'), v=e.target.value; this.setState(x=>{ const ss=JSON.parse(JSON.stringify(x.settings)); ss.stages[k][i]=v; return {settings:ss}; }); },
+      saveSettings:async()=>{ try{ const j=await S.settings.save(s.settings); this.setState({settings:j.settings}); this.flash('Settings saved'); }catch(e){ this.fail(e); } },
+      recipientRows:['contact','financing'].map(k=>({key:k,label:FL[k]+' recipients',value:(st.recipients||{})[k]||''})),
+      setRecipient:e=>{ const k=e.target.getAttribute('data-form'), v=e.target.value; this.setState(x=>({settings:{...x.settings,recipients:{...x.settings.recipients,[k]:v}}})); },
+      digestOn:!!(st.digest&&st.digest.on), toggleDigest:()=>this.setState(x=>({settings:{...x.settings,digest:{...x.settings.digest,on:!(x.settings.digest&&x.settings.digest.on)}}})),
+      digestHour:String((st.digest&&st.digest.hour)!=null?st.digest.hour:8), setDigestHour:e=>{ const v=+e.target.value; this.setState(x=>({settings:{...x.settings,digest:{...x.settings.digest,hour:v}}})); },
+      hourOpts:Array.from({length:24},(_,h)=>({v:String(h),l:(h%12||12)+':00 '+(h<12?'AM':'PM')})),
+      banned:st.banned||'', setBanned:e=>{ const v=e.target.value; this.setState(x=>({settings:{...x.settings,banned:v}})); },
+      tplRows, editTpl:e=>{ const id=e.target.getAttribute('data-id'), n=e.target.name, v=e.target.value; this.setState(x=>{ const cur=x.tplEdit[id]||x.templates.find(t=>t.id===id); return {tplEdit:{...x.tplEdit,[id]:{...cur,[n]:v}}}; }); },
+      addTpl:async()=>{ try{ const j=await S.templates.save({name:'New template',subject:'',body:'Hi {first_name},\n\n'}); this.setState(x=>({templates:x.templates.concat([j.template])})); }catch(e){ this.fail(e); } },
+      tplOpts:s.templates.map(t=>({v:t.id,l:t.name})), pickTpl:e=>this.setState({tplId:e.target.value}),
+      teamRows:team.map((m,i)=>({...m,i,remove:()=>this.setState({teamEdit:team.filter((_,j)=>j!==i)})})), teamCols:vw>=900?'minmax(0,1fr) minmax(0,1.4fr) 150px auto 40px':'minmax(0,1fr)',
+      editMember:e=>{ const i=+e.target.getAttribute('data-i'), n=e.target.name, v=n==='active'?e.target.checked:e.target.value; this.setState({teamEdit:team.map((m,j)=>j===i?{...m,[n]:v}:m)}); },
+      addMember:()=>this.setState({teamEdit:team.concat([{name:'',email:'',role:'Manager',active:true}])}),
+      saveTeam:async()=>{ try{ const j=await S.team.save(team); this.setState({team:j.team,teamEdit:null}); this.flash('Team saved'); }catch(e){ this.fail(e); } },
+      spamRows:s.quarantine.map(q=>({name:(q.payload||{}).name||'(no name)',email:(q.payload||{}).email||'',reason:q.reason,date:this.fmtDate(q.createdAt),message:((q.payload||{}).message||'').slice(0,240),
+        approve:async()=>{ try{ const j=await S.quarantine.approve(q.id); this.setState(x=>({quarantine:x.quarantine.filter(y=>y.id!==q.id),records:[j.record].concat(x.records)})); this.flash('Moved to Records'); }catch(e){ this.fail(e); } },
+        remove:async()=>{ try{ await S.quarantine.remove(q.id); this.setState(x=>({quarantine:x.quarantine.filter(y=>y.id!==q.id)})); }catch(e){ this.fail(e); } }})), noSpam:!s.quarantine.length,
+      pvEmail:s.pvEmail, setPvEmail:e=>this.setState({pvEmail:e.target.value}), pvConfirm:s.pvConfirm, setPvConfirm:e=>this.setState({pvConfirm:e.target.value}),
+      pvExport:async()=>{ try{ const j=await S.privacy.exportEmail(s.pvEmail.trim()); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(j.data,null,2)],{type:'application/json'})); a.download='njsc-data-'+s.pvEmail.trim()+'.json'; document.body.appendChild(a); a.click(); a.remove(); this.flash('Exported '+j.data.records.length+' records'); }catch(e){ this.fail(e); } },
+      pvErase:async()=>{ if(!pvOk)return; try{ const j=await S.privacy.erase(s.pvEmail.trim()); this.setState(x=>({records:x.records.filter(r=>j.ids.indexOf(r.id)<0),pvConfirm:''})); this.flash('Erased '+j.erased+' records'); }catch(e){ this.fail(e); } },
+      pvEraseDisabled:!pvOk, pvEraseOpacity:pvOk?1:0.5,
+      signOutAllLabel:s.confirm==='soa'?'Click again to sign everyone out':'Sign out everyone',
+      signOutAll:()=>this.confirm2('soa',async()=>{ try{ await S.signOutEveryone(); this.lock(); }catch(e){ this.fail(e); } }),
+      ...(()=>{ if(s.tab!=='blog') return {isBlogTab:false};
+        const B=s.bPosts, E=s.ed, stOf=p=>{ const l=p.status==='published'||(p.status==='scheduled'&&p.live)?'Published':p.status==='scheduled'?'Scheduled':'Draft'; return {label:l,bg:l==='Published'?'#E6F9E8':l==='Scheduled'?'#EDE7FF':'#EEF0EE',color:l==='Published'?'#0B8600':l==='Scheduled'?'#5B3FD1':'#4A524C'}; };
+        const cnt=k=>B.filter(p=>stOf(p).label===k).length;
+        const postTabs=[['all','All',B.length],['Draft','Drafts',cnt('Draft')],['Scheduled','Scheduled',cnt('Scheduled')],['Published','Published',cnt('Published')]].map(([k,l,n])=>{ const on=s.bFilter===k; return {label:l,count:n,sel:on?'true':'false',bg:on?'#0E0F0E':'#fff',color:on?'#fff':'#121513',border:on?'#0E0F0E':'#DCE3DE',cBg:on?'#04CC18':'#EEF2EF',pick:()=>this.setState({bFilter:k})}; });
+        const list=B.filter(p=>s.bFilter==='all'||stOf(p).label===s.bFilter).sort((x,y)=>String(y.updatedAt||'').localeCompare(String(x.updatedAt||'')));
+        const postRows=list.map(p=>{ const st=stOf(p); return {title:p.title||'Untitled draft',status:st.label,stBg:st.bg,stColor:st.color,isAi:p.source==='ai',aiLabel:p.aiReviewed?'AI · reviewed':'AI draft',cover:p.cover,hasCover:!!p.cover,pos:p.coverPos||'50% 50%',views:(p.views||0).toLocaleString(),wide:vw>=640,
+          meta:[p.category,p.author,(st.label==='Scheduled'?'Goes live '+this.fmtDT(p.publishAt):'Updated '+this.fmtDate(p.updatedAt||p.createdAt))].filter(Boolean).join(' · '),open:()=>this.openPost(p.id)}; });
+        const topics=s.topics.map(t=>({...t,srcBg:t.source==='Search Console'?'#04CC18':'#F5B43C',write:()=>gen(t.topic,t.reason)}));
+        const gen=async(topic,reason)=>{ if(s.genBusy)return; this.setState({genBusy:true,genTopic:topic||'the top topic idea'}); try{ const j=await S.posts.generate(topic,reason); this.setState(x=>({genBusy:false,customTopic:'',bPosts:[j.post].concat(x.bPosts.filter(p=>p.id!==j.post.id))})); this.flash('Draft ready for review'); this.openPost(j.post.id); }catch(e){ this.setState({genBusy:false}); this.fail(e); } };
+        const out={isBlogTab:true,blogList:!E,blogEditing:!!E,postTabs,postRows,noPosts:!postRows.length,postRowCols:vw>=640?'72px minmax(0,1fr) 80px':'72px minmax(0,1fr)',
+          aiOpen:s.aiOpen,toggleAi:()=>this.setState({aiOpen:!s.aiOpen}),topics,topicCols:vw>=1100?'repeat(3,minmax(0,1fr))':vw>=640?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)',
+          topicsBusy:s.topicsBusy,topicsBtn:s.topicsBusy?'Finding ideas…':(s.topics.length?'Refresh topic ideas':'Find topic ideas'),
+          findTopics:async()=>{ this.setState({topicsBusy:true}); try{ const j=await S.posts.topics(); this.setState({topics:j.topics||[],topicsBusy:false}); if(!(j.topics||[]).length) this.flash('No new ideas found. Try typing a topic.'); }catch(e){ this.setState({topicsBusy:false}); this.fail(e); } },
+          genBusy:s.genBusy,genTopic:s.genTopic,customTopic:s.customTopic,setCustomTopic:e=>this.setState({customTopic:e.target.value}),writeCustom:e=>{ e.preventDefault(); const t=s.customTopic.trim(); if(t) gen(t,'Requested by the team'); },
+          newPost:()=>this.setState({ed:{title:'',slug:'',excerpt:'',body:'',category:'Cosmetic Dentistry',tags:[],author:'Dr. Anthony Vocaturo',cover:'',coverAlt:'',coverPos:'50% 50%',seoTitle:'',seoDesc:'',svc:'cosmetic-dentistry',status:'draft',source:'manual'},revs:[],edDirty:false,edSavedAt:null,edMode:'write',aiOpen:false})};
+        if(!E) return out;
+        const st=stOf(E), body=E.body||'', words=body.trim()?body.trim().split(/\s+/).length:0;
+        const toLocal=iso=>{ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4); return z.toISOString().slice(0,16); };
+        const pubAt=E._pubLocal!=null?E._pubLocal:toLocal(E.publishAt), future=pubAt&&new Date(pubAt).getTime()>Date.now()+6e4;
+        const lib=[], seen={}; const P=(window.NJSC&&window.NJSC.pages)||{}; Object.keys(P).forEach(k=>{ const q=P[k]; [[q.hero,q.heroAlt]].concat((q.items||[]).map(i=>[i.img,i.alt||i.title]),(q.photos||[]).map(i=>[i.src,i.alt]),(q.people||[]).map(i=>[i.img,i.name])).forEach(([src,alt])=>{ if(src&&!seen[src]&&!/logo|icon/.test(src)){ seen[src]=1; lib.push({src,alt:alt||''}); } }); });
+        const cats=(s.bCats.length?s.bCats:['Cosmetic Dentistry','Smile Makeovers','Porcelain Veneers','Invisalign','Teeth Whitening','Dental Implants','General Dentistry','Hygiene & Wellness','Dental Technology','Financing']);
+        const svcs=Object.keys(s.bSvcs).length?s.bSvcs:{'cosmetic-dentistry':'Cosmetic Dentistry'};
+        const blocks=(window.NJSC&&window.NJSC.mdBlocks)?window.NJSC.mdBlocks(body):body.split(/\n\s*\n/).map(t=>({t:'p',text:t}));
+        const tlen=(E.seoTitle||'').length, dlen=(E.seoDesc||'').length, del='delpost-'+(E.id||'new');
+        return Object.assign(out,{
+          ed:{...E,statusLabel:st.label,stBg:st.bg,stColor:st.color,isLive:!!E.live,liveUrl:'https://www.njsmilecenter.com/blog/'+(E.slug||''),needsReview:E.source==='ai'&&!E.aiReviewed,topic:(E.topic||'').replace(/\s*\[photo:[^\]]*\]/,''),hasCover:!!E.cover,noCover:!E.cover,tagsText:Array.isArray(E.tags)?E.tags.join(', '):(E.tags||''),pubLocal:pubAt},
+          edCoverBg:E.cover?'url("'+String(E.cover).replace(/"/g,'%22')+'")':'none',
+          edTop:vw<1100?'150px':'90px',edCols:vw>=1100?'minmax(0,1fr) 380px':'minmax(0,1fr)',
+          saveText:s.edSaving?'Saving…':s.edDirty?'Unsaved changes':s.edSavedAt?'Saved '+this.fmtDT(s.edSavedAt):'Not saved yet',saveColor:s.edDirty?'#8A5A00':'#5B645E',
+          backToPosts:()=>{ if(s.edDirty&&!window.confirm('You have unsaved changes. Leave without saving?')) return; this.setState({ed:null,edDirty:false}); this.loadPosts(); },
+          saveDraft:()=>this.savePost(true),
+          publishLabel:future?'Schedule':(E.live?'Update post':'Publish now'),
+          publish:async()=>{ if(!E.coverAlt&&E.cover){ this.flash('Add alt text for the cover image first.'); return; } const p=await this.savePost(true,true); if(!p) return; try{ const at=pubAt?new Date(pubAt).toISOString():''; const j=await S.posts.publish(p.id,at); this.setState(x=>({ed:{...x.ed,...j.post,_pubLocal:undefined},edDirty:false,bPosts:x.bPosts.map(y=>y.id===j.post.id?{...y,...j.post}:y)})); this.flash(j.post.status==='scheduled'?'Scheduled for '+this.fmtDT(j.post.publishAt):'Published. It appears on the site within 5 minutes.'); }catch(e){ this.fail(e); } },
+          unpublish:async()=>{ try{ const j=await S.posts.unpublish(E.id); this.setState(x=>({ed:{...x.ed,...j.post},bPosts:x.bPosts.map(y=>y.id===j.post.id?{...y,...j.post}:y)})); this.flash('Moved back to drafts'); }catch(e){ this.fail(e); } },
+          delPostLabel:s.confirm===del?'Click again to delete':'Delete post',
+          delPost:()=>this.confirm2(del,async()=>{ try{ if(E.id) await S.posts.remove(E.id); this.setState(x=>({ed:null,edDirty:false,bPosts:x.bPosts.filter(y=>y.id!==E.id)})); this.flash('Post deleted'); }catch(e){ this.fail(e); } }),
+          edField:e=>{ const n=e.target.name, v=e.target.value; const patch={[n]:v}; if(n==='title'&&!E.live&&(!E.slug||E.slug===this.slugify(E.title))) patch.slug=this.slugify(v); if(n==='slug') patch.slug=this.slugify(v)||''; this.edSet(patch); },
+          modeTabs:[['write','Write'],['preview','Preview']].map(([k,l])=>({label:l,sel:s.edMode===k?'true':'false',bg:s.edMode===k?'#fff':'transparent',color:'#121513',pick:()=>this.setState({edMode:k})})),
+          isWrite:s.edMode==='write',isPreview:s.edMode==='preview',bodyRef:this.bodyRef,wordCount:words+' words · about '+Math.max(1,Math.round(words/220))+' min read',
+          previewBlocks:blocks.map(b=>({...b,isP:b.t==='p',isH2:b.t==='h2',isH3:b.t==='h3',isUl:b.t==='ul',items:b.items||[]})),
+          fmtH2:()=>this.wrapSel('## ','','Heading',true),fmtH3:()=>this.wrapSel('### ','','Subheading',true),fmtBold:()=>this.wrapSel('**','**','bold text'),fmtItalic:()=>this.wrapSel('*','*','italic text'),
+          fmtLink:()=>{ const u=window.prompt('Link URL (for example /invisalign or https://…)'); if(u) this.wrapSel('[','](' + u + ')','link text'); },fmtList:()=>this.wrapSel('- ','','List item',true),fmtQuote:()=>this.wrapSel('> ','','Quote',true),fmtHr:()=>this.wrapSel('\n\n---\n\n','',''),
+          setPubAt:e=>this.edSet({_pubLocal:e.target.value}),pubHint:future?'Goes live automatically at this time.':(E.live?'Live on the site. Edits appear within 5 minutes of publishing.':'Leave as now to publish immediately, or pick a future time to schedule.'),
+          libOpen:s.libOpen,libBtn:s.libOpen?'Close photo library':(E.cover?'Change photo':'Choose from photo library'),toggleLib:()=>this.setState({libOpen:!s.libOpen}),
+          library:lib.slice(0,60).map(im=>({src:im.src,label:'Use photo: '+(im.alt||'site photo'),border:im.src===E.cover?'#04CC18':'transparent',pick:()=>{ this.edSet({cover:im.src,coverAlt:E.coverAlt||im.alt||'',coverPos:'50% 50%'}); this.setState({libOpen:false}); }})),
+          catOpts:cats.indexOf(E.category)<0&&E.category?[E.category].concat(cats):cats,svcOpts:Object.keys(svcs).map(k=>({v:k,l:svcs[k]})),
+          seoTCount:tlen,seoTColor:tlen>60?'#B42318':tlen>=50?'#0B8600':'#7A847D',seoDCount:dlen,seoDColor:dlen>160?'#B42318':dlen>=140?'#0B8600':'#7A847D',
+          serpTitle:E.seoTitle||((E.title||'Post title')+' | NJ Smile Center'),serpDesc:E.seoDesc||E.excerpt||'Add a meta description to control what Google shows here.',
+          noRevs:!s.revs.length,revRows:s.revs.map(r=>({meta:this.fmtDT(r.at)+' · '+this.memberName(r.by),restore:()=>{ if(window.confirm('Restore this revision? Unsaved changes will be replaced.')) this.edSet({title:r.title,excerpt:r.excerpt,body:r.body}); }}))}); })(),
+      ...(()=>{ if(s.tab!=='analytics') return {isAnalytics:false};
+        const A=s.an, [af,at]=this.anDates(), inR=(iso,f,t)=>{ const d=String(iso).slice(0,10); return d>=f&&d<=t; };
+        const lenD=Math.round((new Date(at)-new Date(af))/864e5)+1, pf=new Date(new Date(af+'T12:00:00')-lenD*864e5).toISOString().slice(0,10), pt=new Date(new Date(af+'T12:00:00')-864e5).toISOString().slice(0,10);
+        const L=recs.filter(r=>inR(r.createdAt,af,at)), LP=recs.filter(r=>inR(r.createdAt,pf,pt));
+        const winR=l=>l.length?Math.round(l.filter(r=>r.status==='Won').length/l.length*100):0;
+        const medH=l=>{ const v=l.filter(r=>r.firstContactedAt).map(r=>(new Date(r.firstContactedAt)-new Date(r.createdAt))/36e5).sort((x,y)=>x-y); return v.length?v[Math.floor(v.length/2)]:null; };
+        const fmtH=h=>h==null?'–':h<1?Math.round(h*60)+'m':h<48?Math.round(h)+'h':Math.round(h/24)+'d';
+        const dl=(c,p,inv)=>{ if(!p&&!c) return ['No change','fa-solid fa-minus','#7A847D']; if(!p) return ['New this period','fa-solid fa-arrow-up','#0B8600']; const pc=Math.round((c-p)/p*100); const good=inv?pc<=0:pc>=0; return [(pc>0?'+':'')+pc+'% vs previous period',pc>0?'fa-solid fa-arrow-up':pc<0?'fa-solid fa-arrow-down':'fa-solid fa-minus',pc===0?'#7A847D':good?'#0B8600':'#B42318']; };
+        const cur=A?A.cur:{}, prev=A?A.prev:{}, mh=medH(L), mhp=medH(LP);
+        const card=(label,value,d)=>({label,value,delta:d[0],dIcon:d[1],dColor:d[2]});
+        const anCards=A?[card('Visitors',(cur.sessions||0).toLocaleString(),dl(cur.sessions||0,prev.sessions||0)),card('Page views',(cur.views||0).toLocaleString(),dl(cur.views||0,prev.views||0)),card('Leads',L.length,dl(L.length,LP.length)),card('Win rate',winR(L)+'%',dl(winR(L),winR(LP))),card('New → Contacted',fmtH(mh),mh==null||mhp==null?['Median first response','fa-solid fa-stopwatch','#7A847D']:dl(mh,mhp,true))]:[];
+        const bars=(list,total,color,fmt)=>{ const mx=Math.max(1,...list.map(x=>x.value)); return list.map(x=>({label:x.label,value:x.value,valueText:fmt?fmt(x):x.value.toLocaleString()+(total?' · '+Math.round(x.value/total*100)+'%':''),pct:Math.max(2,Math.round(x.value/mx*100))+'%',bg:color||'#0E0F0E',hasNote:!!x.note,note:x.note||'',noteColor:x.noteColor||'#7A847D'})); };
+        const count=(l,fn)=>{ const o={}; l.forEach(r=>{ const k=fn(r)||'—'; o[k]=(o[k]||0)+1; }); return Object.keys(o).map(k=>({label:k,value:o[k]})).sort((x,y)=>y.value-x.value).slice(0,8); };
+        const chart=(o)=>Object.assign({span:'auto',isCols:false,isBars:false,empty:false,cols:[],bars:[],csvLabel:'Download '+o.title+' as CSV'},o);
+        const funnel=f=>{ const l=L.filter(r=>r.form===f), lab=this.stageLabels(f), n=[l.length,l.filter(r=>r.status!=='New').length,l.filter(r=>r.status==='Scheduled'||r.status==='Won').length,l.filter(r=>r.status==='Won').length];
+          const list=n.map((v,i)=>({label:lab[i],value:v,note:i?(n[i-1]?Math.round((1-v/n[i-1])*100)+'% drop-off from '+lab[i-1].toLowerCase():''):'',noteColor:'#8A5A00'})); return {list,total:l.length}; };
+        const fc=funnel('contact'), ff=funnel('financing'), sess=cur.sessions||0, conv=sess?((cur.formSubmits||0)/sess*100).toFixed(1):'0.0';
+        const daily=A?A.daily:[], dmx=Math.max(1,...daily.map(x=>x.visitors));
+        const anCharts=!A?[]:[
+          chart({title:'Visitors by day',sub:(cur.sessions||0).toLocaleString()+' visitors · '+(cur.views||0).toLocaleString()+' page views',span:wide?'span 2':'auto',isCols:daily.some(x=>x.visitors),empty:!daily.some(x=>x.visitors),aria:'Visitors per day',startLabel:daily.length?new Date(daily[0].date+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'}):'',endLabel:daily.length?new Date(daily[daily.length-1].date+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'}):'',cols:daily.map((x,i)=>({h:Math.max(3,Math.round(x.visitors/dmx*196))+'px',bg:i===daily.length-1?'#04CC18':'#0E0F0E',title:x.date+': '+x.visitors+' visitors, '+x.views+' views'})),csv:()=>this.csvDl('visitors-by-day',[['date','visitors','page_views']].concat(daily.map(x=>[x.date,x.visitors,x.views])))}),
+          chart({title:'Top pages',sub:'By page views',isBars:A.pages.length>0,empty:!A.pages.length,bars:bars(A.pages,cur.views),csv:()=>this.csvDl('top-pages',[['page','views']].concat(A.pages.map(x=>[x.label,x.value])))}),
+          chart({title:'Referrers & UTM sources',sub:'Visitors by where they came from',isBars:A.sources.length>0,empty:!A.sources.length,bars:bars(A.sources,sess,'#0B8600'),csv:()=>this.csvDl('sources',[['source','visitors']].concat(A.sources.map(x=>[x.label,x.value])))}),
+          chart({title:'Devices',sub:'Visitors by screen size',isBars:A.devices.length>0,empty:!A.devices.length,bars:bars(A.devices.map(x=>({...x,label:x.label.charAt(0).toUpperCase()+x.label.slice(1)})),sess,'#5B3FD1'),csv:()=>this.csvDl('devices',[['device','visitors']].concat(A.devices.map(x=>[x.label,x.value])))}),
+          chart({title:'Form conversion',sub:conv+'% of visitors submitted a form',isBars:true,bars:bars([{label:'Visitors',value:sess},{label:'Started a form',value:cur.formStarts||0},{label:'Submitted a form',value:cur.formSubmits||0}],0,'#04CC18'),csv:()=>this.csvDl('form-conversion',[['step','count'],['visitors',sess],['form_starts',cur.formStarts||0],['form_submits',cur.formSubmits||0]])}),
+          chart({title:'Calls & clicks',sub:'Taps on phone and email links, and links to other sites',isBars:true,bars:bars([{label:'Phone taps',value:cur.calls||0},{label:'Email taps',value:cur.emails||0},{label:'Outbound clicks',value:cur.outbound||0}],0,'#1D4ED8'),csv:()=>this.csvDl('calls-clicks',[['action','count'],['phone',cur.calls||0],['email',cur.emails||0],['outbound',cur.outbound||0]])}),
+          chart({title:'Leads by source',sub:L.length+' leads in this range',isBars:L.length>0,empty:!L.length,bars:bars(count(L,r=>this.srcOf(r)),L.length,'#0B8600'),csv:()=>this.csvDl('leads-by-source',[['source','leads']].concat(count(L,r=>this.srcOf(r)).map(x=>[x.label,x.value])))}),
+          chart({title:'Leads by landing page',sub:'The first page each lead visited',isBars:L.length>0,empty:!L.length,bars:bars(count(L,r=>r.landing||r.page),L.length),csv:()=>this.csvDl('leads-by-landing',[['landing_page','leads']].concat(count(L,r=>r.landing||r.page).map(x=>[x.label,x.value])))}),
+          chart({title:'Contact form funnel',sub:fc.total+' inquiries · '+(fc.total?Math.round(fc.list[3].value/fc.total*100):0)+'% became patients',isBars:fc.total>0,empty:!fc.total,bars:bars(fc.list,0,'#04CC18',x=>String(x.value)),csv:()=>this.csvDl('funnel-contact',[['stage','reached']].concat(fc.list.map(x=>[x.label,x.value])))}),
+          chart({title:'Financing funnel',sub:ff.total+' inquiries · '+(ff.total?Math.round(ff.list[3].value/ff.total*100):0)+'% approved',isBars:ff.total>0,empty:!ff.total,bars:bars(ff.list,0,'#5B3FD1',x=>String(x.value)),csv:()=>this.csvDl('funnel-financing',[['stage','reached']].concat(ff.list.map(x=>[x.label,x.value])))}),
+          chart({title:'Countries',sub:'Visitors by country',isBars:A.countries.length>0,empty:!A.countries.length,bars:bars(A.countries.map(x=>({...x,label:x.label==='--'?'Unknown':x.label})),sess,'#4A524C'),csv:()=>this.csvDl('countries',[['country','visitors']].concat(A.countries.map(x=>[x.label,x.value])))})];
+        const ck=s.anCheck; let bt='',bx='';
+        if(!(S&&S.isDemo())&&ck){ if(ck.fetchError){ bt='Analytics collection isn’t running'; bx='The /api/collect function didn’t respond. Make sure the functions folder sits at the GitHub repo root next to index.html, then redeploy in Cloudflare Pages.'; }
+          else if(!ck.configured){ bt='Analytics isn’t configured in Cloudflare'; bx='Add '+[!ck.hasUrl?'APPS_SCRIPT_URL':'',!ck.hasSecret?'COLLECT_SECRET':''].filter(Boolean).join(' and ')+' under Cloudflare Pages → Settings → Variables and Secrets (Production and Preview), then redeploy once.'; }
+          else if(ck.upstream==='secret-mismatch'){ bt='Analytics secret doesn’t match'; bx='COLLECT_SECRET in Cloudflare must exactly match the COLLECT_SECRET script property in Apps Script (Project Settings → Script properties). After changing Cloudflare, redeploy.'; }
+          else if(ck.upstream==='unreachable'){ bt='Cloudflare can’t reach Apps Script'; bx='Check that APPS_SCRIPT_URL is the Web app URL ending in /exec, the deployment is set to Anyone, and the latest Code.gs is deployed as a new version.'; } }
+        const lbl={'7d':'Last 7 days','30d':'Last 30 days','90d':'Last 90 days',month:'This month',lastmonth:'Last month',year:'This year',custom:'Custom range'}[s.anRange];
+        return {isAnalytics:true,anRange:s.anRange,anFrom:s.anFrom||af,anTo:s.anTo||at,anCustom:s.anRange==='custom',
+          anRangeOpts:[['7d','Last 7 days'],['30d','Last 30 days'],['90d','Last 90 days'],['month','This month'],['lastmonth','Last month'],['year','This year'],['custom','Custom range']].map(([v,l])=>({v,l})),
+          setAnRange:e=>{ const v=e.target.value; this.setState({anRange:v},()=>this.loadAnalytics()); }, setAnFrom:e=>{ const v=e.target.value; this.setState({anFrom:v},()=>this.loadAnalytics()); }, setAnTo:e=>{ const v=e.target.value; this.setState({anTo:v},()=>this.loadAnalytics()); },
+          anRangeLabel:lbl+': '+new Date(af+'T12:00').toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})+' – '+new Date(at+'T12:00').toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})+', compared with the previous '+lenD+' days',
+          anHasBanner:!!bt,anBannerTitle:bt,anBannerText:bx,anLoading:s.anLoading&&!A,anReady:!!A,anCards,anCharts,
+          anCardCols:vw>=1100?'repeat(5,minmax(0,1fr))':vw>=640?'repeat(3,minmax(0,1fr))':'repeat(2,minmax(0,1fr))',anChartCols:wide?'repeat(3,minmax(0,1fr))':vw>=640?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)'}; })(),
+      detailOpen:!!R, closeDetail:()=>{ this.setState({openId:null}); if(/#r=/.test(location.hash)) history.replaceState(null,'',location.pathname); },
+      drawerInset:mob?'0':'12px', drawerW:mob?'100%':'min(580px,calc(100% - 24px))', drawerRadius:mob?'0':'28px', d,
+      tagDraft:s.tagDraft, setTagDraft:e=>this.setState({tagDraft:e.target.value}), dTask:s.dTask, setDTask:e=>this.setState({dTask:e.target.value}), dTaskDue:s.dTaskDue, setDTaskDue:e=>this.setState({dTaskDue:e.target.value}), noteDraft:s.noteDraft, setNoteDraft:e=>this.setState({noteDraft:e.target.value})
+    };
+  }
+}
+</script>
+</body>
+</html>

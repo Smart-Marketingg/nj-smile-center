@@ -25,3 +25,11 @@ Every push to `main` redeploys the site automatically.
 - **Contact form:** the form only simulates sending until it's connected. Set `FORM_CONFIG.endpoint` in `index.html` to your Google Apps Script web-app URL. The script itself is in "Form Integration.md".
 - **Bitebot:** the widget loads automatically on the live domain, using location ID `CaW3LaWC4bEWueyZY8Sw`.
 - `_headers` sets long-term caching for the assets folder. If you replace an image, give it a new file name so visitors don't get the cached old version.
+
+## Pages
+The homepage is `index.html`. Each subpage is its own file, for example `cosmetic-dentistry.html`, which Cloudflare serves at `/cosmetic-dentistry`. All pages share `site-data.js` (page copy and media) and the same header and footer.
+
+The patient testimonial videos are hosted locally in `assets/testi/` (about 14 MB each, under the 25 MB limit).
+
+## Forms + CRM
+The setup guide for connecting forms, the CRM at `/admin`, analytics and AI blog drafts is in the separate `crm-setup` folder (SETUP-GUIDE.md), together with the Google Apps Script backend. Keep that folder out of this public repo.
