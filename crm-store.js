@@ -111,7 +111,7 @@
         var at=p.at?new Date(p.at):new Date(); pp.publishAt=at.toISOString(); pp.status=at.getTime()>Date.now()+6e4?'scheduled':'published'; pp.updatedAt=now(); if(pp.source==='ai') pp.aiReviewed=D.me.email; var o4=clone(pp); o4.live=live(pp); return {ok:true,post:o4}; }
       case 'postUnpublish': { var pu=D.posts.filter(function(x){return x.id===p.id;})[0]; pu.status='draft'; pu.updatedAt=now(); var o5=clone(pu); o5.live=false; return {ok:true,post:o5}; }
       case 'postRevisions': return {ok:true,revisions:clone(D.revs.filter(function(x){return x.postId===p.id;}).slice(0,20))};
-      case 'topicsSuggest': return {ok:true,topics:demoTopics()};
+      case 'topicsSuggest': return {ok:true,topics:demoTopics(),gscStatus:'Preview: connected to sc-domain:njsmilecenter.com with sample search data.',gscOk:true};
       case 'postGenerate': return new Promise(function(res){ setTimeout(function(){ res(demoCall('postSave',{post:JSON.stringify(demoDraft(p.topic||demoTopics()[0].topic)),revision:'1'})); },1800); });
       case 'signOutEveryone': case 'logout': return {ok:true};
     }
