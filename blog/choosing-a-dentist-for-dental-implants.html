@@ -64,7 +64,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NCKM9LGH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div id="nj-curtain" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .4s cubic-bezier(.2,.7,.2,1)"><img src="assets/logo-mark-green.png" alt="" width="56" height="56" style="width:56px;height:56px;object-fit:contain"></div>
+<div id="nj-curtain" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .4s cubic-bezier(.2,.7,.2,1)"><img src="assets/logo-mark-green-168.png" alt="" width="56" height="56" style="width:56px;height:56px;object-fit:contain"></div>
 <script>(function(){var c=document.getElementById('nj-curtain');if(!c)return;var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(red)c.style.transition='none';
 function hide(){if(c.getAttribute('data-h'))return;c.setAttribute('data-h','1');c.style.transition=red?'none':'opacity .4s cubic-bezier(.2,.7,.2,1)';c.style.opacity='0';c.style.pointerEvents='none';}
 function vis(){var ims=document.querySelectorAll('main img, header img');for(var i=0;i<ims.length;i++){var im=ims[i],r=im.getBoundingClientRect();if(r.width&&r.top<innerHeight&&r.bottom>0&&!im.complete)return false;}return true;}
@@ -1786,7 +1786,14 @@ class Component extends DCLogic {
     this.mountTechVideo();
     this.startTesti();
     this.popT=setTimeout(()=>{ try{ if(sessionStorage.getItem('njsc_np_seen'))return; sessionStorage.setItem('njsc_np_seen','1'); }catch(e){} if(!this.state.modal)this.setState({modal:'popup'}); },2500);
-    try{ if(!document.querySelector('script[data-location-id="CaW3LaWC4bEWueyZY8Sw"]')){ const s=document.createElement('script'); s.src='https://smile.bitebot.io/widget.js'; s.async=true; s.setAttribute('data-location-id','CaW3LaWC4bEWueyZY8Sw'); document.body.appendChild(s);} }catch(e){}
+    try{
+      // Bitebot pulls a ~11 MB promo video (twice). Load it on the first scroll/tap/mouse/key, or after 8 s.
+      const ev=['scroll','pointerdown','pointermove','keydown','touchstart','wheel'];
+      const load=()=>{ if(window.__njscBB)return; window.__njscBB=1; ev.forEach(n=>removeEventListener(n,load,true));
+        if(document.querySelector('script[data-location-id="CaW3LaWC4bEWueyZY8Sw"]'))return;
+        const s=document.createElement('script'); s.src='https://smile.bitebot.io/widget.js'; s.async=true; s.setAttribute('data-location-id','CaW3LaWC4bEWueyZY8Sw'); document.body.appendChild(s); };
+      ev.forEach(n=>addEventListener(n,load,{once:true,passive:true,capture:true})); setTimeout(load,8000);
+    }catch(e){}
   }
   setupMotion(){
     const all=Array.from(document.querySelectorAll('[data-reveal]'));
@@ -1829,13 +1836,15 @@ class Component extends DCLogic {
     v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true; v.autoplay=true; v.preload='auto';
     v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-label',t.tab+' video');
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer';
-    v.src=t.video;
     v.addEventListener('play',()=>this.setState({techPlaying:true}));
     v.addEventListener('pause',()=>this.setState({techPlaying:false}));
     v.addEventListener('click',()=>this.toggleTech());
     box.appendChild(v); this.techVid=v;
     this.setState({techMuted:true});
-    const pr=v.play(); pr&&pr.catch&&pr.catch(()=>this.setState({techPlaying:false}));
+    // Download the video only when the section is near the viewport.
+    const go=()=>{ v.src=t.video; const pr=v.play(); pr&&pr.catch&&pr.catch(()=>this.setState({techPlaying:false})); };
+    if(this.techSeen||!window.IntersectionObserver){ go(); }
+    else { const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); this.techSeen=true; if(v.isConnected)go(); } },{rootMargin:'400px'}); io.observe(box); }
   }
   toggleTech(){ const v=this.techVid; if(!v)return; if(v.paused){ const pr=v.play(); pr&&pr.catch&&pr.catch(()=>{}); } else v.pause(); }
   startTesti(){
