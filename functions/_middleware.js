@@ -18,40 +18,9 @@ async function getJSON(ctx, qs) {
 }
 function headers(res) { const h = new Headers(res.headers); h.set('Content-Type', 'text/html; charset=utf-8'); h.set('Cache-Control', 'public, max-age=60'); h.delete('Content-Length'); return h; }
 
-// Crawlers that read raw HTML and don't run JavaScript. They get the pre-rendered copy from
-// tools/prerender.py (#njsc-ssr) without the client-side <x-dc> template and its {{ }} placeholders.
-// Googlebot renders JavaScript, so it gets the same page as visitors.
-const NO_JS_BOTS = /bingbot|msnbot|bingpreview|adidxbot|duckduckbot|yandex|baiduspider|applebot|gptbot|chatgpt-user|oai-searchbot|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|ccbot|amazonbot|bytespider|meta-externalagent|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|cohere-ai|youbot|diffbot|google-extended/i;
-
-async function forBots(request, res) {
-  const ua = request.headers.get('User-Agent') || '';
-  const type = res.headers.get('Content-Type') || '';
-  if (!NO_JS_BOTS.test(ua) || !res.ok || type.indexOf('text/html') < 0) return res;
-  let html = await res.text();
-  if (html.indexOf('id="njsc-ssr"') >= 0) {
-    const a = html.indexOf('<x-dc>'), b = html.lastIndexOf('</x-dc>');
-    if (a >= 0 && b > a) html = html.slice(0, a) + html.slice(b + 7);
-    html = html.replace(/<script type="text\/x-dc" data-dc-script>[\s\S]*?<\/script>/, '')
-      .replace('<style>.njsc-js #njsc-ssr{display:none}</style>', '');
-  }
-  const h = new Headers(res.headers); h.delete('Content-Length'); h.append('Vary', 'User-Agent');
-  return new Response(html, { status: res.status, headers: h });
-}
-
 export async function onRequest(ctx) {
-  const res = await route(ctx);
-  return forBots(ctx.request, res);
-}
-
-async function route(ctx) {
   const { request, env, next } = ctx;
-  const u = new URL(request.url);
-  // One canonical host: https://www.njsmilecenter.com
-  if (u.hostname === 'njsmilecenter.com') {
-    u.hostname = 'www.njsmilecenter.com'; u.protocol = 'https:';
-    return Response.redirect(u.toString(), 301);
-  }
-  const path = u.pathname.replace(/\/+$/, '');
+  const path = new URL(request.url).pathname.replace(/\/+$/, '');
   if (request.method !== 'GET' || !/^\/blog(\/[a-z0-9-]+)?$/.test(path)) return next();
   const slug = path.split('/')[2] || '';
   if (!env.APPS_SCRIPT_URL || slug === '_post') return next();
