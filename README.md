@@ -31,5 +31,22 @@ The homepage is `index.html`. Each subpage is its own file, for example `cosmeti
 
 The patient testimonial videos are hosted locally in `assets/testi/` (about 14 MB each, under the 25 MB limit).
 
+## SEO: pre-rendered copy for crawlers (re-run after copy changes)
+Pages render in the browser from the `<x-dc>` template and `site-data.js`. Google renders that fine, but Bing and AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others) mostly read the raw HTML, which only has the template with `{{ }}` placeholders. So each page also carries a plain-HTML copy of its rendered content, between `<!--njsc-ssr:start-->` and `<!--njsc-ssr:end-->`:
+- Visitors never see it: it's hidden as soon as JavaScript runs.
+- `functions/_middleware.js` removes the `<x-dc>` template for known non-JS crawlers, so they only get the clean copy. Googlebot and visitors get the normal page.
+
+**After you change page copy in `site-data.js` or a page template, refresh the copy:**
+```
+python3 tools/prerender.py            # all pages
+python3 tools/prerender.py faq team   # only some pages
+```
+This needs Python 3 and Google Chrome. Each page should print its real H1.
+
+Other SEO pieces:
+- `404.html`: real 404 page. Without it, Cloudflare Pages served the homepage with a 200 for unknown URLs (a soft 404).
+- `llms.txt`: practice summary for AI assistants.
+- `functions/_middleware.js`: 301s `njsmilecenter.com` to `https://www.njsmilecenter.com`.
+
 ## Forms + CRM
 The setup guide for connecting forms, the CRM at `/admin`, analytics and AI blog drafts is in the separate `crm-setup` folder (SETUP-GUIDE.md), together with the Google Apps Script backend. Keep that folder out of this public repo.
