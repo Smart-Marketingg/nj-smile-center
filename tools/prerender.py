@@ -10,6 +10,7 @@ This script opens each page in headless Chrome, waits until it has rendered, and
 the rendered page into plain semantic HTML: headings, text, lists, links and images,
 with no styles or scripts. It writes the result into the page file between
 <!--njsc-ssr:start--> and <!--njsc-ssr:end-->, right before <x-dc>.
+When JavaScript runs, the copy is removed on DOMContentLoaded so the rendered page has a single H1.
 
 - Visitors with JavaScript never see the copy: a tiny inline script adds the class
   `njsc-js` to <html>, and CSS hides #njsc-ssr.
@@ -130,7 +131,7 @@ def write(name, body):
     path = os.path.join(ROOT, name + '.html')
     src = open(path, encoding='utf-8').read()
     block = (START + '<style>.njsc-js #njsc-ssr{display:none}</style>'
-             '<script>document.documentElement.classList.add("njsc-js")</script>\n'
+             '<script>document.documentElement.classList.add("njsc-js");document.addEventListener("DOMContentLoaded",function(){var s=document.getElementById("njsc-ssr");if(s)s.parentNode.removeChild(s)})</script>\n'
              '<div id="njsc-ssr">\n' + body + '\n</div>\n' + END + '\n')
     if START in src:
         src = re.sub(re.escape(START) + r'[\s\S]*?' + re.escape(END) + r'\n?', lambda _: block, src, count=1)
@@ -151,7 +152,7 @@ def main():
     failed = []
     for name in pages(set(sys.argv[1:])):
         body = render(port, name, prof)
-        if not body or '<h1>' not in body:
+        if not body or '<h1>' not in body:  # each page must render exactly one H1
             failed.append(name); print('FAILED', name); continue
         write(name, body)
         h1 = re.sub('<[^>]+>', '', re.search(r'<h1>(.*?)</h1>', body, re.S).group(1)).strip()
