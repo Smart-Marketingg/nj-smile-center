@@ -74,7 +74,15 @@ async function route(ctx) {
     return res;
   }
   const p = data.post, url = new URL('/blog/' + p.slug, request.url).origin.replace(/^https?:\/\/[^/]+/, 'https://www.njsmilecenter.com') + '/blog/' + p.slug;
-  const shell = await env.ASSETS.fetch(new URL('/blog/_post', request.url));
+  // No-JS crawlers need a pre-rendered copy (#njsc-ssr). The _post shell has none, so use the post's own
+  // pre-rendered file when there is one; otherwise build a plain copy from the CRM post below.
+  const bot = NO_JS_BOTS.test(request.headers.get('User-Agent') || '');
+  let shell = null, hasSsr = false;
+  if (bot) {
+    const own = await env.ASSETS.fetch(new URL('/blog/' + p.slug.replace(/[^a-z0-9-]/g, ''), request.url));
+    if (own.ok) { const t = await own.text(); if (t.indexOf('id="njsc-ssr"') >= 0) { shell = new Response(t, own); hasSsr = true; } }
+  }
+  if (!shell) shell = await env.ASSETS.fetch(new URL('/blog/_post', request.url));
   if (!shell.ok) return next();
   const title = p.seoTitle || (p.title + ' | NJ Smile Center');
   const desc = p.seoDesc || p.excerpt || '';
@@ -97,5 +105,36 @@ async function route(ctx) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + safe(JSON.stringify(ld)) + '</script>')
     .replace(/window\.NJSC_PAGE="blog\/_post";/, 'window.NJSC_PAGE="blog/' + p.slug.replace(/[^a-z0-9-]/g, '') + '";')
     .replace('</head>', listTag + '<script>window.NJSC_DYNAMIC_POST=' + safe(JSON.stringify(p)) + ';</script></head>');
+  if (bot && !hasSsr) html = html.replace(/<body[^>]*>/, m => m + postSsr(p));
   return new Response(html, { status: 200, headers: headers(shell) });
+}
+
+// Plain crawler copy of a CRM post: header links, title, intro, body (simple markdown), footer contact.
+function inline(s) {
+  return esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => '<a href="' + u.replace(/"/g, '&quot;') + '">' + t + '</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+function mdHtml(body) {
+  const out = []; let list = false, para = null;
+  const close = () => { if (para) { out.push('<p>' + inline(para) + '</p>'); para = null; } if (list) { out.push('</ul>'); list = false; } };
+  String(body || '').replace(/\r/g, '').split('\n').forEach(raw => {
+    const l = raw.trim();
+    if (!l || /^(-{3,}|\*{3,})$/.test(l)) return close();
+    let m;
+    if ((m = l.match(/^(#{1,3})\s+(.*)/))) { close(); const h = m[1].length === 3 ? 'h3' : 'h2'; out.push('<' + h + '>' + inline(m[2]) + '</' + h + '>'); }
+    else if ((m = l.match(/^(?:[-*]|\d+[.)])\s+(.*)/))) { if (para) { out.push('<p>' + inline(para) + '</p>'); para = null; } if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(m[1]) + '</li>'); }
+    else { if (list) { out.push('</ul>'); list = false; } para = para ? para + ' ' + l.replace(/^>\s?/, '') : l.replace(/^>\s?/, ''); }
+  });
+  close();
+  return out.join('\n');
+}
+function postSsr(p) {
+  const img = p.cover ? '<img src="/' + esc(String(p.cover).replace(/^\//, '')) + '" alt="' + esc(p.coverAlt || p.title) + '">' : '';
+  return '<div id="njsc-ssr"><header><a href="/"><img src="/assets/img/logo-white.png" alt="NJ Smile Center — Dr. Anthony J. Vocaturo"></a>'
+    + '<nav><a href="/about">About</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></nav></header>'
+    + '<main><article><nav><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li>' + esc(p.title) + '</li></ol></nav>'
+    + '<h1>' + esc(p.title) + '</h1>' + (p.excerpt ? '<p>' + esc(p.excerpt) + '</p>' : '') + img
+    + '<p>By <a href="/dr-anthony-vocaturo">' + esc(p.author || 'Dr. Anthony Vocaturo') + '</a></p>'
+    + mdHtml(p.body) + '<p><a href="/contact">Book an appointment</a></p></article></main>'
+    + '<footer><address>NJ Smile Center · 317 Route 34, Suite 203, Colts Neck, NJ 07722 · <a href="tel:+17326772777">732-677-2777</a></address></footer></div>';
 }
