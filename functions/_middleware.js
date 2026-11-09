@@ -21,9 +21,7 @@ function headers(res) { const h = new Headers(res.headers); h.set('Content-Type'
 // Crawlers that read raw HTML and don't run JavaScript. They get the pre-rendered copy from
 // tools/prerender.py (#njsc-ssr) without the client-side <x-dc> template and its {{ }} placeholders.
 // Googlebot renders JavaScript, so it gets the same page as visitors.
-// The last group is SEO audit crawlers: Semrush Site Audit (SiteAuditBot), Ahrefs Site Audit, Screaming Frog,
-// Moz, SE Ranking, Sitebulb, Seobility, DataForSEO.
-const NO_JS_BOTS = /bingbot|msnbot|bingpreview|adidxbot|duckduckbot|yandex|baiduspider|applebot|gptbot|chatgpt-user|oai-searchbot|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|ccbot|amazonbot|bytespider|meta-externalagent|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|cohere-ai|youbot|diffbot|google-extended|siteauditbot|ahrefssiteaudit|screaming frog|rogerbot|seranking|sitebulb|seobility|dataforseobot/i;
+const NO_JS_BOTS = /bingbot|msnbot|bingpreview|adidxbot|duckduckbot|yandex|baiduspider|applebot|gptbot|chatgpt-user|oai-searchbot|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|ccbot|amazonbot|bytespider|meta-externalagent|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|cohere-ai|youbot|diffbot|google-extended/i;
 
 async function forBots(request, res) {
   const ua = request.headers.get('User-Agent') || '';
