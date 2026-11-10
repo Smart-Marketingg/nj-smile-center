@@ -50,3 +50,12 @@ Other SEO pieces:
 
 ## Forms + CRM
 The setup guide for connecting forms, the CRM at `/admin`, analytics and AI blog drafts is in the separate `crm-setup` folder (SETUP-GUIDE.md), together with the Google Apps Script backend. Keep that folder out of this public repo.
+
+## Deploy guard (SEO files)
+
+Cloudflare Pages runs `bash tools/seo-guard.sh` as the build command before every deploy.
+If a push brings back an older copy of `functions/_middleware.js`, `index.html`'s pre-rendered
+crawler copy, `404.html`, `llms.txt` or `tools/prerender.py`, the build fails and the live site
+stays on the last good deploy. The build log lists what is missing. Fix: pull the latest `main`,
+restore those files from `main` (in GitHub Desktop, right-click the file and choose "Discard changes"),
+then push again.
