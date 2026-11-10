@@ -1667,9 +1667,9 @@ html,body{overflow-x:clip}
 </sc-if>
 
 <sc-if value="{{ popupOpen }}" hint-placeholder-val="{{ false }}">
-  <div onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:95;background:rgba(8,9,8,0.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto">
-    <div ref="{{ popupRef }}" role="dialog" aria-modal="true" aria-labelledby="np-h" style="position:relative;width:100%;max-width:1180px;background:#FFFFFF;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:{{ popCols }};box-shadow:0 60px 120px -40px rgba(0,0,0,0.7)">
-      <div style="position:relative;min-height:260px;background:#0E0F0E">
+  <div onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:95;background:rgba(8,9,8,0.6);display:flex;align-items:{{ popAlign }};justify-content:center;padding:{{ popPad }};overflow:hidden;overscroll-behavior:contain;contain:layout paint">
+    <div ref="{{ popupRef }}" role="dialog" aria-modal="true" aria-labelledby="np-h" style="position:relative;width:100%;max-width:1180px;max-height:{{ popMaxH }};overflow-y:auto;overscroll-behavior:contain;background:#FFFFFF;border-radius:{{ popRadius }};display:grid;grid-template-columns:{{ popCols }};box-shadow:0 60px 120px -40px rgba(0,0,0,0.7)">
+      <div style="position:relative;min-height:260px;background:#0E0F0E;display:{{ popImgDisp }}">
         <img loading="lazy" decoding="async" src="assets/media/new-patient-popup.avif" alt="Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%">
         <span style="position:absolute;left:18px;top:18px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty">NEW PATIENT SPECIAL</span>
       </div>
@@ -1918,7 +1918,7 @@ class Component extends DCLogic {
     setTimeout(()=>this.setupMotion(),50);
     this.mountTechVideo();
     this.startTesti();
-    this.popT=setTimeout(()=>{ try{ if(sessionStorage.getItem('njsc_np_seen'))return; sessionStorage.setItem('njsc_np_seen','1'); }catch(e){} if(!this.state.modal)this.setState({modal:'popup'}); },2500);
+    (()=>{const show=()=>{try{if(sessionStorage.getItem("njsc_np_seen"))return;sessionStorage.setItem("njsc_np_seen","1")}catch(e){}this.state.modal||this.setState({modal:"popup"})};const go=()=>{if(window.innerWidth<768){const t0=Date.now();const on=()=>{if(window.scrollY>window.innerHeight*0.6&&Date.now()-t0>8000){removeEventListener("scroll",on);show()}};addEventListener("scroll",on,{passive:true})}else this.popT=setTimeout(show,4000)};"complete"===document.readyState?go():addEventListener("load",go,{once:true})})();
     try{
       // Bitebot pulls a ~11 MB promo video (twice). Load it on the first scroll/tap/mouse/key, or after 8 s.
       const ev=['scroll','pointerdown','pointermove','keydown','touchstart','wheel'];
@@ -1996,7 +1996,7 @@ class Component extends DCLogic {
     if(ps.mega!==s.mega&&s.mega&&!this.reduced){ const mp=this.megaRef.current; mp&&mp.animate([{opacity:0,transform:'translateX(-50%) translateY(-10px)'},{opacity:1,transform:'translateX(-50%) translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'}); }
     if(ps.modal!==s.modal&&s.modal==='menu'&&!this.reduced){ setTimeout(()=>{ const r=this.menuRef.current; if(!r)return; r.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'}); r.querySelectorAll('[data-mstag]').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:480,delay:60+i*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})); },0); }
     if(s.toast&&ps.toast!==s.toast&&!this.reduced){ setTimeout(()=>{ const t=this.toastRef.current; t&&t.animate([{opacity:0,transform:'translateY(16px) scale(.98)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'}); },0); }
-    if(ps.modal!==s.modal){ document.body.style.overflow=s.modal?'hidden':''; const r=this.popupRef.current; if(s.modal==='popup'&&r&&!this.reduced)r.animate([{opacity:0,transform:'translateY(30px) scale(.96)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
+    if(ps.modal!==s.modal){ document.documentElement.style.overflow=s.modal&&s.modal!=='popup'?'hidden':''; const r=this.popupRef.current; if(s.modal==='popup'&&r&&!this.reduced)r.animate([{opacity:0,transform:'translateY(30px) scale(.96)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'}); }
   }
   componentWillUnmount(){window.removeEventListener('resize',this.onR);window.removeEventListener('scroll',this.onS);window.removeEventListener('pointermove',this.onM);window.removeEventListener('pointerup',this.onU);document.removeEventListener('keydown',this.onK);document.removeEventListener('mousedown',this.onDoc);this.io&&this.io.disconnect();clearInterval(this.tT);clearTimeout(this.popT);clearTimeout(this.toastT);document.body.style.overflow='';}
   setBa(x){const el=this.baRef.current; if(!el)return; const r=el.getBoundingClientRect(); this.setState({ba:Math.max(0,Math.min(100,(x-r.left)/r.width*100))});}
@@ -2065,7 +2065,7 @@ class Component extends DCLogic {
       resetForm:()=>this.setState({status:'idle',f:{...EMPTY},err:{}}),
       mobileOpen:s.modal==='menu', mobileLinks:NAVL, openMenu:()=>this.setState({modal:'menu',mOpen:null,mega:null}),
       popupOpen:s.modal==='popup', closeModal:()=>this.setState({modal:null}), backdropClose:e=>{ if(e.target===e.currentTarget)this.setState({modal:null}); },
-      popCols:vw>=768?'minmax(0,0.85fr) minmax(0,1.4fr)':'minmax(0,1fr)',
+      popAlign:vw<768?'flex-end':'center', popPad:vw<768?'0':'16px', popImgDisp:vw<768?'none':'block', popRadius:vw<768?'24px 24px 0 0':'32px', popMaxH:vw<768?'78vh':'calc(100vh - 32px)', popCols:vw>=768?'minmax(0,0.85fr) minmax(0,1.4fr)':'minmax(0,1fr)',
       year:new Date().getFullYear()
     };
   }
