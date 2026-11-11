@@ -58,7 +58,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script defer src="/vendor/react-dom.production.min.js"></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
 <script>(function(){var done={};function pf(a){try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||done[u.pathname])return;done[u.pathname]=1;var l=document.createElement("link");l.rel="prefetch";l.href=u.pathname;document.head.appendChild(l);}catch(e){}}document.addEventListener("pointerover",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)pf(a);},{passive:true});document.addEventListener("touchstart",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)pf(a);},{passive:true});})();</script>
-<script defer src="/support.js"></script>
+<script defer src="/support.js?v=2"></script>
 </head>
 <body>
 <a href="#main" class="nj-skip">Skip to main content</a>
@@ -145,7 +145,7 @@ html,body{overflow-x:clip}
         </sc-for>
       </ul>
       <figure style="margin:0;position:relative;border-radius:22px;overflow:hidden;min-height:260px;background:#0E0F0E">
-        <img src="{{ mega.img }}" alt="{{ mega.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ mega.pos }}">
+        <img dc-src="{{ mega.img }}" alt="{{ mega.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ mega.pos }}">
         <figcaption style="position:absolute;left:12px;right:12px;bottom:12px;background:#FFFFFF;border-radius:16px;padding:14px 16px;font:600 14px/1.4 'Figtree',sans-serif;color:#121513;box-shadow:0 16px 30px -14px rgba(0,0,0,0.6);text-wrap:pretty">{{ mega.cap }}</figcaption>
       </figure>
     </div>
@@ -155,7 +155,7 @@ html,body{overflow-x:clip}
 <main id="main">
 <section id="top" aria-labelledby="page-h" style="padding:12px;background:#FFFFFF">
   <div style="position:relative;border-radius:32px;overflow:hidden;min-height:{{ heroMinH }};display:flex;align-items:flex-end;background:#0E0F0E">
-    <img src="{{ pg.hero }}" srcSet="{{ pg.heroSrcset }}" sizes="100vw" alt="{{ pg.heroAlt }}" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ pg.heroPos }}">
+    <img dc-src="{{ pg.hero }}" dc-srcSet="{{ pg.heroSrcset }}" sizes="100vw" alt="{{ pg.heroAlt }}" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ pg.heroPos }}">
     <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,8,0.92) 0%,rgba(8,9,8,0.74) 40%,rgba(8,9,8,0.25) 72%,rgba(8,9,8,0.12) 100%)"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,8,0.6) 0%,rgba(8,9,8,0) 24%,rgba(8,9,8,0) 58%,rgba(8,9,8,0.78) 100%)"></div>
     <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);box-sizing:border-box;padding-top:170px;padding-bottom:clamp(40px,5vw,72px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:36px">
@@ -322,8 +322,8 @@ html,body{overflow-x:clip}
           </sc-if>
           <article id="{{ it.id }}" data-chapter="{{ it.idx }}" style="display:grid;grid-template-columns:{{ artCols }};gap:clamp(24px,3vw,40px);align-items:start;padding:clamp(32px,4vw,44px) 0;border-top:1px solid {{ it.rule }};scroll-margin-top:{{ chapMargin }}">
             <div data-reveal="" style="min-width:0">
-              <sc-if value="{{ it.hasImg }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E7ECE8;border-radius:24px;padding:8px;box-shadow:0 24px 50px -32px rgba(10,20,12,0.45)"><div style="border-radius:18px;overflow:hidden;aspect-ratio:4/3.4;background:#EEF2EF"><img src="{{ it.img }}" alt="{{ it.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ it.pos }};display:block"></div></div></sc-if>
-              <sc-if value="{{ it.hasVideo }}" hint-placeholder-val="{{ false }}"><div style="max-width:340px;background:#0E0F0E;border-radius:24px;padding:8px;box-shadow:0 30px 60px -32px rgba(0,0,0,0.7)"><div style="position:relative"><video controls="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-label="{{ it.title }} video" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000"><source src="{{ it.video }}" type="video/mp4"></source></video><sc-if value="{{ it.showPlay }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ playCenter }}" data-src="{{ it.video }}" aria-label="Play video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:999px;border:0;background:#04CC18;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(4,204,24,0.25), 0 20px 40px -12px rgba(0,0,0,0.7);transition:transform .2s ease" style-hover="transform:translate(-50%,-50%) scale(1.08)"><span aria-hidden="true" style="width:0;height:0;margin-left:6px;border-left:22px solid #0A0B0A;border-top:14px solid transparent;border-bottom:14px solid transparent"></span></button></sc-if></div></div></sc-if>
+              <sc-if value="{{ it.hasImg }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E7ECE8;border-radius:24px;padding:8px;box-shadow:0 24px 50px -32px rgba(10,20,12,0.45)"><div style="border-radius:18px;overflow:hidden;aspect-ratio:4/3.4;background:#EEF2EF"><img dc-src="{{ it.img }}" alt="{{ it.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ it.pos }};display:block"></div></div></sc-if>
+              <sc-if value="{{ it.hasVideo }}" hint-placeholder-val="{{ false }}"><div style="max-width:340px;background:#0E0F0E;border-radius:24px;padding:8px;box-shadow:0 30px 60px -32px rgba(0,0,0,0.7)"><div style="position:relative"><video controls="{{ true }}" playsInline="{{ true }}" preload="metadata" aria-label="{{ it.title }} video" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000"><source dc-src="{{ it.video }}" type="video/mp4"></source></video><sc-if value="{{ it.showPlay }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ playCenter }}" data-src="{{ it.video }}" aria-label="Play video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:999px;border:0;background:#04CC18;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(4,204,24,0.25), 0 20px 40px -12px rgba(0,0,0,0.7);transition:transform .2s ease" style-hover="transform:translate(-50%,-50%) scale(1.08)"><span aria-hidden="true" style="width:0;height:0;margin-left:6px;border-left:22px solid #0A0B0A;border-top:14px solid transparent;border-bottom:14px solid transparent"></span></button></sc-if></div></div></sc-if>
             </div>
             <div style="min-width:0">
               <p data-reveal="" style="margin:0 0 12px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty;color:#0B8600">{{ it.kick }}</p>
@@ -367,7 +367,7 @@ html,body{overflow-x:clip}
     </div>
     <div style="position:relative;padding:0 0 40px 40px">
       <div aria-hidden="true" data-float="" style="position:absolute;left:0;top:10%;width:60%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.2) 0%,rgba(4,204,24,0) 70%)"></div>
-      <div data-reveal="" style="position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.8;background:#E7ECE8;box-shadow:0 50px 90px -40px rgba(10,20,12,0.5)"><img src="{{ bioMain.src }}" alt="{{ bioMain.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ bioMainPos }};display:block"></div>
+      <div data-reveal="" style="position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.8;background:#E7ECE8;box-shadow:0 50px 90px -40px rgba(10,20,12,0.5)"><img dc-src="{{ bioMain.src }}" alt="{{ bioMain.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ bioMainPos }};display:block"></div>
       <div data-reveal="" data-delay="200" data-float="" style="position:absolute;left:0;bottom:0;background:#0E0F0E;border-radius:22px;padding:18px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,0.6);max-width:280px">
         <p style="margin:0 0 6px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18">CREDENTIALS</p>
         <p style="margin:0;font:600 16px/1.4 'Outfit',sans-serif;color:#fff">{{ pg.name }}, {{ pg.creds }}</p>
@@ -385,14 +385,14 @@ html,body{overflow-x:clip}
       <sc-for list="{{ bioBlock.paras }}" as="pp" hint-placeholder-count="3"><p style="margin:0;font:400 16px/1.75 'Figtree',sans-serif;color:rgba(255,255,255,0.85);text-wrap:pretty">{{ pp }}</p></sc-for>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px">
-      <sc-for list="{{ bioSide }}" as="ph" hint-placeholder-count="1"><div style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:10px"><div style="border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#000"><img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div></div></sc-for>
+      <sc-for list="{{ bioSide }}" as="ph" hint-placeholder-count="1"><div style="background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:10px"><div style="border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#000"><img dc-src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div></div></sc-for>
     </div>
   </div>
 </div></div></section>
 <sc-if value="{{ hasAwards }}" hint-placeholder-val="{{ false }}">
 <section aria-label="Accreditations" style="background:#FFFFFF"><div style="max-width:1320px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);box-sizing:border-box;padding-top:clamp(64px,7vw,104px)">
   <p data-reveal="" style="margin:0 0 22px;text-align:center;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty;color:#5B645E">RECOGNIZED &amp; ACCREDITED</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px"><sc-for list="{{ pg.awards }}" as="aw" hint-placeholder-count="4"><div data-reveal="" style="display:flex;align-items:center;justify-content:center;height:150px;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;box-shadow:0 16px 40px -26px rgba(10,20,12,0.3);border-radius:24px;transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)"><img src="{{ aw.src }}" alt="{{ aw.alt }}" loading="lazy" style="height:96px;width:auto;max-width:80%;object-fit:contain"></div></sc-for></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px"><sc-for list="{{ pg.awards }}" as="aw" hint-placeholder-count="4"><div data-reveal="" style="display:flex;align-items:center;justify-content:center;height:150px;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:20px;box-shadow:0 16px 40px -26px rgba(10,20,12,0.3);border-radius:24px;transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px)"><img dc-src="{{ aw.src }}" alt="{{ aw.alt }}" loading="lazy" style="height:96px;width:auto;max-width:80%;object-fit:contain"></div></sc-for></div>
 </div></section>
 </sc-if>
 </sc-if>
@@ -403,7 +403,7 @@ html,body{overflow-x:clip}
       <div><p data-reveal="" style="margin:0 0 20px;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;text-wrap:pretty;color:#0B8600">OFFICE TOUR</p><h2 id="tour-h" data-reveal="" data-delay="80" style="margin:0;font:600 clamp(36px,4.4vw,64px)/1.05 'Outfit',sans-serif;letter-spacing:-0.025em;text-wrap:balance;text-transform:capitalize;color:#121513">Step inside our Colts Neck office</h2></div>
       <a data-reveal="" href="{{ pg.tour }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:1.5px solid #121513;color:#121513;padding:16px 22px;border-radius:999px;font:700 15px/1 'Figtree',sans-serif;transition:background .2s ease, color .2s ease;text-transform:capitalize" style-hover="background:#121513;color:#fff">Open full-screen tour ↗</a>
     </div>
-    <div data-reveal="" style="background:#0E0F0E;border-radius:32px;padding:12px;box-shadow:0 50px 90px -44px rgba(10,20,12,0.6)"><div style="position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#1C1E1C"><iframe title="NJ Smile Center 3D office tour" src="{{ pg.tour }}" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowFullScreen="" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div>
+    <div data-reveal="" style="background:#0E0F0E;border-radius:32px;padding:12px;box-shadow:0 50px 90px -44px rgba(10,20,12,0.6)"><div style="position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#1C1E1C"><iframe title="NJ Smile Center 3D office tour" dc-src="{{ pg.tour }}" loading="lazy" allow="fullscreen; xr-spatial-tracking" allowFullScreen="" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div>
   </div>
 </section>
 
@@ -458,7 +458,7 @@ html,body{overflow-x:clip}
   <div style="max-width:1320px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);box-sizing:border-box;padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(64px,7vw,104px)">
     <sc-for list="{{ blogFeatured }}" as="c" hint-placeholder-count="1">
       <a data-reveal="" href="{{ c.href }}" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:28px;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45);display:grid;grid-template-columns:{{ featCols }};gap:clamp(20px,3vw,40px);align-items:center;padding:10px;margin-bottom:16px;color:#121513;transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-4px);color:#121513">
-        <span style="display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:#EEF2EF"><img src="{{ c.img }}" alt="{{ c.alt }}" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};display:block"></span>
+        <span style="display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:#EEF2EF"><img dc-src="{{ c.img }}" alt="{{ c.alt }}" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};display:block"></span>
         <span style="display:flex;flex-direction:column;gap:16px;padding:clamp(8px,2vw,24px) clamp(14px,2vw,28px) clamp(18px,2vw,28px)">
           <span style="font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;color:#0B8600">LATEST POST</span><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:600 13px/1.3 'Figtree',sans-serif;color:#5B645E"><span style="padding:7px 11px;border-radius:999px;background:#E6F9E8;color:#0B8600;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;font-size:11px">{{ c.catCaps }}</span><span>{{ c.date }}</span><span aria-hidden="true">·</span><span>{{ c.read }}</span></span>
           <span style="font:600 clamp(28px,3vw,40px)/1.1 'Outfit',sans-serif;letter-spacing:-0.02em;color:#121513;text-wrap:balance;text-transform:capitalize">{{ c.title }}</span>
@@ -469,7 +469,7 @@ html,body{overflow-x:clip}
     </sc-for>
     <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:{{ blogCols }};gap:16px">
       <sc-for list="{{ blogRest }}" as="c" hint-placeholder-count="3"><li data-reveal="" style="display:flex"><a href="{{ c.href }}" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:28px;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45);display:flex;flex-direction:column;height:100%;padding:10px;color:#121513;transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 40px 70px -34px rgba(10,20,12,0.5);color:#121513">
-          <span style="display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#EEF2EF"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};display:block"></span>
+          <span style="display:block;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#EEF2EF"><img dc-src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};display:block"></span>
           <span style="display:flex;flex-direction:column;gap:12px;flex:1;padding:20px 14px 14px"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:600 13px/1.3 'Figtree',sans-serif;color:#5B645E"><span style="padding:7px 11px;border-radius:999px;background:#E6F9E8;color:#0B8600;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em;font-size:11px">{{ c.catCaps }}</span><span>{{ c.date }}</span><span aria-hidden="true">·</span><span>{{ c.read }}</span></span>
             <span style="font:600 22px/1.2 'Outfit',sans-serif;letter-spacing:-0.01em;color:#121513;text-wrap:balance;text-transform:capitalize">{{ c.title }}</span>
             <span style="font:400 15px/1.6 'Figtree',sans-serif;color:#4A524C;text-wrap:pretty">{{ c.excerpt }}</span>
@@ -756,7 +756,7 @@ html,body{overflow-x:clip}
           <sc-if value="{{ m.isPerson }}" hint-placeholder-val="{{ true }}">
           <div style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:24px;box-shadow:0 20px 44px -28px rgba(10,20,12,0.35);transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease;padding:10px;width:100%;box-sizing:border-box;display:flex;flex-direction:column" style-hover="transform:translateY(-6px);box-shadow:0 34px 60px -28px rgba(10,20,12,0.45)">
             <div style="position:relative;aspect-ratio:4/4.6;border-radius:18px;overflow:hidden;background:#EEF2EF">
-              <sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ m.img }}" alt="{{ m.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ m.pos }}"></sc-if>
+              <sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}"><img dc-src="{{ m.img }}" alt="{{ m.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ m.pos }}"></sc-if>
               <sc-if value="{{ m.noImg }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0E0F0E"><span aria-hidden="true" style="font:600 96px/1 'Outfit',sans-serif;color:#04CC18;text-transform:capitalize;text-wrap:pretty">{{ m.initial }}</span></div></sc-if>
             </div>
             <div style="padding:16px 10px 10px"><p style="margin:0 0 4px;font:600 19px/1.2 'Outfit',sans-serif;color:#121513;text-transform:capitalize;text-wrap:balance">{{ m.name }}</p><p style="margin:0;font:500 14px/1.4 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">{{ m.role }}</p></div>
@@ -821,7 +821,7 @@ html,body{overflow-x:clip}
         <li data-reveal="" style="display:flex;order:{{ m.order }}">
           <div style="background:#FFFFFF;border:1px solid {{ m.cardBorder }};outline:{{ m.cardOutline }};outline-offset:-1px;border-radius:28px;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45);padding:10px;display:flex;flex-direction:column;width:100%;transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease" style-hover="transform:translateY(-6px);box-shadow:0 40px 70px -34px rgba(10,20,12,0.5)">
             <div style="position:relative;aspect-ratio:4/4.6;border-radius:18px;overflow:hidden;background:#0E0F0E">
-              <sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ m.img }}" alt="{{ m.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ m.pos }};display:block"></sc-if>
+              <sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}"><img dc-src="{{ m.img }}" alt="{{ m.alt }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:{{ m.pos }};display:block"></sc-if>
               <sc-if value="{{ m.noImg }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="font:600 96px/1 'Outfit',sans-serif;color:#04CC18">{{ m.initial }}</span></div></sc-if>
             </div>
             <div style="padding:16px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1">
@@ -837,7 +837,7 @@ html,body{overflow-x:clip}
         <li id="team-bio-panel" style="grid-column:1 / -1;order:{{ panelOrder }};scroll-margin-top:110px">
           <div ref="{{ panelRef }}" role="region" aria-labelledby="team-bio-h" style="position:relative;display:grid;grid-template-columns:{{ panelCols }};gap:clamp(20px,3vw,40px);align-items:start;background:#0E0F0E;border-radius:28px;padding:clamp(14px,1.6vw,20px);box-shadow:0 40px 80px -40px rgba(0,0,0,0.8)">
             <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-height:420px;background:#1C1E1C">
-              <sc-if value="{{ pp.hasImg }}" hint-placeholder-val="{{ true }}"><img loading="lazy" decoding="async" src="{{ pp.img }}" alt="{{ pp.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ pp.pos }};display:block"></sc-if>
+              <sc-if value="{{ pp.hasImg }}" hint-placeholder-val="{{ true }}"><img loading="lazy" decoding="async" dc-src="{{ pp.img }}" alt="{{ pp.name }}" style="width:100%;height:100%;object-fit:cover;object-position:{{ pp.pos }};display:block"></sc-if>
               <sc-if value="{{ pp.noImg }}" hint-placeholder-val="{{ false }}"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="font:600 96px/1 'Outfit',sans-serif;color:#04CC18">{{ pp.initial }}</span></div></sc-if>
             </div>
             <div style="padding:clamp(4px,1.4vw,18px) clamp(4px,1.6vw,24px) clamp(8px,1.4vw,18px) 0;min-width:0">
@@ -863,7 +863,7 @@ html,body{overflow-x:clip}
   <div style="max-width:1320px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);box-sizing:border-box;padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(56px,6vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
     <sc-for list="{{ hubCards }}" as="hc" hint-placeholder-count="3">
       <a data-reveal="" href="{{ hc.href }}" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:28px;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45);padding:10px;display:flex;flex-direction:column;color:#121513;transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-6px);color:#121513">
-        <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EEF2EF"><img src="{{ hc.img }}" alt="{{ hc.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ hc.pos }};display:block"></div>
+        <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EEF2EF"><img dc-src="{{ hc.img }}" alt="{{ hc.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ hc.pos }};display:block"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 14px 14px">
           <span><span style="display:block;margin-bottom:6px;font:600 24px/1.15 'Outfit',sans-serif;color:#121513;text-transform:capitalize">{{ hc.title }}</span><span style="display:block;font:400 15px/1.5 'Figtree',sans-serif;color:#5B645E;text-wrap:pretty">{{ hc.desc }}</span></span>
           <span aria-hidden="true" style="flex:none;width:48px;height:48px;border-radius:999px;background:#04CC18;color:#0A0B0A;display:flex;align-items:center;justify-content:center;font:600 20px/1 'Figtree',sans-serif">→</span>
@@ -888,13 +888,13 @@ html,body{overflow-x:clip}
       <div data-reveal="" style="display:grid;grid-template-columns:{{ pairCols }};gap:16px">
         <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,0.9)">
           <div style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#000">
-            <img loading="lazy" decoding="async" ref="{{ baBeforeRef }}" src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <img loading="lazy" decoding="async" ref="{{ baBeforeRef }}" dc-src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
             <span style="position:absolute;top:14px;left:14px;padding:10px 14px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">BEFORE</span>
           </div>
         </figure>
         <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(4,204,24,0.35);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(4,204,24,0.35)">
           <div style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#000">
-            <img loading="lazy" decoding="async" ref="{{ baAfterRef }}" src="{{ cur.after }}" alt="{{ cur.afterAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <img loading="lazy" decoding="async" ref="{{ baAfterRef }}" dc-src="{{ cur.after }}" alt="{{ cur.afterAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
             <span style="position:absolute;top:14px;left:14px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">AFTER</span>
           </div>
         </figure>
@@ -903,7 +903,7 @@ html,body{overflow-x:clip}
         <div style="display:flex;align-items:center;gap:14px;flex:1 1 {{ workRowBasis }};min-width:0">
           <div role="tablist" aria-label="Choose a smile" style="flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,{{ thumbMax }}));gap:{{ thumbGap }}">
             <sc-for list="{{ cases }}" as="c" hint-placeholder-count="5">
-              <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="padding:0;aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:2px solid {{ c.border }};opacity:{{ c.op }};background:#000;cursor:pointer;transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)"><img loading="lazy" decoding="async" src="{{ c.after }}" alt="Smile result after treatment at NJ Smile Center" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+              <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="padding:0;aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:2px solid {{ c.border }};opacity:{{ c.op }};background:#000;cursor:pointer;transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)"><img loading="lazy" decoding="async" dc-src="{{ c.after }}" alt="Smile result after treatment at NJ Smile Center" style="width:100%;height:100%;object-fit:cover;display:block"></button>
             </sc-for>
           </div>
         </div>
@@ -929,8 +929,8 @@ html,body{overflow-x:clip}
         <li data-reveal="">
           <figure style="margin:0;background:#FFFFFF;border:1px solid #E7ECE8;border-radius:28px;padding:10px;box-shadow:0 24px 50px -32px rgba(10,20,12,0.45);transition:transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s ease" style-hover="transform:translateY(-4px);border-color:#04CC18">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <div style="position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#000"><img src="{{ pr.before }}" alt="Smile {{ pr.n }} before treatment" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:10px;left:10px;padding:8px 11px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">BEFORE</span></div>
-              <div style="position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#000"><img src="{{ pr.after }}" alt="Smile {{ pr.n }} after treatment" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:10px;left:10px;padding:8px 11px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">AFTER</span></div>
+              <div style="position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#000"><img dc-src="{{ pr.before }}" alt="Smile {{ pr.n }} before treatment" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:10px;left:10px;padding:8px 11px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">BEFORE</span></div>
+              <div style="position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#000"><img dc-src="{{ pr.after }}" alt="Smile {{ pr.n }} after treatment" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:10px;left:10px;padding:8px 11px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">AFTER</span></div>
             </div>
             <figcaption style="display:flex;justify-content:space-between;align-items:center;padding:14px 8px 6px;font:600 16px/1.2 'Outfit',sans-serif;color:#121513"><span>{{ pr.label }}</span></figcaption>
           </figure>
@@ -956,13 +956,13 @@ html,body{overflow-x:clip}
       <div data-reveal="" style="display:grid;grid-template-columns:{{ pairCols }};gap:16px">
         <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,0.9)">
           <div style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#000">
-            <img loading="lazy" decoding="async" ref="{{ baBeforeRef }}" src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <img loading="lazy" decoding="async" ref="{{ baBeforeRef }}" dc-src="{{ cur.before }}" alt="{{ cur.beforeAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
             <span style="position:absolute;top:14px;left:14px;padding:10px 14px;border-radius:999px;background:#0E0F0E;color:#fff;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">BEFORE</span>
           </div>
         </figure>
         <figure style="margin:0;background:#1C1E1C;border:1px solid rgba(4,204,24,0.35);border-radius:28px;padding:12px;box-shadow:0 40px 80px -40px rgba(4,204,24,0.35)">
           <div style="position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#000">
-            <img loading="lazy" decoding="async" ref="{{ baAfterRef }}" src="{{ cur.after }}" alt="{{ cur.afterAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            <img loading="lazy" decoding="async" ref="{{ baAfterRef }}" dc-src="{{ cur.after }}" alt="{{ cur.afterAlt }}" style="width:100%;height:100%;object-fit:cover;display:block">
             <span style="position:absolute;top:14px;left:14px;padding:10px 14px;border-radius:999px;background:#04CC18;color:#0A0B0A;font:700 12px/1 'Figtree',sans-serif;letter-spacing:.12em">AFTER</span>
           </div>
         </figure>
@@ -971,7 +971,7 @@ html,body{overflow-x:clip}
         <div style="display:flex;align-items:center;gap:14px;flex:1 1 {{ workRowBasis }};min-width:0">
           <div role="tablist" aria-label="Choose a smile" style="flex:1;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,{{ thumbMax }}));gap:{{ thumbGap }}">
             <sc-for list="{{ cases }}" as="c" hint-placeholder-count="5">
-              <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="padding:0;aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:2px solid {{ c.border }};opacity:{{ c.op }};background:#000;cursor:pointer;transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)"><img loading="lazy" decoding="async" src="{{ c.after }}" alt="Smile result after treatment at NJ Smile Center" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+              <button type="button" role="tab" aria-selected="{{ c.sel }}" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="padding:0;aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:2px solid {{ c.border }};opacity:{{ c.op }};background:#000;cursor:pointer;transition:opacity .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s ease" style-hover="opacity:1;transform:translateY(-3px)"><img loading="lazy" decoding="async" dc-src="{{ c.after }}" alt="Smile result after treatment at NJ Smile Center" style="width:100%;height:100%;object-fit:cover;display:block"></button>
             </sc-for>
           </div>
         </div>
@@ -1008,7 +1008,7 @@ html,body{overflow-x:clip}
   <div style="max-width:1320px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);box-sizing:border-box;padding-top:clamp(64px,7vw,104px);padding-bottom:clamp(56px,6vw,96px)">
     <div style="columns:{{ gridCols }};column-gap:14px">
       <sc-for list="{{ gridThumbs }}" as="t" hint-placeholder-count="8">
-        <button type="button" onClick="{{ t.open }}" aria-label="{{ t.label }}" style="display:block;width:100%;margin:0 0 14px;padding:8px;border:1px solid #E7ECE8;border-radius:22px;background:#fff;cursor:zoom-in;break-inside:avoid;box-shadow:0 24px 48px -32px rgba(10,20,12,0.5);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-4px)"><img src="{{ t.src }}" alt="{{ t.alt }}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:15px"></button>
+        <button type="button" onClick="{{ t.open }}" aria-label="{{ t.label }}" style="display:block;width:100%;margin:0 0 14px;padding:8px;border:1px solid #E7ECE8;border-radius:22px;background:#fff;cursor:zoom-in;break-inside:avoid;box-shadow:0 24px 48px -32px rgba(10,20,12,0.5);transition:transform .25s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-4px)"><img dc-src="{{ t.src }}" alt="{{ t.alt }}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:15px"></button>
       </sc-for>
     </div>
   </div>
@@ -1038,7 +1038,7 @@ html,body{overflow-x:clip}
     <h2 data-reveal="" style="margin:0 0 28px;font:600 clamp(32px,3.4vw,48px)/1.08 'Outfit',sans-serif;letter-spacing:-0.025em;color:#121513;text-wrap:balance;text-transform:capitalize">Hear it from our patients</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
       <sc-for list="{{ videos }}" as="v" hint-placeholder-count="4">
-        <div data-reveal="" style="background:#0E0F0E;border-radius:26px;padding:8px;box-shadow:0 30px 60px -36px rgba(0,0,0,0.8)"><div style="position:relative"><video controls="{{ true }}" playsInline="{{ true }}" preload="none" poster="{{ v.poster }}" aria-label="{{ v.label }}" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:19px;background:#000"><source src="{{ v.src }}" type="video/mp4"></source></video><sc-if value="{{ v.showPlay }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ playCenter }}" data-src="{{ v.src }}" aria-label="Play video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:999px;border:0;background:#04CC18;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(4,204,24,0.25), 0 20px 40px -12px rgba(0,0,0,0.7);transition:transform .2s ease" style-hover="transform:translate(-50%,-50%) scale(1.08)"><span aria-hidden="true" style="width:0;height:0;margin-left:6px;border-left:22px solid #0A0B0A;border-top:14px solid transparent;border-bottom:14px solid transparent"></span></button></sc-if></div><sc-if value="{{ v.hasLabel }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 10px 8px"><p style="margin:0 0 4px;font:600 17px/1.2 'Outfit',sans-serif;color:#fff">{{ v.name }}</p><p style="margin:0;font:700 12px/1.3 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-transform:uppercase">{{ v.sub }}</p></div></sc-if></div>
+        <div data-reveal="" style="background:#0E0F0E;border-radius:26px;padding:8px;box-shadow:0 30px 60px -36px rgba(0,0,0,0.8)"><div style="position:relative"><video controls="{{ true }}" playsInline="{{ true }}" preload="none" dc-poster="{{ v.poster }}" aria-label="{{ v.label }}" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:19px;background:#000"><source dc-src="{{ v.src }}" type="video/mp4"></source></video><sc-if value="{{ v.showPlay }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ playCenter }}" data-src="{{ v.src }}" aria-label="Play video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:999px;border:0;background:#04CC18;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(4,204,24,0.25), 0 20px 40px -12px rgba(0,0,0,0.7);transition:transform .2s ease" style-hover="transform:translate(-50%,-50%) scale(1.08)"><span aria-hidden="true" style="width:0;height:0;margin-left:6px;border-left:22px solid #0A0B0A;border-top:14px solid transparent;border-bottom:14px solid transparent"></span></button></sc-if></div><sc-if value="{{ v.hasLabel }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 10px 8px"><p style="margin:0 0 4px;font:600 17px/1.2 'Outfit',sans-serif;color:#fff">{{ v.name }}</p><p style="margin:0;font:700 12px/1.3 'Figtree',sans-serif;letter-spacing:.12em;color:#04CC18;text-transform:uppercase">{{ v.sub }}</p></div></sc-if></div>
       </sc-for>
     </div>
   </div>
@@ -1091,8 +1091,8 @@ html,body{overflow-x:clip}
 <section id="faq" aria-labelledby="faq-h" style="background:#FFFFFF;scroll-margin-top:90px">
   <div style="max-width:1320px;margin:0 auto;padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px);box-sizing:border-box;padding-top:clamp(64px,7vw,112px);padding-bottom:clamp(56px,6vw,96px);display:grid;grid-template-columns:{{ faqCols }};gap:clamp(28px,4vw,64px);align-items:start">
     <aside style="order:{{ faqAsideOrder }};position:{{ faqSticky }};top:110px;display:flex;flex-direction:column;gap:16px">
-      <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:28px;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45);padding:10px"><sc-if value="{{ faqWide }}" hint-placeholder-val="{{ true }}"><div style="border-radius:20px;overflow:hidden;aspect-ratio:4/4.4;background:#EEF2EF"><img src="{{ pg.photo }}" alt="Dr. Anthony J. Vocaturo" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block"></div></sc-if>
-        <div style="padding:{{ faqCardPad }};display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px"><sc-if value="{{ faqNarrow }}" hint-placeholder-val="{{ false }}"><img src="{{ pg.photo }}" alt="Dr. Anthony J. Vocaturo" loading="lazy" style="flex:none;width:72px;height:72px;border-radius:18px;object-fit:cover;object-position:50% 20%"></sc-if><div style="flex:1 1 200px;min-width:0"><p style="margin:0 0 4px;font:600 20px/1.2 'Outfit',sans-serif;color:#121513">Dr. Anthony J. Vocaturo</p><p style="margin:0 0 16px;font:500 14px/1.4 'Figtree',sans-serif;color:#5B645E">DDS, AAACD, FACE, FAGD, FIADFE</p></div><a href="{{ drHref }}" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #121513;color:#121513;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize" style-hover="background:#121513;color:#fff">Read his full bio <span aria-hidden="true">→</span></a></div>
+      <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7ECE8;border-radius:28px;box-shadow:0 30px 60px -36px rgba(10,20,12,0.45);padding:10px"><sc-if value="{{ faqWide }}" hint-placeholder-val="{{ true }}"><div style="border-radius:20px;overflow:hidden;aspect-ratio:4/4.4;background:#EEF2EF"><img dc-src="{{ pg.photo }}" alt="Dr. Anthony J. Vocaturo" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block"></div></sc-if>
+        <div style="padding:{{ faqCardPad }};display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px"><sc-if value="{{ faqNarrow }}" hint-placeholder-val="{{ false }}"><img dc-src="{{ pg.photo }}" alt="Dr. Anthony J. Vocaturo" loading="lazy" style="flex:none;width:72px;height:72px;border-radius:18px;object-fit:cover;object-position:50% 20%"></sc-if><div style="flex:1 1 200px;min-width:0"><p style="margin:0 0 4px;font:600 20px/1.2 'Outfit',sans-serif;color:#121513">Dr. Anthony J. Vocaturo</p><p style="margin:0 0 16px;font:500 14px/1.4 'Figtree',sans-serif;color:#5B645E">DDS, AAACD, FACE, FAGD, FIADFE</p></div><a href="{{ drHref }}" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #121513;color:#121513;font:700 14px/1 'Figtree',sans-serif;text-transform:capitalize" style-hover="background:#121513;color:#fff">Read his full bio <span aria-hidden="true">→</span></a></div>
       </div>
       <div data-reveal="" data-delay="80" style="position:relative;border-radius:28px;background:#0E0F0E;padding:clamp(22px,2.4vw,30px);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,0.8)">
         <div aria-hidden="true" style="position:absolute;right:-25%;top:-45%;width:75%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,rgba(4,204,24,0.22) 0%,rgba(4,204,24,0) 65%)"></div>
@@ -1431,7 +1431,7 @@ html,body{overflow-x:clip}
   <div onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:95;background:rgba(8,9,8,0.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto">
     <div role="dialog" aria-modal="true" aria-labelledby="bio-h" style="position:relative;width:100%;max-width:880px;max-height:calc(100vh - 32px);overflow-y:auto;background:#FFFFFF;border-radius:32px;display:grid;grid-template-columns:{{ bioModalCols }};align-items:start;box-shadow:0 60px 120px -40px rgba(0,0,0,0.7)">
       <div style="position:relative;min-height:280px;max-height:{{ bioImgMax }};aspect-ratio:{{ bioImgRatio }};align-self:start;position:{{ bioImgSticky }};top:0;background:#0E0F0E;overflow:hidden">
-        <sc-if value="{{ bioP.hasImg }}" hint-placeholder-val="{{ true }}"><img loading="lazy" decoding="async" src="{{ bioP.img }}" alt="{{ bioP.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ bioP.pos }}"></sc-if>
+        <sc-if value="{{ bioP.hasImg }}" hint-placeholder-val="{{ true }}"><img loading="lazy" decoding="async" dc-src="{{ bioP.img }}" alt="{{ bioP.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ bioP.pos }}"></sc-if>
         <sc-if value="{{ bioP.noImg }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span aria-hidden="true" style="font:600 120px/1 'Outfit',sans-serif;color:#04CC18">{{ bioP.initial }}</span></div></sc-if>
       </div>
       <div style="padding:clamp(28px,4vw,48px)">
@@ -1447,7 +1447,7 @@ html,body{overflow-x:clip}
 <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
   <div onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:95;background:rgba(8,9,8,0.88);display:flex;align-items:center;justify-content:center;padding:16px">
     <div role="dialog" aria-modal="true" aria-label="Image viewer" style="position:relative;width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:16px">
-      <img loading="lazy" decoding="async" src="{{ lb.src }}" alt="{{ lb.alt }}" style="max-width:100%;max-height:calc(100vh - 140px);border-radius:20px;object-fit:contain;background:#000">
+      <img loading="lazy" decoding="async" dc-src="{{ lb.src }}" alt="{{ lb.alt }}" style="max-width:100%;max-height:calc(100vh - 140px);border-radius:20px;object-fit:contain;background:#000">
       <div style="display:flex;align-items:center;gap:14px">
         <button type="button" onClick="{{ lbPrev }}" aria-label="Previous image" style="width:52px;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:#fff;cursor:pointer;font:600 20px/1 'Figtree',sans-serif">←</button>
         <span style="min-width:72px;text-align:center;font:600 14px/1 'Figtree',sans-serif;color:#fff">{{ lbCounter }}</span>
