@@ -20,6 +20,11 @@ need "$MW" "function postSsr" "crawler copy of CRM blog posts"
 need "$MW" "u.hostname === 'njsmilecenter.com'" "njsmilecenter.com -> www redirect"
 need index.html 'id="njsc-ssr"' "pre-rendered homepage from tools/prerender.py"
 need robots.txt "Sitemap:" "sitemap link in robots.txt"
+# Pages hide template image URLs as dc-src so browsers don't request "{{ ... }}".
+# support.js must turn them back into src, or every image disappears.
+if grep -lq 'dc-src="{{' *.html 2>/dev/null; then
+  need support.js 'dc-(src|srcset|poster)=' "support.js must restore dc-src image attributes"
+fi
 for f in 404.html llms.txt sitemap.xml tools/prerender.py; do
   [ -f "$f" ] || { echo "SEO GUARD: $f is missing"; fail=1; }
 done
