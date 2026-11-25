@@ -1,0 +1,1644 @@
+{
+ "_about": "SEO lock. Cloudflare refuses to deploy if the site no longer matches this file. Do not edit by hand: run \"node tools/seo-guard.mjs update\" after an intended SEO change and commit the result. See SEO-GUARD.md.",
+ "custom": {
+  "siteDir": ".",
+  "ignore": [],
+  "mustContain": [
+   {
+    "file": "functions/_middleware.js",
+    "text": "siteauditbot",
+    "why": "Semrush Site Audit gets the pre-rendered page"
+   },
+   {
+    "file": "functions/_middleware.js",
+    "text": "screaming frog",
+    "why": "SEO audit crawlers get the pre-rendered page"
+   },
+   {
+    "file": "functions/_middleware.js",
+    "text": "bingbot",
+    "why": "Bing gets the pre-rendered page"
+   },
+   {
+    "file": "functions/_middleware.js",
+    "text": "function postSsr",
+    "why": "crawler copy of CRM blog posts"
+   },
+   {
+    "file": "functions/_middleware.js",
+    "text": "u.hostname === 'njsmilecenter.com'",
+    "why": "njsmilecenter.com -> www redirect"
+   }
+  ],
+  "mustExist": [
+   "tools/prerender.py"
+  ]
+ },
+ "pages": {
+  "404.html": {
+   "lang": "en",
+   "title": "Page Not Found | NJ Smile Center",
+   "description": "This page could not be found. Visit NJ Smile Center in Colts Neck, NJ, or call 732-677-2777.",
+   "robots": "noindex, follow",
+   "canonical": "",
+   "og": {},
+   "verify": {},
+   "schema": [],
+   "tags": [
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [],
+   "preloads": [],
+   "h1": 1,
+   "scripts": [],
+   "alts": {
+    "/assets/img/logo-white.png": "NJ Smile Center — Dr. Anthony J. Vocaturo"
+   }
+  },
+  "about.html": {
+   "lang": "en",
+   "title": "About NJ Smile Center | Dental Practice in Colts Neck, NJ",
+   "description": "Learn about NJ Smile Center in Colts Neck, NJ: an AACD-accredited cosmetic dentist, advanced technology and a team committed to a comfortable dental experience.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/about",
+   "og": {
+    "og:title": "About NJ Smile Center | Dental Practice in Colts Neck, NJ",
+    "og:description": "Learn about NJ Smile Center in Colts Neck, NJ: an AACD-accredited cosmetic dentist, advanced technology and a team committed to a comfortable dental experience.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-operatory-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+AboutPage+BreadcrumbList",
+     "hash": "2fc911e02fb3"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-operatory-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/office-operatory-nj-smile-center.webp": "Reception area inside NJ Smile Center in Colts Neck",
+    "assets/opt/team-arteaga-nj-smile-center.webp": "Andrea Arteaga, Dental Assistant",
+    "assets/opt/team-chris-nj-smile-center.webp": "Dr. Christopher Garofalo, DDS",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/team-jost-nj-smile-center.webp": "Melanie Jost, Registered Dental Hygienist",
+    "assets/opt/team-serra-nj-smile-center.webp": "Jacquelyn Serra, Office Manager",
+    "assets/opt/team-strivelli-nj-smile-center.webp": "Chelsea Strivelli, Registered Dental Hygienist",
+    "assets/opt/team-vocaturo-jr-nj-smile-center.webp": "Dr. Anthony Vocaturo Jr., DMD, MBS"
+   }
+  },
+  "admin.html": {
+   "lang": "",
+   "title": "NJ Smile Center CRM",
+   "description": "",
+   "robots": "noindex, nofollow",
+   "canonical": "",
+   "og": {},
+   "verify": {},
+   "schema": [],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [],
+   "preloads": [],
+   "h1": 9,
+   "scripts": [],
+   "alts": {
+    "assets/logo-mark-green-168.png": "NJ Smile Center CRM"
+   }
+  },
+  "before-after.html": {
+   "lang": "en",
+   "title": "Before &amp; After Smile Makeovers | NJ Smile Center, Colts Neck",
+   "description": "View before and after photos of veneers, smile makeovers and cosmetic dentistry completed by Dr. Anthony J. Vocaturo at NJ Smile Center in Colts Neck, NJ.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/before-after",
+   "og": {
+    "og:title": "Before &amp; After Smile Makeovers | NJ Smile Center, Colts Neck",
+    "og:description": "View before and after photos of veneers, smile makeovers and cosmetic dentistry completed by Dr. Anthony J. Vocaturo at NJ Smile Center in Colts Neck, NJ.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/before-after-colts-neck-nj-4.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "4341ac2e3c7d"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/before-after-colts-neck-nj-4.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/ba/after-1.avif": "Smile 1 after treatment at NJ Smile Center",
+    "assets/ba/before-1.avif": "Smile 1 before treatment at NJ Smile Center",
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/before-after-colts-neck-nj-1.webp": "Smile 16 before treatment",
+    "assets/opt/before-after-colts-neck-nj-10.webp": "Smile 14 before treatment",
+    "assets/opt/before-after-colts-neck-nj-11.webp": "Smile 10 before treatment",
+    "assets/opt/before-after-colts-neck-nj-12.webp": "Smile 06 before treatment",
+    "assets/opt/before-after-colts-neck-nj-13.webp": "Smile 08 before treatment",
+    "assets/opt/before-after-colts-neck-nj-14.webp": "Smile 14 after treatment",
+    "assets/opt/before-after-colts-neck-nj-15.webp": "Smile 08 after treatment",
+    "assets/opt/before-after-colts-neck-nj-16.webp": "Smile 06 after treatment",
+    "assets/opt/before-after-colts-neck-nj-17.webp": "Smile 07 before treatment",
+    "assets/opt/before-after-colts-neck-nj-18.webp": "Smile 10 after treatment",
+    "assets/opt/before-after-colts-neck-nj-19.webp": "Smile 09 before treatment",
+    "assets/opt/before-after-colts-neck-nj-20.webp": "Smile 07 after treatment",
+    "assets/opt/before-after-colts-neck-nj-21.webp": "Smile 13 after treatment",
+    "assets/opt/before-after-colts-neck-nj-22.webp": "Smile 11 before treatment",
+    "assets/opt/before-after-colts-neck-nj-23.webp": "Smile 12 after treatment",
+    "assets/opt/before-after-colts-neck-nj-24.webp": "Smile 09 after treatment",
+    "assets/opt/before-after-colts-neck-nj-25.webp": "Smile 11 after treatment",
+    "assets/opt/before-after-colts-neck-nj-26.webp": "Smile 12 before treatment",
+    "assets/opt/before-after-colts-neck-nj-27.webp": "Smile 13 before treatment",
+    "assets/opt/before-after-colts-neck-nj-4.webp": "Patient smiling into a hand mirror after treatment",
+    "assets/opt/before-after-colts-neck-nj-5.webp": "Smile 15 before treatment",
+    "assets/opt/before-after-colts-neck-nj-6.webp": "Smile 15 after treatment",
+    "assets/opt/before-after-colts-neck-nj-7.webp": "Smile 16 after treatment",
+    "assets/opt/before-after-colts-neck-nj-8.webp": "Smile 17 before treatment",
+    "assets/opt/before-after-colts-neck-nj-9.webp": "Smile 17 after treatment",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "blog.html": {
+   "lang": "en",
+   "title": "Dental Blog: Smile Tips from Dr. Vocaturo | NJ Smile Center",
+   "description": "Read the NJ Smile Center blog for smile makeover tips, dental implant advice and Invisalign answers from cosmetic dentist Dr. Anthony Vocaturo in Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/blog",
+   "og": {
+    "og:title": "Dental Blog: Smile Tips from Dr. Vocaturo | NJ Smile Center",
+    "og:description": "Read the NJ Smile Center blog for smile makeover tips, dental implant advice and Invisalign answers from cosmetic dentist Dr. Anthony Vocaturo in Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/dr-vocaturo-treating-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+Blog",
+     "hash": "e32612295957"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/dr-vocaturo-treating-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/before-after-colts-neck-nj-4.webp": "Patient admiring her new smile in a hand mirror at NJ Smile Center",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/dr-vocaturo-treating-nj-smile-center.webp": "Dr. Anthony J. Vocaturo treating a patient at NJ Smile Center",
+    "assets/opt/invisalign-hero-nj-smile-center.webp": "Patient holding a clear Invisalign aligner at NJ Smile Center in Colts Neck",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/white-smile-nj-smile-center.webp": "Close-up of a bright, healthy smile after a smile makeover",
+    "assets/svc/dental-implant.avif": "Dental implant model used to explain implant treatment at NJ Smile Center"
+   }
+  },
+  "blog/_post.html": {
+   "lang": "en",
+   "title": "NJ Smile Center Blog | Cosmetic Dentist in Colts Neck, NJ",
+   "description": "Smile tips and dental insights from Dr. Anthony J. Vocaturo and the NJ Smile Center team in Colts Neck, NJ: cosmetic dentistry, implants, Invisalign and more.",
+   "robots": "noindex, follow",
+   "canonical": "https://www.njsmilecenter.com/blog/_post",
+   "og": {
+    "og:title": "NJ Smile Center Blog | Cosmetic Dentist in Colts Neck, NJ",
+    "og:description": "Smile tips and dental insights from Dr. Anthony J. Vocaturo and the NJ Smile Center team in Colts Neck, NJ: cosmetic dentistry, implants, Invisalign and more.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/dr-vocaturo-treating-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+BlogPosting",
+     "hash": "3a3b2deb857f"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [],
+   "preloads": [
+    "/assets/opt/dr-vocaturo-treating-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 1,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "blog/benefits-of-invisalign.html": {
+   "lang": "en",
+   "title": "The Benefits of Invisalign Clear Aligners | NJ Smile Center",
+   "description": "Discover the benefits of Invisalign clear aligners, how they compare with braces and how long treatment takes, from Dr. Vocaturo at NJ Smile Center, Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/blog/benefits-of-invisalign",
+   "og": {
+    "og:title": "The Benefits of Invisalign Clear Aligners | NJ Smile Center",
+    "og:description": "Discover the benefits of Invisalign clear aligners, how they compare with braces and how long treatment takes, from Dr. Vocaturo at NJ Smile Center, Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/invisalign-hero-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+BlogPosting",
+     "hash": "fbb2fd2b4ea0"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/invisalign-hero-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/invisalign-hero-nj-smile-center.webp": "Patient holding a clear Invisalign aligner at NJ Smile Center in Colts Neck",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "blog/care-after-your-smile-makeover.html": {
+   "lang": "en",
+   "title": "4 Tips for Care After Your Smile Makeover | NJ Smile Center",
+   "description": "Protect your new smile with four simple care tips from Dr. Vocaturo: brushing, technique, daily flossing and twice-yearly visits at NJ Smile Center, Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/blog/care-after-your-smile-makeover",
+   "og": {
+    "og:title": "4 Tips for Care After Your Smile Makeover | NJ Smile Center",
+    "og:description": "Protect your new smile with four simple care tips from Dr. Vocaturo: brushing, technique, daily flossing and twice-yearly visits at NJ Smile Center, Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/white-smile-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+BlogPosting",
+     "hash": "ede833312d43"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/white-smile-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/white-smile-nj-smile-center.webp": "Close-up of a bright, healthy smile after a smile makeover"
+   }
+  },
+  "blog/choosing-a-dentist-for-dental-implants.html": {
+   "lang": "en",
+   "title": "Choosing a Dentist for Dental Implants | NJ Smile Center",
+   "description": "What to look for when choosing a dentist for dental implants: training, experience and communication. Advice from Dr. Vocaturo at NJ Smile Center in Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/blog/choosing-a-dentist-for-dental-implants",
+   "og": {
+    "og:title": "Choosing a Dentist for Dental Implants | NJ Smile Center",
+    "og:description": "What to look for when choosing a dentist for dental implants: training, experience and communication. Advice from Dr. Vocaturo at NJ Smile Center in Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/team-group-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+BlogPosting",
+     "hash": "0ea31df7b53b"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/svc/dental-implant.avif",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/svc/dental-implant.avif": "Dental implant model used to explain implant treatment at NJ Smile Center"
+   }
+  },
+  "blog/what-is-a-smile-makeover.html": {
+   "lang": "en",
+   "title": "What Is a Smile Makeover? | NJ Smile Center, Colts Neck NJ",
+   "description": "Learn what a smile makeover is, which cosmetic and restorative treatments it can combine, and how Dr. Vocaturo plans each one at NJ Smile Center in Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/blog/what-is-a-smile-makeover",
+   "og": {
+    "og:title": "What Is a Smile Makeover? | NJ Smile Center, Colts Neck NJ",
+    "og:description": "Learn what a smile makeover is, which cosmetic and restorative treatments it can combine, and how Dr. Vocaturo plans each one at NJ Smile Center in Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/before-after-colts-neck-nj-4.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+BlogPosting",
+     "hash": "80aac8e0ef8a"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/before-after-colts-neck-nj-4.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/before-after-colts-neck-nj-4.webp": "Patient admiring her new smile in a hand mirror at NJ Smile Center",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "celebrity-smiles.html": {
+   "lang": "en",
+   "title": "Celebrity &amp; Pageant Smiles by Dr. Vocaturo | NJ Smile Center",
+   "description": "See celebrity and pageant smiles created by Dr. Anthony J. Vocaturo, a celebrity cosmetic dentist in Monmouth County, NJ, with veneers, whitening and makeovers.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/celebrity-smiles",
+   "og": {
+    "og:title": "Celebrity &amp; Pageant Smiles by Dr. Vocaturo | NJ Smile Center",
+    "og:description": "See celebrity and pageant smiles created by Dr. Anthony J. Vocaturo, a celebrity cosmetic dentist in Monmouth County, NJ, with veneers, whitening and makeovers.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/celebrity-hero-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "b928ddd61244"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/celebrity-hero-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/celebrity-hero-nj-smile-center.webp": "Woman with a radiant, confident smile",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "contact.html": {
+   "lang": "en",
+   "title": "Contact NJ Smile Center | Dentist in Colts Neck, NJ 07722",
+   "description": "Contact NJ Smile Center at 317 Route 34, Suite 203, Colts Neck, NJ 07722. Call 732-677-2777, view office hours and directions, or request an appointment online.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/contact",
+   "og": {
+    "og:title": "Contact NJ Smile Center | Dentist in Colts Neck, NJ 07722",
+    "og:description": "Contact NJ Smile Center at 317 Route 34, Suite 203, Colts Neck, NJ 07722. Call 732-677-2777, view office hours and directions, or request an appointment online.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-front-desk-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+ContactPage+BreadcrumbList",
+     "hash": "cb3042e4fcab"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-front-desk-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/office-front-desk-nj-smile-center.webp": "The front desk at NJ Smile Center in Colts Neck",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "cosmetic-dentistry.html": {
+   "lang": "en",
+   "title": "Cosmetic Dentistry in Colts Neck, NJ | NJ Smile Center",
+   "description": "Porcelain veneers, bonding, crowns, ZOOM! whitening and Invisalign from AACD-accredited cosmetic dentist Dr. Anthony J. Vocaturo in Colts Neck, New Jersey.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/cosmetic-dentistry",
+   "og": {
+    "og:title": "Cosmetic Dentistry in Colts Neck, NJ | NJ Smile Center",
+    "og:description": "Porcelain veneers, bonding, crowns, ZOOM! whitening and Invisalign from AACD-accredited cosmetic dentist Dr. Anthony J. Vocaturo in Colts Neck, New Jersey.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/cosmetic-dentistry-colts-neck-nj-1.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+MedicalWebPage+BreadcrumbList+ItemList",
+     "hash": "14159fb8d3c7"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/cosmetic-dentistry-colts-neck-nj-1.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/cosmetic-dentistry-colts-neck-nj-1.webp": "Smiling woman with a bright, natural smile",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/svc/cosmetic-bonding.avif": "Cosmetic Bonding at NJ Smile Center",
+    "assets/svc/crowns-bridges.avif": "Porcelain Crowns &amp; Bridges at NJ Smile Center",
+    "assets/svc/gumline-recontouring.avif": "Laser Gingival Recontouring at NJ Smile Center",
+    "assets/svc/invisalign.avif": "Invisalign at NJ Smile Center",
+    "assets/svc/microabrasion.avif": "Dental team performing a microabrasion treatment",
+    "assets/svc/porcelain-veneers.avif": "Porcelain Veneers at NJ Smile Center",
+    "assets/svc/zoom-whitening.avif": "ZOOM! Whitening at NJ Smile Center"
+   }
+  },
+  "dr-anthony-vocaturo.html": {
+   "lang": "en",
+   "title": "Dr. Anthony J. Vocaturo, DDS | Cosmetic Dentist, Colts Neck",
+   "description": "Meet Dr. Anthony J. Vocaturo, DDS, AAACD, an accredited cosmetic dentist and New Jersey Top Dentist leading NJ Smile Center in Colts Neck. Read his biography.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/dr-anthony-vocaturo",
+   "og": {
+    "og:title": "Dr. Anthony J. Vocaturo, DDS | Cosmetic Dentist, Colts Neck",
+    "og:description": "Meet Dr. Anthony J. Vocaturo, DDS, AAACD, an accredited cosmetic dentist and New Jersey Top Dentist leading NJ Smile Center in Colts Neck. Read his biography.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-treatment-room-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+ProfilePage+BreadcrumbList+Person",
+     "hash": "99611625b237"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-treatment-room-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/dr-vocaturo-headshot-blazer-nj-smile-center.webp": "Portrait of Dr. Anthony J. Vocaturo",
+    "assets/opt/dr-vocaturo-treating-nj-smile-center.webp": "Dr. Vocaturo treating a patient at NJ Smile Center",
+    "assets/opt/office-treatment-room-nj-smile-center.webp": "Bright, modern treatment room at NJ Smile Center",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "dr-christopher-garofalo.html": {
+   "lang": "en",
+   "title": "Dr. Christopher J. Garofalo, DDS | Dentist in Colts Neck, NJ",
+   "description": "Meet Dr. Christopher J. Garofalo, DDS, a dentist at NJ Smile Center in Colts Neck, NJ. Learn about his background, training and gentle approach to dental care.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/dr-christopher-garofalo",
+   "og": {
+    "og:title": "Dr. Christopher J. Garofalo, DDS | Dentist in Colts Neck, NJ",
+    "og:description": "Meet Dr. Christopher J. Garofalo, DDS, a dentist at NJ Smile Center in Colts Neck, NJ. Learn about his background, training and gentle approach to dental care.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-lounge-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+ProfilePage+BreadcrumbList+Person",
+     "hash": "40fd674e1d6f"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-lounge-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/office-lounge-nj-smile-center.webp": "Patient lounge at NJ Smile Center with the neon NJ Smile Center sign",
+    "assets/opt/root-canal-dr-garofalo-nj-smile-center.webp": "Dr. Christopher Garofalo treating a patient",
+    "assets/opt/team-chris-nj-smile-center.webp": "Headshot of Dr. Christopher J. Garofalo, DDS",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "dr-vocaturo-jr.html": {
+   "lang": "en",
+   "title": "Dr. Anthony Vocaturo Jr., DMD, MBS | NJ Smile Center Dentist",
+   "description": "Meet Dr. Anthony Vocaturo Jr., DMD, MBS, a dentist at NJ Smile Center in Colts Neck, NJ. Learn about his education, training and patient-focused care.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/dr-vocaturo-jr",
+   "og": {
+    "og:title": "Dr. Anthony Vocaturo Jr., DMD, MBS | NJ Smile Center Dentist",
+    "og:description": "Meet Dr. Anthony Vocaturo Jr., DMD, MBS, a dentist at NJ Smile Center in Colts Neck, NJ. Learn about his education, training and patient-focused care.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-operatory-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+ProfilePage+BreadcrumbList+Person",
+     "hash": "cea1ad4915d7"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-operatory-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/fillings-dr-vocaturo-jr-nj-smile-center.webp": "Dr. Anthony Vocaturo Jr. treating a patient",
+    "assets/opt/office-operatory-nj-smile-center.webp": "Treatment room at NJ Smile Center with the practice’s “Smile” wall",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/team-vocaturo-jr-nj-smile-center.webp": "Headshot of Dr. Anthony Vocaturo Jr., DMD, MBS"
+   }
+  },
+  "faq.html": {
+   "lang": "en",
+   "title": "Dental FAQ: Questions for Dr. Vocaturo | NJ Smile Center",
+   "description": "Read answers to frequently asked questions for Dr. Anthony J. Vocaturo about his cosmetic dentistry background, training and what sets NJ Smile Center apart.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/faq",
+   "og": {
+    "og:title": "Dental FAQ: Questions for Dr. Vocaturo | NJ Smile Center",
+    "og:description": "Read answers to frequently asked questions for Dr. Anthony J. Vocaturo about his cosmetic dentistry background, training and what sets NJ Smile Center apart.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/dr-vocaturo-treating-assist-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+FAQPage+BreadcrumbList",
+     "hash": "5697aba529ca"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/dr-vocaturo-treating-assist-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/dr-vocaturo-treating-assist-nj-smile-center.webp": "Dr. Anthony J. Vocaturo treating a patient with his assistant",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "financing.html": {
+   "lang": "en",
+   "title": "Dental Financing: Cherry &amp; CareCredit | NJ Smile Center",
+   "description": "Pay for dental care over time with Cherry Financing or CareCredit at NJ Smile Center in Colts Neck, NJ. Compare options and send our team a financing inquiry.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/financing",
+   "og": {
+    "og:title": "Dental Financing: Cherry &amp; CareCredit | NJ Smile Center",
+    "og:description": "Pay for dental care over time with Cherry Financing or CareCredit at NJ Smile Center in Colts Neck, NJ. Compare options and send our team a financing inquiry.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/financing-colts-neck-nj-1.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "fd00ecaa3a4c"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/financing-colts-neck-nj-1.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/financing-colts-neck-nj-1.webp": "Patient arriving at NJ Smile Center",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "gallery.html": {
+   "lang": "en",
+   "title": "Smile Gallery by Dr. Vocaturo | NJ Smile Center Colts Neck",
+   "description": "Explore smile makeovers by Dr. Anthony J. Vocaturo: before and after cases, celebrity and pageant smiles, and patient reviews from NJ Smile Center.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/gallery",
+   "og": {
+    "og:title": "Smile Gallery by Dr. Vocaturo | NJ Smile Center Colts Neck",
+    "og:description": "Explore smile makeovers by Dr. Anthony J. Vocaturo: before and after cases, celebrity and pageant smiles, and patient reviews from NJ Smile Center.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-operatory-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "d8e1e5883062"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-operatory-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/ba/after-1.avif": "Smile 1 after treatment at NJ Smile Center",
+    "assets/ba/after-3.avif": "Smile after treatment",
+    "assets/ba/before-1.avif": "Smile 1 before treatment at NJ Smile Center",
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/celebrity-hero-nj-smile-center.webp": "Pageant titleholder at NJ Smile Center",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/office-operatory-nj-smile-center.webp": "Treatment room at NJ Smile Center with the practice’s “Smile” wall",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/testimonials-colts-neck-nj-1.webp": "NJ Smile Center treatment room"
+   }
+  },
+  "general-dentistry.html": {
+   "lang": "en",
+   "title": "General &amp; Restorative Dentistry Colts Neck | NJ Smile Center",
+   "description": "Preventive exams, natural composite fillings, root canal therapy, dental implants, dentures and oral surgery for the family at NJ Smile Center in Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/general-dentistry",
+   "og": {
+    "og:title": "General &amp; Restorative Dentistry Colts Neck | NJ Smile Center",
+    "og:description": "Preventive exams, natural composite fillings, root canal therapy, dental implants, dentures and oral surgery for the family at NJ Smile Center in Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/general-dentistry-colts-neck-nj-2.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+MedicalWebPage+BreadcrumbList+ItemList",
+     "hash": "f5d658b0dde1"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/general-dentistry-colts-neck-nj-2.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/fillings-dr-vocaturo-jr-nj-smile-center.webp": "Natural Composite Fillings at NJ Smile Center",
+    "assets/opt/general-dentistry-colts-neck-nj-1.webp": "Oral Surgery at NJ Smile Center",
+    "assets/opt/general-dentistry-colts-neck-nj-2.webp": "Dentist providing treatment at NJ Smile Center",
+    "assets/opt/root-canal-dr-garofalo-nj-smile-center.webp": "Root Canal Therapy at NJ Smile Center",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/svc/dental-implant.avif": "Dental Implants at NJ Smile Center",
+    "assets/svc/partials-dentures.avif": "Partials &amp; Dentures at NJ Smile Center",
+    "assets/svc/preventive-care.avif": "Comprehensive Evaluation at NJ Smile Center"
+   }
+  },
+  "hygiene-wellness.html": {
+   "lang": "en",
+   "title": "Dental Cleanings &amp; Hygiene in Colts Neck | NJ Smile Center",
+   "description": "Professional dental cleanings, comprehensive exams, gum care and the iTero Lumina wellness scan keep your smile healthy at NJ Smile Center in Colts Neck, NJ.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/hygiene-wellness",
+   "og": {
+    "og:title": "Dental Cleanings &amp; Hygiene in Colts Neck | NJ Smile Center",
+    "og:description": "Professional dental cleanings, comprehensive exams, gum care and the iTero Lumina wellness scan keep your smile healthy at NJ Smile Center in Colts Neck, NJ.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/hygiene-hero-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+MedicalWebPage+BreadcrumbList+ItemList",
+     "hash": "92657b2a88b4"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/hygiene-hero-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/gum-therapy-nj-smile-center.webp": "Scaling &amp; Root Planing at NJ Smile Center",
+    "assets/opt/hygiene-hero-nj-smile-center.webp": "Hygienist caring for a patient in a treatment room at NJ Smile Center",
+    "assets/opt/hygiene-wellness-colts-neck-nj-1.webp": "Comprehensive Evaluation at NJ Smile Center",
+    "assets/opt/invisalign-colts-neck-nj-1.webp": "Professional Cleanings at NJ Smile Center",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "index.html": {
+   "lang": "en",
+   "title": "Cosmetic Dentist in Colts Neck, NJ | NJ Smile Center",
+   "description": "NJ Smile Center offers cosmetic, restorative and general dentistry in Colts Neck, NJ. Meet AACD-accredited Dr. Anthony J. Vocaturo and book your visit today.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/",
+   "og": {
+    "og:title": "Cosmetic Dentist in Colts Neck, NJ | NJ Smile Center",
+    "og:description": "NJ Smile Center offers cosmetic, restorative and general dentistry in Colts Neck, NJ. Meet AACD-accredited Dr. Anthony J. Vocaturo and book your visit today.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/team-group-nj-smile-center.webp"
+   },
+   "verify": {
+    "msvalidate.01": "01EE81F0634FB072ED6D6E053B369582"
+   },
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage",
+     "hash": "108632ec8b5b"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/hero-poster-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/ba/after-1.avif": "Smile 1 after treatment at NJ Smile Center",
+    "assets/ba/before-1.avif": "Smile 1 before treatment at NJ Smile Center",
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center in Colts Neck",
+    "assets/opt/before-after-colts-neck-nj-4.webp": "Patient smiling into a hand mirror after her visit",
+    "assets/opt/team-arteaga-nj-smile-center.webp": "Andrea Arteaga, Dental Assistant",
+    "assets/opt/team-chris-nj-smile-center.webp": "Dr. Christopher Garofalo, DDS",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/team-jost-nj-smile-center.webp": "Melanie Jost, Registered Dental Hygienist",
+    "assets/opt/team-serra-nj-smile-center.webp": "Jacquelyn Serra, Office Manager",
+    "assets/opt/team-strivelli-nj-smile-center.webp": "Chelsea Jensen, Registered Dental Hygienist",
+    "assets/opt/team-vocaturo-jr-nj-smile-center.webp": "Dr. Anthony Vocaturo Jr., DMD, MBS",
+    "assets/svc/porcelain-veneers.avif": "Porcelain veneers at NJ Smile Center"
+   }
+  },
+  "invisalign.html": {
+   "lang": "en",
+   "title": "Invisalign Clear Aligners in Colts Neck NJ | NJ Smile Center",
+   "description": "Straighten your teeth discreetly with Invisalign clear aligners at NJ Smile Center in Colts Neck, NJ. Learn the benefits, timeline and how treatment is planned.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/invisalign",
+   "og": {
+    "og:title": "Invisalign Clear Aligners in Colts Neck NJ | NJ Smile Center",
+    "og:description": "Straighten your teeth discreetly with Invisalign clear aligners at NJ Smile Center in Colts Neck, NJ. Learn the benefits, timeline and how treatment is planned.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/invisalign-hero-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+MedicalWebPage+BreadcrumbList+ItemList",
+     "hash": "01519fe89c97"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/invisalign-hero-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/invisalign-colts-neck-nj-1.webp": "Invisalign® Benefits at NJ Smile Center",
+    "assets/opt/invisalign-consult-nj-smile-center.webp": "Smiling patient reviewing a clear aligner with a dental team member",
+    "assets/opt/invisalign-hero-nj-smile-center.webp": "Patient placing a clear Invisalign aligner",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/svc/invisalign.avif": "Clear aligners, custom-made for you at NJ Smile Center"
+   }
+  },
+  "membership-plan.html": {
+   "lang": "en",
+   "title": "Dental Membership Plan, No Insurance | NJ Smile Center NJ",
+   "description": "No dental insurance? The NJSC Signature Membership Plan covers cleanings, exams and X-rays plus treatment discounts at NJ Smile Center in Colts Neck, NJ.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/membership-plan",
+   "og": {
+    "og:title": "Dental Membership Plan, No Insurance | NJ Smile Center NJ",
+    "og:description": "No dental insurance? The NJSC Signature Membership Plan covers cleanings, exams and X-rays plus treatment discounts at NJ Smile Center in Colts Neck, NJ.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/before-after-colts-neck-nj-4.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList+OfferCatalog",
+     "hash": "255dcdf1fc41"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/before-after-colts-neck-nj-4.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/before-after-colts-neck-nj-4.webp": "Patient smiling into a hand mirror at NJ Smile Center",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "office-tour.html": {
+   "lang": "en",
+   "title": "Virtual Office Tour | NJ Smile Center Dentist in Colts Neck",
+   "description": "Take a virtual 3D tour of NJ Smile Center in Colts Neck, NJ. Explore our reception, treatment rooms and technology before your first visit to our dental office.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/office-tour",
+   "og": {
+    "og:title": "Virtual Office Tour | NJ Smile Center Dentist in Colts Neck",
+    "og:description": "Take a virtual 3D tour of NJ Smile Center in Colts Neck, NJ. Explore our reception, treatment rooms and technology before your first visit to our dental office.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-lounge-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "c9dfd72484eb"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/office-lounge-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/office-lounge-nj-smile-center.webp": "Patient lounge at NJ Smile Center",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "team.html": {
+   "lang": "en",
+   "title": "Meet Our Dental Team in Colts Neck, NJ | NJ Smile Center",
+   "description": "Meet the doctors, hygienists, dental assistants and front office team at NJ Smile Center in Colts Neck, NJ, who make every dental visit feel personal.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/team",
+   "og": {
+    "og:title": "Meet Our Dental Team in Colts Neck, NJ | NJ Smile Center",
+    "og:description": "Meet the doctors, hygienists, dental assistants and front office team at NJ Smile Center in Colts Neck, NJ, who make every dental visit feel personal.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/team-group-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "0e609b6a4731"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/team-group-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-arteaga-nj-smile-center.webp": "Andrea Arteaga, Dental Assistant at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-caso-nj-smile-center.webp": "Mychal Caso, Dental Assistant at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-chris-nj-smile-center.webp": "Dr. Christopher J. Garofalo, DDS at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-colts-neck-nj-1.webp": "Dr. Anthony J. Vocaturo, DDS, AAACD, FACE, FAGD, FIADFE at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-fox-doctors-nj-smile-center.webp": "Kelly Fox-Doctors, Registered Dental Hygienist at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/team-jost-nj-smile-center.webp": "Melanie Jost, Registered Dental Hygienist at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-lombardi-nj-smile-center.webp": "Patti Lombardi, Patient Liaison / Coordinator at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-meyer-nj-smile-center.webp": "Katelyn Meyer, Dental Assistant at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-serra-nj-smile-center.webp": "Jacquelyn Serra, Office Manager at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-strivelli-nj-smile-center.webp": "Chelsea Jensen, Registered Dental Hygienist at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-ventriello-nj-smile-center.webp": "Danielle Ventriello, Insurance Coordinator at NJ Smile Center in Colts Neck, NJ",
+    "assets/opt/team-vocaturo-jr-nj-smile-center.webp": "Dr. Anthony Vocaturo Jr., DMD, MBS at NJ Smile Center in Colts Neck, NJ"
+   }
+  },
+  "technology.html": {
+   "lang": "en",
+   "title": "Advanced Dental Technology in Colts Neck | NJ Smile Center",
+   "description": "MODJAW, iTero Lumina, CBCT 3D imaging, digital X-rays and dental lasers help Dr. Vocaturo diagnose and plan care precisely at NJ Smile Center in Colts Neck.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/technology",
+   "og": {
+    "og:title": "Advanced Dental Technology in Colts Neck | NJ Smile Center",
+    "og:description": "MODJAW, iTero Lumina, CBCT 3D imaging, digital X-rays and dental lasers help Dr. Vocaturo diagnose and plan care precisely at NJ Smile Center in Colts Neck.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/technology-colts-neck-nj-1.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+MedicalWebPage+BreadcrumbList+ItemList",
+     "hash": "9d31864dbc2e"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/technology-colts-neck-nj-1.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/technology-colts-neck-nj-1.webp": "Dr. Vocaturo reviewing a digital scan with a patient",
+    "assets/tech/biolase-laser.avif": "Red dental laser beam",
+    "assets/tech/cbct-imaging.avif": "CBCT 3D scan showing coronal, sagittal and axial views of the jaw",
+    "assets/tech/digital-scanning.avif": "Dr. Vocaturo reviewing a digital scan of a patient’s teeth on screen",
+    "assets/tech/digital-xrays.avif": "Team member positioning a digital X-ray unit for a patient"
+   }
+  },
+  "testimonials.html": {
+   "lang": "en",
+   "title": "Patient Reviews &amp; Video Testimonials | NJ Smile Center NJ",
+   "description": "Read reviews and watch video testimonials from patients of NJ Smile Center in Colts Neck, NJ, describing their smile makeovers and care from our team.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/testimonials",
+   "og": {
+    "og:title": "Patient Reviews &amp; Video Testimonials | NJ Smile Center NJ",
+    "og:description": "Read reviews and watch video testimonials from patients of NJ Smile Center in Colts Neck, NJ, describing their smile makeovers and care from our team.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/testimonials-colts-neck-nj-1.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "f5dfedeb7401"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/testimonials-colts-neck-nj-1.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/testimonials-colts-neck-nj-1.webp": "Treatment room at NJ Smile Center"
+   }
+  },
+  "thank-you.html": {
+   "lang": "en",
+   "title": "Thank You for Contacting Us | NJ Smile Center, Colts Neck",
+   "description": "Thank you for contacting NJ Smile Center in Colts Neck, NJ. Our team has received your request and will reach out shortly to find a time that works for you.",
+   "robots": "noindex, follow",
+   "canonical": "https://www.njsmilecenter.com/thank-you",
+   "og": {
+    "og:title": "Thank You for Contacting Us | NJ Smile Center, Colts Neck",
+    "og:description": "Thank you for contacting NJ Smile Center in Colts Neck, NJ. Our team has received your request and will reach out shortly to find a time that works for you.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/office-front-desk-nj-smile-center.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+WebPage+BreadcrumbList",
+     "hash": "eb79cdcc09c1"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [],
+   "preloads": [
+    "/assets/opt/office-front-desk-nj-smile-center.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 1,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/office-front-desk-nj-smile-center.webp": "The front desk at NJ Smile Center in Colts Neck",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office"
+   }
+  },
+  "whitening.html": {
+   "lang": "en",
+   "title": "ZOOM! Teeth Whitening in Colts Neck, NJ | NJ Smile Center",
+   "description": "Get a noticeably brighter smile with professional in-office ZOOM! teeth whitening at NJ Smile Center in Colts Neck, NJ. See if ZOOM! whitening is right for you.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://www.njsmilecenter.com/whitening",
+   "og": {
+    "og:title": "ZOOM! Teeth Whitening in Colts Neck, NJ | NJ Smile Center",
+    "og:description": "Get a noticeably brighter smile with professional in-office ZOOM! teeth whitening at NJ Smile Center in Colts Neck, NJ. See if ZOOM! whitening is right for you.",
+    "og:image": "https://www.njsmilecenter.com/assets/opt/whitening-colts-neck-nj-1.webp"
+   },
+   "verify": {},
+   "schema": [
+    {
+     "types": "Dentist+WebSite+MedicalWebPage+BreadcrumbList+ItemList",
+     "hash": "04ddffd8cff9"
+    }
+   ],
+   "tags": [
+    "G-SCHTBV42XW",
+    "GTM-NCKM9LGH"
+   ],
+   "markers": [
+    "id=\"njsc-ssr\""
+   ],
+   "preloads": [
+    "/assets/opt/whitening-colts-neck-nj-1.webp",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+   ],
+   "h1": 2,
+   "scripts": [],
+   "alts": {
+    "assets/img/logo-white.png": "NJ Smile Center",
+    "assets/media/aacd-accredited.avif": "AACD Accredited Esthetic Dental Professional seal",
+    "assets/media/aacd-member-logo.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/aacd-member.avif": "American Academy of Cosmetic Dentistry Accredited Member",
+    "assets/media/asda-logo.avif": "The American Society for Dental Aesthetics",
+    "assets/media/community-choice-2025.avif": "2025 Official Community's Choice Awards, Monmouth County Winner",
+    "assets/media/dr-vocaturo.avif": "Dr. Anthony J. Vocaturo, cosmetic dentist in Colts Neck",
+    "assets/media/new-patient-popup.avif": "Smiling NJ Smile Center team member handing a patient a green gift bag at the front desk",
+    "assets/media/top-100-doctors.avif": "Top 100 Doctors emblem",
+    "assets/media/top-dentist-2025.avif": "NJ Top Dentists — Top Dentist 2025",
+    "assets/opt/about-exterior-nj-smile-center.webp": "Patient walking up the steps of NJ Smile Center",
+    "assets/opt/about-mirror-nj-smile-center.webp": "Patient smiling into a hand mirror",
+    "assets/opt/dr-vocaturo-headshot-black-nj-smile-center.webp": "Dr. Anthony J. Vocaturo",
+    "assets/opt/team-group-nj-smile-center.webp": "The NJ Smile Center doctors and team in black scrubs on the front steps of the Colts Neck office",
+    "assets/opt/white-smile-nj-smile-center.webp": "Close-up of a bright white smile",
+    "assets/opt/whitening-colts-neck-nj-1.webp": "Patient receiving in-office ZOOM! whitening",
+    "assets/svc/zoom-whitening.avif": "Professional in-office whitening at NJ Smile Center"
+   }
+  }
+ },
+ "files": {
+  "404.html": true,
+  "_headers": true,
+  "_redirects": true,
+  "functions/_middleware.js": true,
+  "functions/sitemap.xml.js": true,
+  "llms.txt": true,
+  "robots.txt": true,
+  "sitemap.xml": true
+ },
+ "tagFiles": {},
+ "robots": [
+  "User-agent: *",
+  "Allow: /",
+  "Disallow: /admin",
+  "Disallow: /admin.html",
+  "Disallow: /thank-you",
+  "Sitemap: https://www.njsmilecenter.com/sitemap.xml"
+ ],
+ "redirects": [
+  "/about-dr-anthony-j-vocaturo /dr-anthony-vocaturo 301",
+  "/copy-of-meet-dr-vocaturo /dr-anthony-vocaturo 301",
+  "/meet-our-staff /team 301",
+  "/celebrities-smiles /celebrity-smiles 301",
+  "/before-and-after /before-after 301",
+  "/copy-of-before-after /before-after 301",
+  "/high-tech-dentistry /technology 301",
+  "/dental-veneers /cosmetic-dentistry 301",
+  "/smile-makeover /cosmetic-dentistry 301",
+  "/cosmetic-dentist-monmouth-county-nj /cosmetic-dentistry 301",
+  "/directions /contact 301",
+  "/patient-info /contact 301",
+  "/patient-forms /contact 301",
+  "/post/grow-your-blog-community /blog/benefits-of-invisalign 301",
+  "/post/design-a-stunning-blog /blog/choosing-a-dentist-for-dental-implants 301",
+  "/post/manage-your-blog-from-your-live-site /blog/care-after-your-smile-makeover 301",
+  "/post/3-considerations-for-a-complete-smile-makeover /blog/what-is-a-smile-makeover 301",
+  "/post/* /blog 301",
+  "/index.html / 301"
+ ],
+ "headers": [
+  "/assets/*",
+  "Cache-Control: public, max-age=31536000, immutable",
+  "/vendor/*",
+  "Cache-Control: public, max-age=31536000, immutable",
+  "/*.mp4",
+  "Cache-Control: public, max-age=31536000",
+  "/support.js",
+  "Cache-Control: public, max-age=86400",
+  "/site-data.js",
+  "Cache-Control: public, max-age=3600",
+  "/*",
+  "X-Content-Type-Options: nosniff",
+  "Referrer-Policy: strict-origin-when-cross-origin",
+  "/*",
+  "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options: nosniff",
+  "Referrer-Policy: strict-origin-when-cross-origin",
+  "Permissions-Policy: camera=(), microphone=(), geolocation=()",
+  "X-Frame-Options: SAMEORIGIN",
+  "/admin*",
+  "X-Robots-Tag: noindex, nofollow",
+  "Cache-Control: no-store",
+  "X-Frame-Options: DENY",
+  "Referrer-Policy: no-referrer",
+  "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'",
+  "/crm-store.js",
+  "Cache-Control: public, max-age=300",
+  "/config.js",
+  "Cache-Control: public, max-age=300",
+  "/api/*",
+  "Cache-Control: no-store",
+  "/analytics.js",
+  "Cache-Control: public, max-age=3600",
+  "/blog",
+  "Cache-Control: public, max-age=60",
+  "/blog/*",
+  "Cache-Control: public, max-age=60"
+ ],
+ "sitemap": [
+  "https://www.njsmilecenter.com/",
+  "https://www.njsmilecenter.com/about",
+  "https://www.njsmilecenter.com/before-after",
+  "https://www.njsmilecenter.com/blog",
+  "https://www.njsmilecenter.com/blog/benefits-of-invisalign",
+  "https://www.njsmilecenter.com/blog/care-after-your-smile-makeover",
+  "https://www.njsmilecenter.com/blog/choosing-a-dentist-for-dental-implants",
+  "https://www.njsmilecenter.com/blog/what-is-a-smile-makeover",
+  "https://www.njsmilecenter.com/celebrity-smiles",
+  "https://www.njsmilecenter.com/contact",
+  "https://www.njsmilecenter.com/cosmetic-dentistry",
+  "https://www.njsmilecenter.com/dr-anthony-vocaturo",
+  "https://www.njsmilecenter.com/dr-christopher-garofalo",
+  "https://www.njsmilecenter.com/dr-vocaturo-jr",
+  "https://www.njsmilecenter.com/faq",
+  "https://www.njsmilecenter.com/financing",
+  "https://www.njsmilecenter.com/gallery",
+  "https://www.njsmilecenter.com/general-dentistry",
+  "https://www.njsmilecenter.com/hygiene-wellness",
+  "https://www.njsmilecenter.com/invisalign",
+  "https://www.njsmilecenter.com/membership-plan",
+  "https://www.njsmilecenter.com/office-tour",
+  "https://www.njsmilecenter.com/team",
+  "https://www.njsmilecenter.com/technology",
+  "https://www.njsmilecenter.com/testimonials",
+  "https://www.njsmilecenter.com/whitening"
+ ]
+}
